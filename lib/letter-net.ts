@@ -58,10 +58,23 @@ export function picture(strokes: Stroke[]): number[] | null {
   if (m < SMALLEST) return null;
 
   const k = SPAN / m, mid = SIZE / 2;
-  const f = strokes
-    .filter((s) => s.length > 0)
-    .map((s) => s.map(([x, y]): Point => [(x - (lx + hx) / 2) * k + mid, (y - (ly + hy) / 2) * k + mid]));
+  return rasterise(
+    strokes.map((s) => s.map(([x, y]): Point => [(x - (lx + hx) / 2) * k + mid, (y - (ly + hy) / 2) * k + mid])),
+  );
+}
 
+/**
+ * The 14 × 14 cells under the pen where it actually is on the pad, row by row:
+ * no scaling or centring. This is what the hero lights up under the line.
+ */
+export function padCells(strokes: Stroke[]): number[] {
+  const k = SIZE / 100;
+  return rasterise(strokes.map((s) => s.map(([x, y]): Point => [x * k, y * k])));
+}
+
+/** Each cell = clip(REACH − distance from its centre to the nearest stroke, 0, 1). Strokes are in cell units. */
+function rasterise(strokes: Stroke[]): number[] {
+  const f = strokes.filter((s) => s.length > 0);
   const out = new Array<number>(SIZE * SIZE).fill(0);
   for (let r = 0; r < SIZE; r++) {
     for (let c = 0; c < SIZE; c++) {

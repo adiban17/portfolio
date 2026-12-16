@@ -18,6 +18,8 @@ export const home = {
       finished: "That’s me. Read one letter at a time by a network of 3,434 numbers.",
       // {article}, {letter} and {percent} are filled in by the hero.
       recognised: "It thinks you drew {article} {letter}. {percent}% sure.",
+      /** The word before each letter in "recognised". */
+      articles: { A: "an", D: "a", I: "an", T: "a", Y: "a" },
       unknown: "It can’t place that one. It only knows the letters in my name: A, D, I, T and Y.",
     },
   },
