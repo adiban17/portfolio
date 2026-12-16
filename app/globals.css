@@ -1,1 +1,144 @@
 @import "tailwindcss";
+
+/*
+ * The theme. Every value here comes from design/SPEC.md (or, where the spec
+ * points there, design/source/*.html). The default Tailwind palette, font
+ * stacks, type scale and breakpoints are switched off so only ours exist.
+ * lib/theme.ts lists the same colours for the /style page; a test keeps
+ * the two in step.
+ */
+@theme {
+  --color-*: initial;
+  --color-ground: #e8edf0;
+  --color-paper: #ffffff;
+  --color-ink: #15243b;
+  --color-slate: #8799ae;
+  --color-green: #8eea93;
+  --color-blue: #2f55ff;
+  --color-blue-dark: #1e3fdb;
+  --color-table-blue: #2747e0;
+  --color-muted: #4b5b70;
+  --color-strip: #dce4e9;
+  --color-track: #d7e0e6;
+  --color-slot: #d3f3d8;
+  --color-slot-text: #2c5140;
+  --color-line-green: #57cf66;
+  --color-footer-letters: #263a58;
+  --color-on-ink: #b9c6d6;
+  --color-on-blue: #e3e9ff;
+  --color-on-green: #1f4a36;
+  --color-edge: #c2ced7;
+  --color-step-1: #c9d4de;
+  --color-step-4-2: #a9b8c7;
+  --color-step-5-2: #b2c0ce;
+  --color-step-5-3: #9cadbe;
+
+  --text-*: initial;
+  --text-small: 16px;
+  --text-small--line-height: 1.5;
+  --text-nav: 17px;
+  --text-nav--line-height: 1.4;
+  --text-body: 18px;
+  --text-body--line-height: 1.5;
+  --text-lead: 20px;
+  --text-lead--line-height: 1.5;
+  --text-hero: clamp(34px, 3.6vw, 56px);
+  --text-hero--line-height: 1.07;
+  --text-hero--letter-spacing: -0.02em;
+  --text-section: clamp(38px, 5vw, 76px);
+  --text-section--line-height: 1.02;
+  --text-section--letter-spacing: -0.025em;
+  --text-projects-title: clamp(46px, 7.2vw, 108px);
+  --text-projects-title--line-height: 1.02;
+  --text-projects-title--letter-spacing: -0.025em;
+  --text-project-title: clamp(42px, 6.6vw, 98px);
+  --text-project-title--line-height: 1.02;
+  --text-project-title--letter-spacing: -0.025em;
+  --text-project-section: clamp(30px, 2.8vw, 42px);
+  --text-project-section--line-height: 1.08;
+  --text-project-section--letter-spacing: -0.02em;
+  --text-story: clamp(20px, 1.55vw, 23px);
+  --text-story--line-height: 1.5;
+  --text-story--letter-spacing: 0;
+  --text-footer-title: clamp(34px, 4.4vw, 64px);
+  --text-footer-title--line-height: 1.06;
+  --text-footer-title--letter-spacing: -0.02em;
+  --text-footer-email: clamp(18px, 2vw, 28px);
+  --text-footer-email--line-height: 1.3;
+
+  --breakpoint-*: initial;
+  --breakpoint-btn: 600px;
+  --breakpoint-wide: 900px;
+
+  --spacing-page: clamp(20px, 4.55vw, 73px);
+  --spacing-header-gap: clamp(18px, 2.4vw, 36px);
+  --spacing-card-gap: 10px;
+}
+
+/* next/font puts --nf-hanken and --nf-newsreader on <html>. */
+@theme inline {
+  --font-*: initial;
+  --font-sans: var(--nf-hanken), Arial, sans-serif;
+  --font-serif: var(--nf-newsreader), Georgia, serif;
+}
+
+@layer base {
+  :root {
+    --focus-ring: var(--color-blue);
+  }
+
+  body {
+    background: var(--color-ground);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    text-wrap: balance;
+  }
+
+  .font-serif,
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-optical-sizing: auto;
+  }
+
+  a {
+    color: var(--color-ink);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+
+  a:hover {
+    color: var(--color-blue);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+
+  /* Ink and blue surfaces: the blue ring is too hard to see there. */
+  .on-dark {
+    --focus-ring: var(--color-paper);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
