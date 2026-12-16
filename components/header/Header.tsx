@@ -26,7 +26,12 @@ export function isCurrent(href: string, path: string | undefined) {
 
 export function Header({ tone = "ground", currentPath }: Props) {
   const dark = darkTones.has(tone);
-  const text = dark ? "text-paper hover:text-green" : "text-ink hover:text-blue";
+  const text = !dark ? "text-ink hover:text-blue" : tone === "blue" ? "text-paper hover:text-paper" : "text-paper hover:text-green";
+  // Green is too faint on blue, so there the underline shows the hover instead.
+  const onBlue = tone === "blue";
+  const underline = "underline underline-offset-[0.18em] [text-decoration-skip-ink:none]";
+  const currentLink = `${underline} decoration-3 ${onBlue ? "hover:decoration-4" : ""}`;
+  const otherLink = onBlue ? `no-underline hover:underline decoration-2 underline-offset-[0.18em] [text-decoration-skip-ink:none]` : "no-underline";
   return (
     <header
       className={`flex flex-wrap items-center justify-between gap-x-8 gap-y-1 px-page py-[18px] ${backgrounds[tone]} ${dark ? "on-dark" : ""}`}
@@ -47,7 +52,7 @@ export function Header({ tone = "ground", currentPath }: Props) {
               href={item.href}
               aria-current={current ? "page" : undefined}
               className={`inline-flex min-h-11 items-center ${text} ${
-                current ? "underline decoration-3 underline-offset-[0.18em] [text-decoration-skip-ink:none]" : "no-underline"
+                current ? currentLink : otherLink
               }`}
             >
               {item.label}

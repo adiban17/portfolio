@@ -8,6 +8,7 @@ export const mainNav = [pages.projects, pages.experience, pages.resume, pages.no
 export const emailButtonLabel = "Email me";
 export const skipLinkLabel = "Skip to content";
 export const githubLabel = "GitHub";
+export const linkedinLabel = "LinkedIn";
 
 /**
  * Pages whose header sits on a colour other than ground. Project pages are

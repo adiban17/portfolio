@@ -1,4 +1,4 @@
-import { githubLabel } from "@/content/navigation";
+import { githubLabel, linkedinLabel } from "@/content/navigation";
 import { pages } from "@/content/pages";
 import { mailto, profile } from "@/content/profile";
 import { BlockLetters } from "./BlockLetters";
@@ -7,6 +7,7 @@ import { TextLink } from "./TextLink";
 
 const sideLinks = [
   { href: profile.github, label: githubLabel },
+  ...(profile.linkedin ? [{ href: profile.linkedin, label: linkedinLabel }] : []),
   { href: pages.resume.href, label: pages.resume.name },
 ];
 
