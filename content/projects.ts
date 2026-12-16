@@ -65,7 +65,11 @@ export type Project = {
   /** Words for the drawing, clips or game on the card and the page. */
   demo?: Readonly<Record<string, string | readonly string[]>>;
   /** Words on the home page card, where they differ from the /projects card. */
-  home?: { summary?: string };
+  home?: {
+    summary?: string;
+    /** Quorum's score on unseen companies: figures read right, and figures left blank. */
+    score?: { right: number; blank: number };
+  };
 };
 
 export const projectLabels = {
@@ -155,7 +159,10 @@ export const projects: readonly Project[] = [
       scoreAlt: "118 figures: 94 read correctly, 24 left blank, none wrong",
       homeScore: "118 figures from unseen companies. 94 right, 24 left blank, none wrong.",
     },
-    home: { summary: "Email in, filings split and sorted, every figure checked against the SEC’s own data." },
+    home: {
+      summary: "Email in, filings split and sorted, every figure checked against the SEC’s own data.",
+      score: { right: 94, blank: 24 },
+    },
   },
   {
     slug: "world-model",
@@ -243,6 +250,9 @@ export const projects: readonly Project[] = [
       startingFrame: "Starting frame",
       stepAhead: "step ahead",
       stepsAhead: "steps ahead",
+      // Eleven 120 × 120 frames side by side.
+      realStrip: "/media/world-model-real.png",
+      imaginedStrip: "/media/world-model-imagined.png",
     },
     home: { summary: "It imagines ten steps ahead, then plans with what it sees." },
   },
@@ -331,6 +341,10 @@ export const projects: readonly Project[] = [
       homePusherAlt: "Simulated pusher sliding a T-shaped block onto its green target",
       cardArmAlt: "Simulated robot arm above a cube",
       cardPusherAlt: "T-shaped block partly covering its target",
+      armClip: "/media/arm-success.gif",
+      armStill: "/media/arm-still.png",
+      pusherClip: "/media/pusher-success.gif",
+      pusherStill: "/media/pusher-still.png",
     },
     home: { summary: "It sees a camera image, reads an instruction and moves the right robot." },
   },
@@ -358,7 +372,7 @@ export const projects: readonly Project[] = [
     },
     demo: {
       label: "Play ping pong",
-      tableAlt: "Ping pong table. Move up and down to steer the left paddle.",
+      tableAlt: "Ping pong table. Move up and down, or use the arrow keys, to steer the left paddle.",
       hint: "Move up and down over the table to steer the left paddle.",
       play: "Play to three",
       stop: "Stop",
@@ -423,3 +437,12 @@ export const projects: readonly Project[] = [
     results: [],
   },
 ];
+
+/**
+ * The ping pong opponent is a stand-in until my trained agent is ready.
+ * Set `show` to false once the real agent plays.
+ */
+export const pongPractice = {
+  show: true as boolean,
+  note: "Practice opponent for now. My trained agent is coming soon.",
+};

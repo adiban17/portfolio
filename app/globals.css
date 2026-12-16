@@ -69,6 +69,23 @@
   --text-footer-title--letter-spacing: -0.02em;
   --text-footer-email: clamp(18px, 2vw, 28px);
   --text-footer-email--line-height: 1.3;
+  /* Home: card titles (three sizes, as in design/source/home.html), notes and the two lower columns. */
+  --text-card: clamp(28px, 2.5vw, 38px);
+  --text-card--line-height: 1.08;
+  --text-card--letter-spacing: -0.015em;
+  --text-card-md: clamp(30px, 3.1vw, 48px);
+  --text-card-md--line-height: 1.08;
+  --text-card-md--letter-spacing: -0.015em;
+  --text-card-lg: clamp(34px, 3.4vw, 52px);
+  --text-card-lg--line-height: 1.08;
+  --text-card-lg--letter-spacing: -0.015em;
+  --text-card-note: 17px;
+  --text-card-note--line-height: 1.35;
+  --text-caption: 17px;
+  --text-caption--line-height: 1.5;
+  --text-home-sub: clamp(32px, 3.2vw, 48px);
+  --text-home-sub--line-height: 1.08;
+  --text-home-sub--letter-spacing: -0.02em;
 
   --breakpoint-*: initial;
   --breakpoint-btn: 600px;
@@ -87,6 +104,36 @@
   --spacing-hero-text-bottom: 5.5%;
   --container-message: 52em;
   --container-hero-sub: 27em;
+
+  /* Home, below the hero. */
+  --spacing-mosaic-top: clamp(64px, 7vw, 112px);
+  --spacing-heading-gap: 36px;
+  --spacing-card: clamp(20px, 2vw, 32px);
+  --spacing-card-icon: clamp(14px, 1.5vw, 24px);
+  /* Room kept beside the expand icon, so text never runs under it. */
+  --spacing-icon-room: 58px;
+  --spacing-caption: clamp(16px, 2vw, 30px);
+  --spacing-home-rest: clamp(80px, 9vw, 144px);
+  --spacing-home-rest-gap: clamp(40px, 7vw, 112px);
+  --spacing-month: clamp(40px, 5vw, 72px);
+  --spacing-table-x: 22px;
+  --spacing-table-y: 18px;
+  --spacing-table: 150px;
+  /* The table itself: 150px less the cell padding, so the practice note never squeezes it. */
+  --spacing-table-court: 114px;
+  --container-section-heading: 10.5em;
+  --container-card-text: 30em;
+  --container-home-text: 34em;
+  /* Below this width the ping pong card's button moves above the expand icon instead of beside it. */
+  --container-pong-controls: 11.5rem;
+
+  /* The world model films: eleven frames, stepping once every 0.5s. */
+  --animate-film: film 5.5s steps(11) infinite;
+  @keyframes film {
+    to {
+      transform: translateX(-100%);
+    }
+  }
 }
 
 /* next/font puts --nf-hanken and --nf-newsreader on <html>. */

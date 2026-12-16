@@ -1,12 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { publishedProjects, visibleCategories } from "@/lib/content";
+import { existsSync } from "node:fs";
+import { missingCardParts, projectsWithPages, publishedProjects, visibleCategories } from "@/lib/content";
+import { mosaicCards } from "@/lib/mosaic";
 import { home } from "./home";
 import * as navigation from "./navigation";
 import { experience } from "./experience";
 import { now } from "./now";
 import { pages } from "./pages";
 import * as profile from "./profile";
-import { filterAll, projectLabels, projects } from "./projects";
+import { filterAll, pongPractice, projectLabels, projects } from "./projects";
 import { resume } from "./resume";
 
 const published = publishedProjects();
@@ -20,6 +22,7 @@ const content = {
   projects: published,
   categories: visibleCategories(),
   filterAll,
+  pongPractice,
   projectLabels,
   resume,
 };
@@ -75,5 +78,29 @@ describe("projects", () => {
       const headings = p.sections.map((s) => s.heading);
       for (const r of p.results) expect(headings).toContain(r.section);
     }
+  });
+});
+
+describe("home page cards", () => {
+  it("each open a project that has its own page", () => {
+    const withPage = new Set(projectsWithPages().map((p) => p.slug));
+    expect(mosaicCards.map((c) => c.id).filter((id) => !withPage.has(id))).toEqual([]);
+  });
+
+  it("have every part they show filled in", () => {
+    expect(missingCardParts()).toEqual([]);
+  });
+
+  it("draw Quorum's squares from the same numbers its sentence gives", () => {
+    const quorum = projects.find((p) => p.slug === "quorum")!;
+    const { right, blank } = quorum.home!.score!;
+    const sentence = String(quorum.demo!.homeScore);
+    for (const n of [right + blank, right, blank]) expect(sentence).toContain(String(n));
+  });
+
+  it("only point at media that exists", () => {
+    const media = all.filter((f) => f.value.startsWith("/media/")).map((f) => f.value);
+    expect(media.length).toBeGreaterThan(0);
+    expect(media.filter((m) => !existsSync(new URL(`../public${m}`, import.meta.url)))).toEqual([]);
   });
 });

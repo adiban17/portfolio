@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { Project } from "@/content/projects";
-import { publishedProjects, visibleCategories } from "./content";
+import { projects, type Project } from "@/content/projects";
+import { missingCardParts, publishedProjects, visibleCategories } from "./content";
 
 const project = (over: Partial<Project>): Project => ({
   slug: "a",
@@ -36,5 +36,19 @@ describe("visibleCategories", () => {
 
   it("leaves out a category whose only project is unpublished", () => {
     expect(visibleCategories([project({ title: "" })])).toEqual([]);
+  });
+});
+
+describe("missingCardParts", () => {
+  it("names a card field that is empty or absent", () => {
+    const withGap = projects.map((p) =>
+      p.slug === "two-robots" ? { ...p, demo: { ...p.demo, armClip: " " } } : p.slug === "quorum" ? { ...p, home: { summary: "x" } } : p,
+    );
+    expect(missingCardParts(withGap)).toEqual(["two-robots.demo.armClip", "quorum.home.score"]);
+  });
+
+  it("names a card whose project is unpublished", () => {
+    const hidden = projects.map((p) => (p.slug === "ping-pong" ? { ...p, title: "" } : p));
+    expect(missingCardParts(hidden)).toEqual(["ping-pong"]);
   });
 });
