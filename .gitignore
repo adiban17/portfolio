@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# working files, kept on this Mac only
+/design/
+/git-guard/
+/private/
+/.claude/
+/CLAUDE.md
+/MY-DETAILS.md

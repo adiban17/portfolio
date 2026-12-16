@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Aditya Banerjee
 
-## Getting Started
+My portfolio: the things I've built in machine learning and AI engineering, where I've worked and what I'm doing now. The home page will have a small neural network that reads letters you draw, running in the browser.
 
-First, run the development server:
+## Tools
+
+- Next.js (App Router) and TypeScript
+- Tailwind for styles
+- Vitest for tests
+- Python, NumPy and scikit-learn to train the letter network
+- Vercel for hosting
+
+## Running it
+
+I use Node 24.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Before I ship anything:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm test
+npm run build
+```
 
-## Learn More
+## Retraining the letter network
 
-To learn more about Next.js, take a look at the following resources:
+It's a 196 → 16 → 12 → 6 network that tells apart A, D, I, T, Y and "something else". The training script is in `letter-net/`, and everything below runs from that folder.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+cd letter-net
+npm install                  # downloads the handwriting fonts
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python train_letters.py
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This rewrites `weights.json` (the network) and `fixtures.json` (test drawings with the answers the site's code should give).
