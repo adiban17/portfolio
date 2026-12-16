@@ -8,6 +8,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: { default: profile.name, template: `%s · ${profile.name}` },
+  // Pages inherit this. Crawling stays open, so search engines can see the noindex.
+  robots: profile.siteLive ? undefined : { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
