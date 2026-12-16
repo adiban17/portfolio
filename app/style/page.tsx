@@ -9,6 +9,7 @@ import { TextLink } from "@/components/TextLink";
 import { mailto } from "@/content/profile";
 import { FOOTER_GAP, HERO_GAP } from "@/lib/block-letters";
 import { colours, type Tone } from "@/lib/theme";
+import { LetterNetTest } from "./LetterNetTest";
 
 // A working page for checking the design foundation. Delete before launch.
 // Its words are labels for us, not site content, so they live here.
@@ -90,6 +91,10 @@ export default function StylePage() {
             The design foundation in one place: colours, type, block letters and shared parts. Not for search engines; delete before launch.
           </p>
         </div>
+
+        <Section title="Letter network test">
+          <LetterNetTest />
+        </Section>
 
         <Section title="Colours">
           <div className="flex max-wide:flex-col">

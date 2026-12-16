@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Downloaded tools for the letter network, not our code:
+    "**/node_modules/**",
+    "**/.venv/**",
   ]),
 ]);
 
