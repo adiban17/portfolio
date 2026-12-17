@@ -1,9 +1,10 @@
 // The picture at the top of each card on /projects, as in design/source/projects.html.
-// All still, apart from the robot clips, which show their stills with reduced motion.
+// All still, apart from the robot clips, which have a pause button and start paused with reduced motion.
 
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { QuorumDocuments } from "@/components/home/QuorumDrawing";
+import { MotionProvider, PauseButton } from "@/components/motion/Motion";
 import type { Project } from "@/content/projects";
 import { demoWord, demoWords } from "@/lib/content";
 import { gridShade, shadeColour } from "@/lib/grid";
@@ -38,17 +39,24 @@ function FilmStrips({ p }: { p: Project }) {
   );
 }
 
-/** The arm and the pusher side by side. */
+/** The arm and the pusher side by side, with one pause button for both in the arm's bottom-left corner. */
 function RobotPair({ p }: { p: Project }) {
+  const pause = demoWord(p, "pauseClips");
+  const play = demoWord(p, "playClips");
   return (
-    <div className="flex">
-      <div className="aspect-[1.15] w-1/2 overflow-hidden">
-        <RobotClip clip={demoWord(p, "armClip")} still={demoWord(p, "armStill")} alt={demoWord(p, "cardArmAlt")} />
+    <MotionProvider>
+      <div className="flex">
+        <div className="relative aspect-[1.15] w-1/2 overflow-hidden">
+          <RobotClip clip={demoWord(p, "armClip")} still={demoWord(p, "armStill")} alt={demoWord(p, "cardArmAlt")} />
+          {pause && play ? (
+            <PauseButton pauseLabel={pause} playLabel={play} className="absolute bottom-card-icon left-card-icon" />
+          ) : null}
+        </div>
+        <div className="aspect-[1.15] w-1/2 overflow-hidden bg-paper">
+          <RobotClip clip={demoWord(p, "pusherClip")} still={demoWord(p, "pusherStill")} alt={demoWord(p, "cardPusherAlt")} />
+        </div>
       </div>
-      <div className="aspect-[1.15] w-1/2 overflow-hidden bg-paper">
-        <RobotClip clip={demoWord(p, "pusherClip")} still={demoWord(p, "pusherStill")} alt={demoWord(p, "cardPusherAlt")} />
-      </div>
-    </div>
+    </MotionProvider>
   );
 }
 

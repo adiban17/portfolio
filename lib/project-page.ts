@@ -90,6 +90,7 @@ const WORLD_MODEL_WORDS = [
   "startingFrame",
   "stepAhead",
   "stepsAhead",
+  "sliderLabel",
   "realStrip",
   "imaginedStrip",
 ] as const;
@@ -157,5 +158,5 @@ export function pongReady(p: Project): boolean {
 
 /** The words grokking's piece needs. It's hidden unless every one is there. */
 export function modGridReady(p: Project): boolean {
-  return ["label", "gridAlt", "slider"].every((k) => demoWord(p, k).trim() !== "");
+  return ["label", "gridAlt", "slider", "sliderLabel"].every((k) => demoWord(p, k).trim() !== "");
 }

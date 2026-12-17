@@ -25,7 +25,7 @@
   --color-line-green: #57cf66;
   --color-footer-letters: #263a58;
   --color-on-ink: #b9c6d6;
-  --color-on-blue: #e3e9ff;
+  --color-on-blue: #e5eaff;
   --color-on-green: #1f4a36;
   --color-edge: #c2ced7;
   --color-step-1: #c9d4de;
@@ -135,6 +135,8 @@
   --spacing-strip-message: 76px;
   --spacing-strip-message-wide: 50px;
   --spacing-hero-text: 46%;
+  /* 600 to 899px: the stacked drawing on the right, the words on the left. */
+  --spacing-hero-drawing-mid: 46%;
   --spacing-hero-text-left: 4.55%;
   --spacing-hero-text-bottom: 5.5%;
   --container-message: 52em;
@@ -147,6 +149,8 @@
   --spacing-card-icon: clamp(14px, 1.5vw, 24px);
   /* Room kept beside the expand icon, so text never runs under it. */
   --spacing-icon-room: 58px;
+  /* The smallest area a finger can reliably hit. */
+  --spacing-tap: 44px;
   --spacing-caption: clamp(16px, 2vw, 30px);
   --spacing-home-rest: clamp(80px, 9vw, 144px);
   --spacing-home-rest-gap: clamp(40px, 7vw, 112px);
@@ -354,12 +358,30 @@
     --focus-ring: var(--color-paper);
   }
 
+  /* Nothing moves with reduced motion, except what the visitor has pressed Play on (data-play). */
   @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
+    *:not([data-play]),
+    *:not([data-play])::before,
+    *:not([data-play])::after {
       animation: none !important;
       transition: none !important;
     }
+  }
+}
+
+/*
+ * A link that looks small but taps at least 44 × 44: an invisible box centred on it.
+ * Leaves the layout alone. Not for stretched card links, which already use ::after.
+ */
+@utility tap-area {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, var(--spacing-tap));
+    height: max(100%, var(--spacing-tap));
+    translate: -50% -50%;
   }
 }

@@ -53,7 +53,7 @@ export function ProjectTop({ project, piece, pieceBottom = "default", titleWidth
                     <dt className={`text-small ${tone.secondary}`}>{f.label}</dt>
                     <dd className="m-0 mt-0.5 text-fact">
                       {f.href ? (
-                        <TextLink href={f.href} tone={tone.link}>
+                        <TextLink href={f.href} tone={tone.link} className="tap-area">
                           {f.value}
                         </TextLink>
                       ) : (

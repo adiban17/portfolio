@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { Button } from "@/components/Button";
 import { ExpandIcon } from "@/components/ExpandIcon";
+import { MotionProvider, PauseButton } from "@/components/motion/Motion";
 import { PongGame, type PongWords } from "@/components/projects/PongGame";
 import { RobotClip } from "@/components/projects/RobotClip";
 import { WorldModelFilms } from "@/components/projects/WorldModelFilms";
@@ -19,6 +20,8 @@ const project = (slug: string): Project => projects.find((p) => p.slug === slug)
 
 /** The expand icon, in the bottom-right corner of the cell it sits in. */
 const corner = "absolute right-card-icon bottom-card-icon";
+/** The pause button, in the bottom-left corner of the moving picture. */
+const pauseCorner = "absolute left-card-icon bottom-card-icon";
 
 function QuorumCard() {
   const p = project("quorum");
@@ -57,6 +60,8 @@ function WorldModelCard() {
           { src: demoWord(p, "realStrip"), alt: demoWord(p, "homeRealAlt"), caption: demoWord(p, "real"), area: "2 / 1 / 3 / 2" },
           { src: demoWord(p, "imaginedStrip"), alt: demoWord(p, "homeImaginedAlt"), caption: demoWord(p, "homeImagined"), area: "2 / 2 / 3 / 3" },
         ]}
+        pauseLabel={demoWord(p, "pauseFilms")}
+        playLabel={demoWord(p, "playFilms")}
       />
       <MosaicCell area="3 / 1 / 4 / 2" shape="full" className={`${textCell} relative justify-end`}>
         <p className="m-0 pr-icon-room text-muted">{p.home?.summary}</p>
@@ -68,23 +73,34 @@ function WorldModelCard() {
 
 function TwoRobotsCard() {
   const p = project("two-robots");
+  const pause = { pauseLabel: demoWord(p, "pauseClips"), playLabel: demoWord(p, "playClips") };
+  // The pusher comes first on phones and the arm on the left in the wide layout, so each
+  // carries the button for the layout where it's on the left, and hides it in the other.
   return (
     <MosaicCard id="two-robots" tone="ink">
-      <MosaicCell area="1 / 2 / 2 / 3" shape="full" className={textCell}>
-        <CardTitle slug={p.slug} size="text-card-lg">
-          {p.title}
-        </CardTitle>
-      </MosaicCell>
-      <MosaicCell area="2 / 2 / 3 / 3" shape="square" className="overflow-hidden bg-paper">
-        <RobotClip clip={demoWord(p, "pusherClip")} still={demoWord(p, "pusherStill")} alt={demoWord(p, "homePusherAlt")} />
-      </MosaicCell>
-      <MosaicCell area="2 / 1 / 3 / 2" shape="square" className="overflow-hidden">
-        <RobotClip clip={demoWord(p, "armClip")} still={demoWord(p, "armStill")} alt={demoWord(p, "homeArmAlt")} />
-      </MosaicCell>
-      <MosaicCell area="3 / 2 / 4 / 3" shape="full" className={`${textCell} relative justify-end`}>
-        <p className="m-0 pr-icon-room text-on-ink">{p.home?.summary}</p>
-        <ExpandIcon tone="paper" className={corner} />
-      </MosaicCell>
+      <MotionProvider>
+        <MosaicCell area="1 / 2 / 2 / 3" shape="full" className={textCell}>
+          <CardTitle slug={p.slug} size="text-card-lg">
+            {p.title}
+          </CardTitle>
+        </MosaicCell>
+        <MosaicCell area="2 / 2 / 3 / 3" shape="square" className="relative overflow-hidden bg-paper">
+          <RobotClip clip={demoWord(p, "pusherClip")} still={demoWord(p, "pusherStill")} alt={demoWord(p, "homePusherAlt")} />
+          <div className="wide:hidden">
+            <PauseButton {...pause} className={pauseCorner} />
+          </div>
+        </MosaicCell>
+        <MosaicCell area="2 / 1 / 3 / 2" shape="square" className="relative overflow-hidden">
+          <RobotClip clip={demoWord(p, "armClip")} still={demoWord(p, "armStill")} alt={demoWord(p, "homeArmAlt")} />
+          <div className="hidden wide:block">
+            <PauseButton {...pause} className={pauseCorner} />
+          </div>
+        </MosaicCell>
+        <MosaicCell area="3 / 2 / 4 / 3" shape="full" className={`${textCell} relative justify-end`}>
+          <p className="m-0 pr-icon-room text-on-ink">{p.home?.summary}</p>
+          <ExpandIcon tone="paper" className={corner} />
+        </MosaicCell>
+      </MotionProvider>
     </MosaicCard>
   );
 }

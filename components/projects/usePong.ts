@@ -32,12 +32,6 @@ export type PongWords = {
   retry: string;
 };
 
-/** Keys pressed in a text field belong to the field, not the game. */
-function typing(target: EventTarget | null) {
-  if (!(target instanceof HTMLElement)) return false;
-  return target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName);
-}
-
 type Options = {
   /** The box around the table: watched to pause the game when it scrolls away. */
   tableRef: RefObject<HTMLDivElement | null>;
@@ -56,6 +50,8 @@ export function usePong({ tableRef, agent, status, retry, words }: Options) {
   /** Where the player wants their paddle's top edge. */
   const target = useRef<number>(START.you);
   const keys = useRef({ up: false, down: false });
+  /** The Play / Stop button. With the table, it's where focus has to be for the arrow keys to steer. */
+  const buttonRef = useRef<HTMLButtonElement>(null);
   const agentRef = useRef(agent);
   useEffect(() => {
     agentRef.current = agent;
@@ -113,19 +109,29 @@ export function usePong({ tableRef, agent, status, retry, words }: Options) {
     return () => cancelAnimationFrame(frame);
   }, [running]);
 
-  // Arrow keys steer only while the game is running and on screen; otherwise they scroll the page as normal.
+  // Arrow keys steer only while the game is running, on screen, and focus is on its button or table.
+  // Anywhere else they scroll the page as normal.
   useEffect(() => {
     if (!running) return;
     const held = keys.current;
-    const set = (e: KeyboardEvent, down: boolean) => {
-      if (typing(e.target)) return;
-      if (e.key === "ArrowUp") held.up = down;
-      else if (e.key === "ArrowDown") held.down = down;
-      else return;
+    const inGame = () => {
+      const el = document.activeElement;
+      return !!el && (el === buttonRef.current || !!tableRef.current?.contains(el));
+    };
+    const onDown = (e: KeyboardEvent) => {
+      if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
+      if (!inGame()) return;
+      if (e.key === "ArrowUp") held.up = true;
+      else held.down = true;
       e.preventDefault();
     };
-    const onDown = (e: KeyboardEvent) => set(e, true);
-    const onUp = (e: KeyboardEvent) => set(e, false);
+    // Letting go always counts, even if focus has moved on since the key went down.
+    const onUp = (e: KeyboardEvent) => {
+      if (e.key === "ArrowUp") held.up = false;
+      else if (e.key === "ArrowDown") held.down = false;
+      else return;
+      if (inGame()) e.preventDefault();
+    };
     // A key released in another window never sends keyup here, so let go of everything on blur.
     const onBlur = () => {
       held.up = false;
@@ -141,7 +147,7 @@ export function usePong({ tableRef, agent, status, retry, words }: Options) {
       held.up = false;
       held.down = false;
     };
-  }, [running]);
+  }, [running, tableRef]);
 
   const steer = useCallback(
     (e: PointerEvent<SVGSVGElement>) => {
@@ -174,6 +180,8 @@ export function usePong({ tableRef, agent, status, retry, words }: Options) {
     gameRef.current = g;
     setGame(g);
     setPhase("playing");
+    // Safari doesn't focus a button when it's clicked, so put focus on the game here: the keys then steer.
+    buttonRef.current?.focus({ preventScroll: true });
     // The game waits while the table is off screen, so bring it into view rather than seem stuck.
     if (!visible) {
       const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -203,5 +211,5 @@ export function usePong({ tableRef, agent, status, retry, words }: Options) {
             : `${words.lost} ${them} ${words.to} ${you}`
           : "";
 
-  return { game, phase, steer, grab, button, score };
+  return { game, phase, steer, grab, button, buttonRef, score };
 }

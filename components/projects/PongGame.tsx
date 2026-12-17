@@ -21,7 +21,7 @@ type Props = {
 export function PongGame({ title, icon, words, areas }: Props) {
   const tableRef = useRef<HTMLDivElement>(null);
   const { agent, status, retry } = usePongAgent(tableRef);
-  const { game, phase, steer, grab, button, score } = usePong({ tableRef, agent, status, retry, words });
+  const { game, phase, steer, grab, button, buttonRef, score } = usePong({ tableRef, agent, status, retry, words });
 
   return (
     <>
@@ -31,10 +31,11 @@ export function PongGame({ title, icon, words, areas }: Props) {
         {/* Only the button sits above the card link, so the space around it still opens the project. */}
         <div className="pointer-events-none relative z-2 flex flex-wrap items-center gap-x-4 gap-y-2.5 pr-14 @max-pong-controls:mb-14 @max-pong-controls:pr-0">
           <button
+            ref={buttonRef}
             type="button"
             onClick={button.onClick}
             disabled={button.disabled}
-            className="pointer-events-auto inline-flex min-h-12 cursor-pointer items-center justify-center rounded-full bg-paper px-6 font-sans text-small leading-none font-medium whitespace-nowrap text-ink transition-colors hover:bg-on-blue disabled:cursor-default disabled:opacity-60 disabled:hover:bg-paper"
+            className="pointer-events-auto inline-flex min-h-12 cursor-pointer items-center justify-center rounded-full bg-paper px-6 font-sans text-small leading-none font-medium whitespace-nowrap text-ink transition-[color,background-color] hover:bg-on-blue disabled:cursor-default disabled:opacity-60 disabled:hover:bg-paper"
           >
             {button.label}
           </button>

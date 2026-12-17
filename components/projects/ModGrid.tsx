@@ -14,9 +14,11 @@ type Props = {
   alt: string;
   /** "Wraps around at", followed by the number. */
   slider: string;
+  /** The slider's name for screen readers. The visible label shows the number instead. */
+  sliderLabel: string;
 };
 
-export function ModGrid({ label, alt, slider }: Props) {
+export function ModGrid({ label, alt, slider, sliderLabel }: Props) {
   const [n, setN] = useState<number>(MOD_GRID.start);
   const sliderId = useId();
   const paths = gridPaths(MOD_GRID.columns, MOD_GRID.rows, n);
@@ -44,6 +46,7 @@ export function ModGrid({ label, alt, slider }: Props) {
           max={MOD_GRID.max}
           step={1}
           value={n}
+          aria-label={sliderLabel}
           aria-valuetext={text}
           onChange={(e) => setN(Number(e.target.value))}
           className="h-11 min-w-0 flex-[1_1_260px] accent-blue"

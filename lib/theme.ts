@@ -18,7 +18,7 @@ export const colours: ThemeColour[] = [
   { name: "line-green", value: "#57CF66", use: "Winning connections in the hero" },
   { name: "footer-letters", value: "#263A58", use: "BANERJEE in the footer" },
   { name: "on-ink", value: "#B9C6D6", use: "Secondary text on ink" },
-  { name: "on-blue", value: "#E3E9FF", use: "Secondary text on blue" },
+  { name: "on-blue", value: "#E5EAFF", use: "Secondary text on blue" },
   { name: "on-green", value: "#1F4A36", use: "Secondary text on green" },
   { name: "edge", value: "#C2CED7", use: "Outline of a ground box on ground" },
   { name: "step-1", value: "#C9D4DE", use: "First step block (3, 4 and 5 steps)" },

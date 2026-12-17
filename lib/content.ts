@@ -54,8 +54,8 @@ export function projectsWithPages(all: readonly Project[] = projects): Project[]
  */
 export const homeCardFields: Readonly<Record<string, readonly string[]>> = {
   quorum: ["homeDocuments", "homePacketAlt", "scoreAlt", "homeScore"],
-  "world-model": ["realStrip", "imaginedStrip", "homeRealAlt", "homeImaginedAlt", "real", "homeImagined"],
-  "two-robots": ["pusherClip", "pusherStill", "homePusherAlt", "armClip", "armStill", "homeArmAlt"],
+  "world-model": ["realStrip", "imaginedStrip", "homeRealAlt", "homeImaginedAlt", "real", "homeImagined", "pauseFilms", "playFilms"],
+  "two-robots": ["pusherClip", "pusherStill", "homePusherAlt", "armClip", "armStill", "homeArmAlt", "pauseClips", "playClips"],
   "ping-pong": ["play", "stop", "again", "you", "agent", "won", "lost", "to", "tableAlt"],
 };
 

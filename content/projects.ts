@@ -17,9 +17,11 @@ export type Category = {
 export const filterAll = {
   label: "Everything",
   groupLabel: "Filter projects",
-  /** Read out to screen readers when the filter changes. {count} is filled in. */
+  /** Read out to screen readers when the filter changes. {count} and {category} are filled in. */
   showing: "Showing {count} projects",
   showingOne: "Showing 1 project",
+  showingIn: "Showing {count} projects in {category}",
+  showingInOne: "Showing 1 project in {category}",
 };
 
 export const categories: readonly Category[] = [
@@ -271,9 +273,14 @@ export const projects: readonly Project[] = [
       cardImaginedAlt: "The same eleven frames as imagined, turning into a blur",
       play: "Play",
       pause: "Pause",
+      /** The round button on the home card. */
+      pauseFilms: "Pause the films",
+      playFilms: "Play the films",
       startingFrame: "Starting frame",
       stepAhead: "step ahead",
       stepsAhead: "steps ahead",
+      /** What screen readers call the slider, so its name doesn't change as it moves. */
+      sliderLabel: "Steps ahead",
       // Eleven 120 × 120 frames side by side.
       realStrip: "/media/world-model-real.png",
       imaginedStrip: "/media/world-model-imagined.png",
@@ -373,6 +380,9 @@ export const projects: readonly Project[] = [
       pusherStill: "/media/pusher-still.png",
       play: "Play",
       pause: "Pause",
+      /** The round button on the home and /projects cards. */
+      pauseClips: "Pause the clips",
+      playClips: "Play the clips",
     },
     home: { summary: "It sees a camera image, reads an instruction and moves the right robot." },
   },
@@ -484,6 +494,8 @@ export const projects: readonly Project[] = [
       label: "Addition that wraps around",
       gridAlt: "Addition table shaded by the answer. The stripes repeat each time the numbers wrap around.",
       slider: "Wraps around at",
+      /** What screen readers call the slider, so its name doesn't change as it moves. */
+      sliderLabel: "Clock size",
       train: "Training accuracy",
       test: "Test accuracy",
       steps: "Steps, on a log scale",

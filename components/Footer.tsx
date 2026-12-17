@@ -20,7 +20,7 @@ export function Footer() {
           <TextLink
             href={mailto}
             tone="on-ink"
-            className="mt-7 inline-block text-footer-email [overflow-wrap:anywhere]"
+            className="tap-area mt-7 inline-block text-footer-email [overflow-wrap:anywhere]"
           >
             {profile.email}
           </TextLink>

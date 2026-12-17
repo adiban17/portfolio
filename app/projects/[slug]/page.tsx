@@ -57,6 +57,7 @@ const pieces: Record<string, (p: Project) => ReactNode> = {
         startingFrame={demoWord(p, "startingFrame")}
         stepAhead={demoWord(p, "stepAhead")}
         stepsAhead={demoWord(p, "stepsAhead")}
+        sliderLabel={demoWord(p, "sliderLabel")}
       />
     ) : null,
   "two-robots": (p) =>
@@ -94,7 +95,12 @@ const pieces: Record<string, (p: Project) => ReactNode> = {
     ) : null,
   grokking: (p) =>
     modGridReady(p) ? (
-      <ModGrid label={demoWord(p, "label")} alt={demoWord(p, "gridAlt")} slider={demoWord(p, "slider")} />
+      <ModGrid
+        label={demoWord(p, "label")}
+        alt={demoWord(p, "gridAlt")}
+        slider={demoWord(p, "slider")}
+        sliderLabel={demoWord(p, "sliderLabel")}
+      />
     ) : null,
 };
 

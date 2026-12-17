@@ -23,9 +23,11 @@ type Props = StepWords & {
   films: readonly [Film, Film];
   play: string;
   pause: string;
+  /** The slider's name for screen readers. The visible label shows the step instead. */
+  sliderLabel: string;
 };
 
-export function WorldModelFrames({ label, films, play, pause, ...stepWords }: Props) {
+export function WorldModelFrames({ label, films, play, pause, sliderLabel, ...stepWords }: Props) {
   const [k, setK] = useState(START);
   const [playing, setPlaying] = useState(false);
   const timer = useRef<ReturnType<typeof setInterval>>(undefined);
@@ -83,6 +85,7 @@ export function WorldModelFrames({ label, films, play, pause, ...stepWords }: Pr
           max={WORLD_MODEL_STEPS}
           step={1}
           value={k}
+          aria-label={sliderLabel}
           aria-valuetext={text}
           onChange={(e) => {
             stop();

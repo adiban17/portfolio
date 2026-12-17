@@ -11,7 +11,7 @@ export function ResumeText({ className = "" }: Props) {
       <p className="m-0 mt-3 flex flex-wrap gap-x-5.5 gap-y-1 text-muted">
         {resume.contact.map((c) =>
           c.href ? (
-            <a key={c.label} href={c.href}>
+            <a key={c.label} href={c.href} className="tap-area">
               {c.label}
             </a>
           ) : (

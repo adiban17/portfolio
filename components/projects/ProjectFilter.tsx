@@ -67,8 +67,17 @@ export function FilterView({ active, sections, onChoose }: ViewProps) {
   );
 }
 
-const showing = (count: number) =>
-  count === 1 ? filterAll.showingOne : filterAll.showing.replace("{count}", String(count));
+/** What the filter now shows, naming the category so each change reads differently. */
+const showing = (count: number, category?: string) => {
+  const words = category
+    ? count === 1
+      ? filterAll.showingInOne
+      : filterAll.showingIn
+    : count === 1
+      ? filterAll.showingOne
+      : filterAll.showing;
+  return words.replace("{count}", String(count)).replace("{category}", category ?? "");
+};
 
 /** The filter, following ?type= in the address, and telling screen readers what changed. */
 export function LiveFilter({ sections }: { sections: readonly FilterSection[] }) {
@@ -82,7 +91,7 @@ export function LiveFilter({ sections }: { sections: readonly FilterSection[] })
   if (shown !== active) {
     setShown(active);
     const count = known ? known.count : sections.reduce((n, s) => n + s.count, 0);
-    setMessage(showing(count));
+    setMessage(showing(count, known?.name));
   }
 
   function choose(e: MouseEvent<HTMLAnchorElement>, href: string) {

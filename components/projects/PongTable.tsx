@@ -22,6 +22,8 @@ export function PongTable({ game, phase, alt, steer, grab, className = "" }: Pro
       className={`block ${phase === "playing" ? "touch-none" : "touch-pan-y"} ${className}`.trim()}
       role="img"
       aria-label={alt}
+      // Not a tab stop, but clicking or tapping the table focuses it, so the arrow keys keep steering.
+      tabIndex={-1}
       onPointerMove={steer}
       onPointerDown={grab}
     >

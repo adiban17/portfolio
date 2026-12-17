@@ -5,7 +5,7 @@ type Variant = "main" | "outline" | "on-dark";
 type Size = "default" | "header";
 
 const base =
-  "inline-flex items-center justify-center rounded-full px-6 font-sans text-small leading-none font-medium whitespace-nowrap no-underline cursor-pointer transition-colors";
+  "inline-flex items-center justify-center rounded-full px-6 font-sans text-small leading-none font-medium whitespace-nowrap no-underline cursor-pointer transition-[color,background-color]";
 
 const variants: Record<Variant, string> = {
   main: "bg-blue text-paper hover:bg-blue-dark hover:text-paper",

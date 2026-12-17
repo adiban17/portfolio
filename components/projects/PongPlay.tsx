@@ -19,7 +19,7 @@ type Props = {
 export function PongPlay({ label, words, hint }: Props) {
   const tableRef = useRef<HTMLDivElement>(null);
   const { agent, status, retry } = usePongAgent(tableRef);
-  const { game, phase, steer, grab, button, score } = usePong({ tableRef, agent, status, retry, words });
+  const { game, phase, steer, grab, button, buttonRef, score } = usePong({ tableRef, agent, status, retry, words });
 
   return (
     <section aria-label={label}>
@@ -28,6 +28,7 @@ export function PongPlay({ label, words, hint }: Props) {
       </div>
       <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
         <button
+          ref={buttonRef}
           type="button"
           onClick={button.onClick}
           disabled={button.disabled}

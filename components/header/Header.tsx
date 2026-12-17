@@ -51,7 +51,7 @@ export function Header({ tone = "ground", currentPath }: Props) {
               key={item.href}
               href={item.href}
               aria-current={current ? "page" : undefined}
-              className={`inline-flex min-h-11 items-center ${text} ${
+              className={`tap-area inline-flex min-h-11 items-center ${text} ${
                 current ? currentLink : otherLink
               }`}
             >

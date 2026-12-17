@@ -245,8 +245,9 @@ export function HeroNetwork({ children }: Props) {
 
   return (
     <>
-      <div className="relative">
-        <Layout g={NARROW} id={`${id}n`} className="wide:hidden" strokes={strokes} cells={cells} reading={reading} readOut={readOut} pad={pad} />
+      {/* 600 to 899px: the stacked drawing on the right and the words (children) on the left. */}
+      <div className="relative btn:max-wide:flex btn:max-wide:flex-row-reverse btn:max-wide:items-center">
+        <Layout g={NARROW} id={`${id}n`} className="wide:hidden btn:max-wide:w-hero-drawing-mid btn:max-wide:shrink-0" strokes={strokes} cells={cells} reading={reading} readOut={readOut} pad={pad} />
         <Layout g={WIDE} id={`${id}w`} className="hidden wide:block" strokes={strokes} cells={cells} reading={reading} readOut={readOut} pad={pad} />
         {children}
       </div>
@@ -271,7 +272,7 @@ export function HeroNetwork({ children }: Props) {
 }
 
 const stripButton =
-  "min-h-11 cursor-pointer border-0 bg-transparent p-0 font-sans text-nav font-medium text-blue underline decoration-1 underline-offset-4";
+  "min-h-11 cursor-pointer border-0 bg-transparent p-0 font-sans text-nav font-medium text-blue-dark underline decoration-1 underline-offset-4 hover:text-ink";
 
 type PadHandlers = {
   onPointerDown: (e: PointerEvent<HTMLDivElement>) => void;

@@ -186,6 +186,7 @@ describe("worldModelFramesReady", () => {
     expect(without("realStrip")).toBe(false);
     expect(without("stepsAhead")).toBe(false);
     expect(without("imaginedAlt")).toBe(false);
+    expect(without("sliderLabel")).toBe(false);
     expect(worldModelFramesReady({ ...worldModel, demo: undefined })).toBe(false);
   });
 });
@@ -261,5 +262,6 @@ describe("modGridReady", () => {
     expect(without("label")).toBe(false);
     expect(without("gridAlt")).toBe(false);
     expect(without("slider")).toBe(false);
+    expect(without("sliderLabel")).toBe(false);
   });
 });
