@@ -152,8 +152,10 @@
   --spacing-table-x: 22px;
   --spacing-table-y: 18px;
   --spacing-table: 150px;
-  /* The table itself: 150px less the cell padding, so the practice note never squeezes it. */
+  /* The table itself: 150px less the cell padding. */
   --spacing-table-court: 114px;
+  /* The table at the top of the ping pong page. */
+  --spacing-pong-page: clamp(230px, 33vw, 520px);
   --container-section-heading: 10.5em;
   --container-card-text: 30em;
   --container-home-text: 34em;

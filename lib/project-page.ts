@@ -147,6 +147,14 @@ export function stepBasis(n: number): "pair" | "row" {
 /** Grokking's addition table (design/SPEC.md): 48 × 16, wrapping at 5 to 31, opening at 13. */
 export const MOD_GRID = { columns: 48, rows: 16, min: 5, max: 31, start: 13 } as const;
 
+/** The words the ping pong game needs, on the home card and its page. */
+export const PONG_WORDS = ["play", "stop", "again", "you", "agent", "won", "lost", "to", "tableAlt", "loading", "failed", "retry"] as const;
+
+/** Whether the ping pong game has all its words. It's hidden unless every one is there. */
+export function pongReady(p: Project): boolean {
+  return [...PONG_WORDS, "label", "hint"].every((k) => demoWord(p, k).trim() !== "");
+}
+
 /** The words grokking's piece needs. It's hidden unless every one is there. */
 export function modGridReady(p: Project): boolean {
   return ["label", "gridAlt", "slider"].every((k) => demoWord(p, k).trim() !== "");

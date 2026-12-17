@@ -26,14 +26,18 @@ export const ANGLE_DIVISOR = 5;
 export const KEY_STEP = 8;
 
 /*
- * The stand-in opponent. My trained agent isn't ready yet, so for now the right
- * paddle simply follows the ball. It moves at most STAND_IN_SPEED a tick and meets
- * the ball STAND_IN_AIM off-centre, on the side that sends it away from you. After
- * RALLY_LIMIT hits in one rally it stops chasing, so every rally ends.
+ * The stand-in: a simple opponent that follows the ball, used by the tests and as one of the
+ * agent's training opponents (the site plays the trained agent, through step's `theirMove`).
+ * It moves at most STAND_IN_SPEED a tick and meets the ball STAND_IN_AIM off-centre, on the
+ * side that sends it away from you. After RALLY_LIMIT hits in one rally it stops chasing, so
+ * every rally ends.
  */
 export const STAND_IN_SPEED = 6;
 export const STAND_IN_AIM = 4;
 export const RALLY_LIMIT = 16;
+
+/** How far a trained agent moves the right paddle each tick (see pong-agent/). It never tires. */
+export const AGENT_STEP = 6;
 
 export const START = { you: 88, them: 70 } as const;
 
@@ -96,8 +100,11 @@ function standInTarget(ballY: number, you: number) {
   return ballY - PADDLE.height / 2 - away * STAND_IN_AIM;
 }
 
-/** One tick of play. `yourTop` is where you want your paddle's top edge. A finished game doesn't change. */
-export function step(game: Game, yourTop: number): Game {
+/**
+ * One tick of play. `yourTop` is where you want your paddle's top edge. `theirMove`, when given,
+ * moves the right paddle by that much (an agent's choice) in place of the stand-in. A finished game doesn't change.
+ */
+export function step(game: Game, yourTop: number, theirMove?: number): Game {
   if (game.over) return game;
 
   const you = clampPaddle(yourTop);
@@ -115,9 +122,11 @@ export function step(game: Game, yourTop: number): Game {
     vy = -Math.abs(vy);
   }
 
-  const tired = game.rallyHits >= RALLY_LIMIT;
+  const agent = theirMove !== undefined;
+  const tired = !agent && game.rallyHits >= RALLY_LIMIT;
   let them = game.them;
-  if (!tired) them = clampPaddle(them + clampMove(standInTarget(y, you) - them, STAND_IN_SPEED));
+  if (agent) them = clampPaddle(them + theirMove);
+  else if (!tired) them = clampPaddle(them + clampMove(standInTarget(y, you) - them, STAND_IN_SPEED));
 
   // Paddles. The ball has to cross a paddle's face during this tick, so even at top speed it can't jump past one.
   let rallyHits = game.rallyHits;

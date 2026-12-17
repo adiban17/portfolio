@@ -18,9 +18,10 @@ pip install -r requirements.txt
 | Tune the beginner and good players | `python calibrate.py` | `levels.json` |
 | Save games for the rules check | `python make_parity.py` | `parity.json` (checked by `parity.test.ts` in `npm test`) |
 | Test the old January 2026 agent | `python old_agent.py --weights <old ai_brain.npz>` | `old_agent.json` |
-| Train (10M steps, about 12 minutes on an M1) | `python train.py` | `checkpoints/steps_*.zip` and `.json` |
+| Train (10M steps, about 11 minutes on an M1) | `python train.py` | `checkpoints/steps_*.zip` and `.json` |
 | Test every saved copy | `python evaluate.py` | `results.json`, `results.md` |
-| Export one copy for the website | `python export.py --copy <steps>` | `weights.json`, `moments.json` |
+| Test against players who anticipate | `python evaluate.py --tough --old <old ai_brain.npz>` | `results_tough.json`, `results_tough.md` |
+| Export the website's agent (the copy at 10M steps) | `python export.py --copy 10000000` | `weights.json`, `moments.json` (checked by `lib/pong-agent.test.ts`) |
 | Python checks | `python -m unittest` | |
 
 Everything uses fixed seeds, so the same commands give the same numbers. `checkpoints/` and
@@ -31,5 +32,6 @@ Everything uses fixed seeds, so the same commands give the same numbers. `checkp
 - `pong.py`: the rules, line for line from `lib/pong.ts`. The right paddle is moved either by the stand-in
   or by the agent (6 units a tick, never gives up).
 - `players.py`: simulated people (the average player from `lib/pong.test.ts`, plus a beginner and a good
-  player), the stand-in on the left, earlier copies of the agent, and the network maths in numpy.
+  player, who chase the ball late; and casual, steady and sharp players, who work out where it will
+  arrive), the stand-in on the left, earlier copies of the agent, and the network maths in numpy.
 - `env.py`: the Gymnasium environment: inputs, moves, rewards and the mix of opponents.

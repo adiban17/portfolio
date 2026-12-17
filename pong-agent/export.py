@@ -1,14 +1,14 @@
-"""Step 5: exports one saved copy for the website, and records 20 moments of its play.
+"""Step 5: exports one saved copy for the website, with recorded moments of play to check the TypeScript against.
 
-    python export.py --copy 2500000        # writes weights.json and moments.json
+    python export.py --copy 10000000        # writes weights.json and moments.json
 
-weights.json : the policy network (6 -> 64 -> 64 -> 3, tanh), the input order and scaling, the moves.
-               Numbers are rounded to the float32 values the network was trained with.
-moments.json : 20 moments from a game against the average player: what it saw (the game and the 6
-               scaled inputs), its 3 outputs and the move it chose. The outputs are worked out from
-               weights.json itself, so a TypeScript version can be checked against them.
+weights.json : { name, inputs, actions, activation, layers: [{ rows, cols, w, b }] }. w is rows x cols,
+               row by row, and b is cols long, both float32 little-endian in base64: exact and small.
+moments.json : 20 moments from a game against the average player: the game, the 6 inputs, the 3 outputs
+               and the move. The outputs are worked out from weights.json as written, and
+               lib/pong-agent.test.ts checks the TypeScript against them.
 """
-import argparse, json, os
+import argparse, base64, json, os
 
 import numpy as np
 
@@ -18,31 +18,37 @@ import pong
 N_MOMENTS = 20
 
 
-def short(a):
-    """float32 numbers written as briefly as they can be and still read back the same."""
-    return np.vectorize(lambda v: float(str(np.float32(v))), otypes=[float])(a).tolist()
+def b64(a):
+    return base64.b64encode(np.ascontiguousarray(a, dtype="<f4").tobytes()).decode("ascii")
 
 
-def weights_doc(net, steps):
-    layers = net.to_dict()
+def unb64(s, shape):
+    return np.frombuffer(base64.b64decode(s), dtype="<f4").astype(np.float64).reshape(shape)
+
+
+def weights_doc(net, name):
+    w0, b0, w1, b1, w_out, b_out = net.layers
     return {
-        "copy": steps,
-        "inputs": [{"name": n, "divide_by": s} for n, s in zip(players.INPUTS, (
-            players.X_SCALE, players.Y_SCALE, players.VX_SCALE, players.VY_SCALE, players.PADDLE_SCALE, players.PADDLE_SCALE))],
+        "name": name,
+        "inputs": players.INPUTS,
         "actions": [{"name": n, "move": m} for n, m in zip(players.ACTIONS, players.MOVES)],
         "activation": "tanh",
-        "layers": [{"w": short(layers[w]), "b": short(layers[b])} for w, b in (("w0", "b0"), ("w1", "b1"), ("w_out", "b_out"))],
+        "layers": [{"rows": int(w.shape[0]), "cols": int(w.shape[1]), "w": b64(w), "b": b64(b)}
+                   for w, b in ((w0, b0), (w1, b1), (w_out, b_out))],
     }
 
 
 def net_from_doc(doc):
-    (l0, l1, l2) = doc["layers"]
-    return players.Net(l0["w"], l0["b"], l1["w"], l1["b"], l2["w"], l2["b"])
+    arrays = []
+    for L in doc["layers"]:
+        arrays += [unb64(L["w"], (L["rows"], L["cols"])), unb64(L["b"], (L["cols"],))]
+    return players.Net(*arrays)
 
 
 def moments(net, seed=players.EVAL_SEED):
     """Plays one game against the average player and picks 20 moments, spread through the game,
-    with each of the three moves represented."""
+    with each of the three moves represented when it can be."""
+    observe = players.observe
     player = players.SimPlayer(players.seeded(seed), **players.AVERAGE)
     g = pong.new_game()
     seen, ticks = [], []
@@ -52,7 +58,7 @@ def moments(net, seed=players.EVAL_SEED):
         seen.append(g.y)
         if len(seen) > 60:
             seen.pop(0)
-        obs = players.observe(g)
+        obs = observe(g)
         out = net.outputs(obs)
         a = int(np.argmax(out))
         ticks.append(dict(tick=t, ball=dict(x=g.x, y=g.y, vx=g.vx, vy=g.vy), own_paddle=g.them, other_paddle=g.you,
@@ -72,22 +78,27 @@ def moments(net, seed=players.EVAL_SEED):
     return sorted(picked, key=lambda m: m["tick"]), len(ticks), pong.winner(g)
 
 
+def copy_net(steps, folder):
+    with open(os.path.join(folder, f"steps_{steps:08d}.json")) as f:
+        return players.Net.from_dict(json.load(f))
+
+
+def write(path, doc, **kw):
+    with open(path, "w") as f:
+        json.dump(doc, f, **kw)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--copy", type=int, required=True, help="training steps of the saved copy, e.g. 2500000")
+    ap.add_argument("--copy", type=int, required=True, help="training steps of the saved copy, e.g. 10000000")
     ap.add_argument("--checkpoints", default="checkpoints")
     ap.add_argument("--out", default=".")
     args = ap.parse_args()
-    with open(os.path.join(args.checkpoints, f"steps_{args.copy:08d}.json")) as f:
-        net = players.Net.from_dict(json.load(f))
-    doc = weights_doc(net, args.copy)
     os.makedirs(args.out, exist_ok=True)
-    with open(os.path.join(args.out, "weights.json"), "w") as f:
-        json.dump(doc, f, separators=(",", ":"))
-    exported = net_from_doc(doc)
-    ms, length, won = moments(exported)
-    with open(os.path.join(args.out, "moments.json"), "w") as f:
-        json.dump(dict(copy=args.copy, opponent="average", seed=players.EVAL_SEED, game_ticks=length,
-                       game_winner="agent" if won == "them" else "other", moments=ms), f, indent=1)
-    n = sum(np.size(L["w"]) + np.size(L["b"]) for L in doc["layers"])
-    print(f"wrote weights.json ({n:,} numbers) and moments.json ({len(ms)} moments) for the copy at {args.copy:,} steps")
+    doc = weights_doc(copy_net(args.copy, args.checkpoints), f"Copy at {args.copy:,} steps")
+    write(os.path.join(args.out, "weights.json"), doc, separators=(",", ":"))
+    ms, length, won = moments(net_from_doc(doc))
+    write(os.path.join(args.out, "moments.json"), dict(copy=args.copy, opponent="average", seed=players.EVAL_SEED,
+          game_ticks=length, game_winner="agent" if won == "them" else "other", moments=ms), indent=1)
+    size = os.path.getsize(os.path.join(args.out, "weights.json"))
+    print(f"wrote weights.json ({size / 1024:.0f} KB) and moments.json ({len(ms)} moments) for the copy at {args.copy:,} steps")

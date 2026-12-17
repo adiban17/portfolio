@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  AGENT_STEP,
   BALL_RADIUS,
   PADDLE,
   PADDLE_MAX,
@@ -121,6 +122,29 @@ describe("paddles", () => {
   it("stay on the table", () => {
     expect(step(newGame(), -50).you).toBe(0);
     expect(step(newGame(), 999).you).toBe(PADDLE_MAX);
+  });
+});
+
+describe("an agent on the right paddle", () => {
+  const theirFace = PADDLE.theirX - BALL_RADIUS;
+
+  it("moves by the agent's choice, and stays on the table", () => {
+    const g = placed({ x: 480, vx: 6, vy: 0 }, { them: 100 });
+    expect(step(g, 88, -AGENT_STEP).them).toBe(94);
+    expect(step(g, 88, AGENT_STEP).them).toBe(106);
+    expect(step(g, 88, 0).them).toBe(100);
+    expect(step(placed({ x: 480, vx: 6, vy: 0 }, { them: 2 }), 88, -AGENT_STEP).them).toBe(0);
+  });
+
+  it("never gives up, however long the rally", () => {
+    const g = step(placed({ x: theirFace - 4, y: 120, vx: 10, vy: 0 }, { them: 88, rallyHits: RALLY_LIMIT + 20 }), 88, 0);
+    expect(g.ball.vx).toBeCloseTo(-10.6);
+  });
+
+  it("leaves the stand-in alone when no move is given", () => {
+    const g = placed({ x: 480, y: 120, vx: 6, vy: 0 });
+    expect(step(g, 88)).toEqual(step(g, 88, undefined));
+    expect(step(g, 88).them).not.toBe(g.them);
   });
 });
 

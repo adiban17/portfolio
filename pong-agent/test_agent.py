@@ -71,6 +71,54 @@ class View(unittest.TestCase):
         self.assertEqual(pong.TABLE_W - pong.YOUR_FACE, pong.THEIR_FACE)
 
 
+class Anticipators(unittest.TestCase):
+    def throw(self, rng):
+        """A ball somewhere on the right half, heading left at a random speed and angle."""
+        return dict(x=rng.uniform(500, 900), y=rng.uniform(15, 225), vx=-rng.uniform(4, 17), vy=rng.uniform(-8.4, 8.4))
+
+    def test_work_out_exactly_where_the_ball_arrives_bounces_included(self):
+        rng = np.random.default_rng(5)
+        bounced = 0
+        for _ in range(500):
+            b = self.throw(rng)
+            y = players.arrival(**b)
+            top = pong.clamp_paddle(y - pong.PADDLE_H / 2)
+            g = placed(**b, you=top, them=0)
+            hit, walls = None, 0
+            while hit is None and not g.over:
+                before = g.vy
+                hit, point = pong.step(g, top, 0, None)
+                self.assertIsNone(point)
+                walls += hit is None and (g.vy > 0) != (before > 0)
+            bounced += walls >= 2
+            self.assertEqual(hit, "you")
+            self.assertAlmostEqual(g.vy, (y - top - pong.PADDLE_H / 2) / pong.ANGLE_DIVISOR, places=9)
+        self.assertGreater(bounced, 0)
+
+    def test_aim_error_grows_with_ball_speed_and_stays_in_range(self):
+        for level, lv in players.TOUGH.items():
+            for seed in range(200):
+                p = players.Anticipator(players.seeded(seed), **lv)
+                b = self.throw(np.random.default_rng(seed))
+                g = placed(**b, you=88)
+                for _ in range(lv["react"] + 1):
+                    p(g, [g.y])
+                spread = lv["base"] * np.hypot(b["vx"], b["vy"]) / 6
+                error = p.target - (players.arrival(**b) - pong.PADDLE_H / 2)
+                self.assertLessEqual(abs(error), spread, level)
+
+    def test_hold_while_reacting_then_move_and_drift_back_when_the_ball_goes_away(self):
+        p = players.Anticipator(players.seeded(1), react=15, base=0, speed=12)
+        g = placed(x=700, y=200, vx=-6, vy=0, you=20)
+        for _ in range(15):
+            self.assertEqual(p(g, [g.y]), 20)
+        self.assertEqual(p(g, [g.y]), 32)                       # moving now, 12 a tick towards the ball
+        g = placed(x=300, y=200, vx=6, vy=0, you=20)
+        self.assertEqual(p(g, [g.y]), 32)                       # ball going away: back towards the middle (88)
+        g.you = 80
+        self.assertEqual(p(g, [g.y]), 88)
+
+
 class Rewards(unittest.TestCase):
     def setUp(self):
         self.e = env_module.PongEnv()
@@ -125,7 +173,7 @@ class SavedCopies(unittest.TestCase):
         path = any_copy()
         steps = int(os.path.basename(path)[6:14])
         net = players.Net.from_dict(read_json(path.replace(".zip", ".json")))
-        doc = export.weights_doc(net, steps)
+        doc = export.weights_doc(net, f"Copy at {steps:,} steps")
         with tempfile.TemporaryDirectory() as d:
             p = os.path.join(d, "weights.json")
             with open(p, "w") as f:

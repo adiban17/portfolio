@@ -8,7 +8,7 @@ import { experience } from "./experience";
 import { now } from "./now";
 import { pages } from "./pages";
 import * as profile from "./profile";
-import { filterAll, pongPractice, projectLabels, projects } from "./projects";
+import { filterAll, projectLabels, projects } from "./projects";
 import { resume } from "./resume";
 
 const published = publishedProjects();
@@ -22,7 +22,6 @@ const content = {
   projects: published,
   categories: visibleCategories(),
   filterAll,
-  pongPractice,
   projectLabels,
   resume,
 };

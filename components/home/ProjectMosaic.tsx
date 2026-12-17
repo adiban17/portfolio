@@ -5,9 +5,10 @@ import { PongGame, type PongWords } from "@/components/projects/PongGame";
 import { RobotClip } from "@/components/projects/RobotClip";
 import { WorldModelFilms } from "@/components/projects/WorldModelFilms";
 import { home } from "@/content/home";
-import { pongPractice, projects, type Project } from "@/content/projects";
+import { projects, type Project } from "@/content/projects";
 import { demoWord, demoWords } from "@/lib/content";
 import { MOSAIC_ASPECT, MOSAIC_MIN_HEIGHT } from "@/lib/mosaic";
+import { PONG_WORDS, pongReady } from "@/lib/project-page";
 import { CardTitle, MosaicCard } from "./MosaicCard";
 import { MosaicCell, textCell } from "./MosaicCell";
 import { QuorumDocuments, QuorumScore } from "./QuorumDrawing";
@@ -90,30 +91,28 @@ function TwoRobotsCard() {
 
 function PingPongCard() {
   const p = project("ping-pong");
-  const pongWords: PongWords = {
-    play: demoWord(p, "play"),
-    stop: demoWord(p, "stop"),
-    again: demoWord(p, "again"),
-    you: demoWord(p, "you"),
-    agent: demoWord(p, "agent"),
-    won: demoWord(p, "won"),
-    lost: demoWord(p, "lost"),
-    to: demoWord(p, "to"),
-    tableAlt: demoWord(p, "tableAlt"),
-  };
+  const title = (
+    <CardTitle slug={p.slug} size="text-card">
+      {p.title}
+    </CardTitle>
+  );
+  const icon = <ExpandIcon tone="paper" className={corner} />;
   return (
     <MosaicCard id="ping-pong" tone="blue">
-      <PongGame
-        title={
-          <CardTitle slug={p.slug} size="text-card">
-            {p.title}
-          </CardTitle>
-        }
-        icon={<ExpandIcon tone="paper" className={corner} />}
-        words={pongWords}
-        note={pongPractice.show ? pongPractice.note : undefined}
-        areas={{ top: "1 / 2 / 2 / 3", table: "2 / 1 / 3 / 4" }}
-      />
+      {pongReady(p) ? (
+        <PongGame
+          title={title}
+          icon={icon}
+          words={Object.fromEntries(PONG_WORDS.map((k) => [k, demoWord(p, k)])) as PongWords}
+          areas={{ top: "1 / 2 / 2 / 3", table: "2 / 1 / 3 / 4" }}
+        />
+      ) : (
+        // Without all its words the game is hidden; the card still opens the project.
+        <MosaicCell area="1 / 2 / 2 / 3" shape="full" className={`${textCell} relative`}>
+          {title}
+          {icon}
+        </MosaicCell>
+      )}
     </MosaicCard>
   );
 }

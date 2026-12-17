@@ -1,6 +1,6 @@
 import { ExpandIcon } from "@/components/ExpandIcon";
 import { CardTitle } from "@/components/home/MosaicCard";
-import { pongPractice, type Project } from "@/content/projects";
+import type { Project } from "@/content/projects";
 import { cardLink } from "@/lib/content";
 import type { Tone } from "@/lib/theme";
 import { CardPicture } from "./CardPictures";
@@ -61,9 +61,6 @@ export function ProjectCard({ project }: { project: Project }) {
         {showMeta ? <p className={`m-0 text-small ${tone.secondary}`}>{meta}</p> : null}
         <p className="m-0 max-w-project-text">{project.summary}</p>
         {project.placing ? <p className="m-0 max-w-project-text">{project.placing}</p> : null}
-        {project.slug === "ping-pong" && pongPractice.show ? (
-          <p className={`m-0 text-small ${tone.secondary}`}>{pongPractice.note}</p>
-        ) : null}
         {project.tools.length > 0 ? (
           <p className={`m-0 mt-auto pt-3 text-small ${hasPage ? "pr-15" : ""} ${tone.secondary}`}>
             {project.tools.join(", ")}

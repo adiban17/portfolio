@@ -1,0 +1,570 @@
+{
+ "games": 300,
+ "seed": 20261217,
+ "max_ticks": 20000,
+ "players": {
+  "casual": {
+   "react": 20,
+   "base": 22,
+   "speed": 10
+  },
+  "steady": {
+   "react": 15,
+   "base": 18,
+   "speed": 12
+  },
+  "sharp": {
+   "react": 12,
+   "base": 15,
+   "speed": 15
+  }
+ },
+ "rows": [
+  {
+   "steps": "old",
+   "casual": {
+    "won": 42,
+    "unfinished": 0,
+    "hits": 12142,
+    "points": 1188
+   },
+   "steady": {
+    "won": 11,
+    "unfinished": 0,
+    "hits": 13032,
+    "points": 1093
+   },
+   "sharp": {
+    "won": 0,
+    "unfinished": 0,
+    "hits": 13427,
+    "points": 961
+   }
+  },
+  {
+   "steps": 50000,
+   "casual": {
+    "won": 0,
+    "unfinished": 0,
+    "hits": 1846,
+    "points": 900
+   },
+   "steady": {
+    "won": 0,
+    "unfinished": 0,
+    "hits": 1884,
+    "points": 900
+   },
+   "sharp": {
+    "won": 0,
+    "unfinished": 0,
+    "hits": 1920,
+    "points": 900
+   }
+  },
+  {
+   "steps": 100000,
+   "casual": {
+    "won": 0,
+    "unfinished": 0,
+    "hits": 1452,
+    "points": 900
+   },
+   "steady": {
+    "won": 0,
+    "unfinished": 0,
+    "hits": 1418,
+    "points": 900
+   },
+   "sharp": {
+    "won": 0,
+    "unfinished": 0,
+    "hits": 1418,
+    "points": 900
+   }
+  },
+  {
+   "steps": 200000,
+   "casual": {
+    "won": 0,
+    "unfinished": 0,
+    "hits": 1846,
+    "points": 900
+   },
+   "steady": {
+    "won": 0,
+    "unfinished": 0,
+    "hits": 1884,
+    "points": 900
+   },
+   "sharp": {
+    "won": 0,
+    "unfinished": 0,
+    "hits": 1920,
+    "points": 900
+   }
+  },
+  {
+   "steps": 300000,
+   "casual": {
+    "won": 0,
+    "unfinished": 0,
+    "hits": 1816,
+    "points": 900
+   },
+   "steady": {
+    "won": 0,
+    "unfinished": 0,
+    "hits": 1886,
+    "points": 900
+   },
+   "sharp": {
+    "won": 0,
+    "unfinished": 0,
+    "hits": 1898,
+    "points": 900
+   }
+  },
+  {
+   "steps": 400000,
+   "casual": {
+    "won": 14,
+    "unfinished": 0,
+    "hits": 9129,
+    "points": 1063
+   },
+   "steady": {
+    "won": 0,
+    "unfinished": 0,
+    "hits": 9732,
+    "points": 976
+   },
+   "sharp": {
+    "won": 0,
+    "unfinished": 0,
+    "hits": 9535,
+    "points": 907
+   }
+  },
+  {
+   "steps": 500000,
+   "casual": {
+    "won": 0,
+    "unfinished": 0,
+    "hits": 4707,
+    "points": 955
+   },
+   "steady": {
+    "won": 0,
+    "unfinished": 0,
+    "hits": 4071,
+    "points": 917
+   },
+   "sharp": {
+    "won": 0,
+    "unfinished": 0,
+    "hits": 3927,
+    "points": 903
+   }
+  },
+  {
+   "steps": 1000000,
+   "casual": {
+    "won": 16,
+    "unfinished": 0,
+    "hits": 10299,
+    "points": 1129
+   },
+   "steady": {
+    "won": 1,
+    "unfinished": 0,
+    "hits": 10338,
+    "points": 1015
+   },
+   "sharp": {
+    "won": 0,
+    "unfinished": 0,
+    "hits": 10362,
+    "points": 928
+   }
+  },
+  {
+   "steps": 1500000,
+   "casual": {
+    "won": 34,
+    "unfinished": 0,
+    "hits": 12051,
+    "points": 1153
+   },
+   "steady": {
+    "won": 12,
+    "unfinished": 0,
+    "hits": 12521,
+    "points": 1063
+   },
+   "sharp": {
+    "won": 0,
+    "unfinished": 0,
+    "hits": 13292,
+    "points": 946
+   }
+  },
+  {
+   "steps": 2000000,
+   "casual": {
+    "won": 16,
+    "unfinished": 0,
+    "hits": 10403,
+    "points": 1097
+   },
+   "steady": {
+    "won": 2,
+    "unfinished": 0,
+    "hits": 10550,
+    "points": 1004
+   },
+   "sharp": {
+    "won": 0,
+    "unfinished": 0,
+    "hits": 10603,
+    "points": 917
+   }
+  },
+  {
+   "steps": 2500000,
+   "casual": {
+    "won": 202,
+    "unfinished": 0,
+    "hits": 19585,
+    "points": 1191
+   },
+   "steady": {
+    "won": 144,
+    "unfinished": 0,
+    "hits": 25223,
+    "points": 1227
+   },
+   "sharp": {
+    "won": 17,
+    "unfinished": 0,
+    "hits": 33255,
+    "points": 1092
+   }
+  },
+  {
+   "steps": 3000000,
+   "casual": {
+    "won": 26,
+    "unfinished": 0,
+    "hits": 10556,
+    "points": 1092
+   },
+   "steady": {
+    "won": 6,
+    "unfinished": 0,
+    "hits": 11150,
+    "points": 1010
+   },
+   "sharp": {
+    "won": 0,
+    "unfinished": 0,
+    "hits": 11450,
+    "points": 932
+   }
+  },
+  {
+   "steps": 3500000,
+   "casual": {
+    "won": 20,
+    "unfinished": 0,
+    "hits": 9896,
+    "points": 1078
+   },
+   "steady": {
+    "won": 7,
+    "unfinished": 0,
+    "hits": 10659,
+    "points": 1030
+   },
+   "sharp": {
+    "won": 0,
+    "unfinished": 0,
+    "hits": 10917,
+    "points": 935
+   }
+  },
+  {
+   "steps": 4000000,
+   "casual": {
+    "won": 2,
+    "unfinished": 0,
+    "hits": 6960,
+    "points": 1004
+   },
+   "steady": {
+    "won": 0,
+    "unfinished": 0,
+    "hits": 6758,
+    "points": 946
+   },
+   "sharp": {
+    "won": 0,
+    "unfinished": 0,
+    "hits": 7125,
+    "points": 907
+   }
+  },
+  {
+   "steps": 4500000,
+   "casual": {
+    "won": 51,
+    "unfinished": 0,
+    "hits": 12582,
+    "points": 1207
+   },
+   "steady": {
+    "won": 26,
+    "unfinished": 0,
+    "hits": 14517,
+    "points": 1165
+   },
+   "sharp": {
+    "won": 4,
+    "unfinished": 0,
+    "hits": 19667,
+    "points": 1005
+   }
+  },
+  {
+   "steps": 5000000,
+   "casual": {
+    "won": 31,
+    "unfinished": 0,
+    "hits": 10588,
+    "points": 1155
+   },
+   "steady": {
+    "won": 25,
+    "unfinished": 0,
+    "hits": 13780,
+    "points": 1143
+   },
+   "sharp": {
+    "won": 6,
+    "unfinished": 0,
+    "hits": 18919,
+    "points": 1009
+   }
+  },
+  {
+   "steps": 5500000,
+   "casual": {
+    "won": 0,
+    "unfinished": 0,
+    "hits": 4369,
+    "points": 977
+   },
+   "steady": {
+    "won": 1,
+    "unfinished": 0,
+    "hits": 4362,
+    "points": 949
+   },
+   "sharp": {
+    "won": 0,
+    "unfinished": 0,
+    "hits": 6038,
+    "points": 932
+   }
+  },
+  {
+   "steps": 6000000,
+   "casual": {
+    "won": 100,
+    "unfinished": 0,
+    "hits": 16275,
+    "points": 1225
+   },
+   "steady": {
+    "won": 53,
+    "unfinished": 0,
+    "hits": 19268,
+    "points": 1179
+   },
+   "sharp": {
+    "won": 5,
+    "unfinished": 0,
+    "hits": 21537,
+    "points": 1004
+   }
+  },
+  {
+   "steps": 6500000,
+   "casual": {
+    "won": 214,
+    "unfinished": 0,
+    "hits": 18641,
+    "points": 1239
+   },
+   "steady": {
+    "won": 193,
+    "unfinished": 0,
+    "hits": 24487,
+    "points": 1232
+   },
+   "sharp": {
+    "won": 101,
+    "unfinished": 35,
+    "hits": 55611,
+    "points": 1156
+   }
+  },
+  {
+   "steps": 7000000,
+   "casual": {
+    "won": 280,
+    "unfinished": 0,
+    "hits": 20199,
+    "points": 1071
+   },
+   "steady": {
+    "won": 263,
+    "unfinished": 0,
+    "hits": 28894,
+    "points": 1145
+   },
+   "sharp": {
+    "won": 96,
+    "unfinished": 35,
+    "hits": 61835,
+    "points": 1206
+   }
+  },
+  {
+   "steps": 7500000,
+   "casual": {
+    "won": 34,
+    "unfinished": 0,
+    "hits": 10502,
+    "points": 1196
+   },
+   "steady": {
+    "won": 22,
+    "unfinished": 0,
+    "hits": 12139,
+    "points": 1139
+   },
+   "sharp": {
+    "won": 5,
+    "unfinished": 2,
+    "hits": 19468,
+    "points": 1042
+   }
+  },
+  {
+   "steps": 8000000,
+   "casual": {
+    "won": 1,
+    "unfinished": 0,
+    "hits": 6729,
+    "points": 1006
+   },
+   "steady": {
+    "won": 0,
+    "unfinished": 0,
+    "hits": 6477,
+    "points": 949
+   },
+   "sharp": {
+    "won": 0,
+    "unfinished": 0,
+    "hits": 6200,
+    "points": 908
+   }
+  },
+  {
+   "steps": 8500000,
+   "casual": {
+    "won": 22,
+    "unfinished": 0,
+    "hits": 11347,
+    "points": 1169
+   },
+   "steady": {
+    "won": 14,
+    "unfinished": 0,
+    "hits": 12217,
+    "points": 1091
+   },
+   "sharp": {
+    "won": 2,
+    "unfinished": 1,
+    "hits": 15573,
+    "points": 969
+   }
+  },
+  {
+   "steps": 9000000,
+   "casual": {
+    "won": 80,
+    "unfinished": 0,
+    "hits": 14337,
+    "points": 1197
+   },
+   "steady": {
+    "won": 31,
+    "unfinished": 0,
+    "hits": 16018,
+    "points": 1155
+   },
+   "sharp": {
+    "won": 4,
+    "unfinished": 1,
+    "hits": 20004,
+    "points": 1007
+   }
+  },
+  {
+   "steps": 9500000,
+   "casual": {
+    "won": 300,
+    "unfinished": 0,
+    "hits": 18934,
+    "points": 900
+   },
+   "steady": {
+    "won": 300,
+    "unfinished": 0,
+    "hits": 27120,
+    "points": 900
+   },
+   "sharp": {
+    "won": 146,
+    "unfinished": 154,
+    "hits": 90315,
+    "points": 669
+   }
+  },
+  {
+   "steps": 10000000,
+   "casual": {
+    "won": 254,
+    "unfinished": 0,
+    "hits": 19633,
+    "points": 1191
+   },
+   "steady": {
+    "won": 253,
+    "unfinished": 0,
+    "hits": 26541,
+    "points": 1160
+   },
+   "sharp": {
+    "won": 168,
+    "unfinished": 78,
+    "hits": 70237,
+    "points": 1059
+   }
+  }
+ ]
+}

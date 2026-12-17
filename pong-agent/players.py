@@ -65,6 +65,67 @@ class StandInLeft:
         return g.you + max(-pong.STAND_IN_SPEED, min(pong.STAND_IN_SPEED, target - g.you))
 
 
+# ---------------------------------------------------------------- people who anticipate
+# Reaction time (ticks), aim error base (units) and top speed (units a tick).
+TOUGH = {
+    "casual": dict(react=20, base=22, speed=10),
+    "steady": dict(react=15, base=18, speed=12),
+    "sharp": dict(react=12, base=15, speed=15),
+}
+
+
+def arrival(x, y, vx, vy):
+    """Where the ball, moving left, will be when it crosses the left paddle's face: played forward
+    tick by tick with the real wall rule, so bounces off the top and bottom count."""
+    if vx >= 0:
+        return None
+    while True:
+        x += vx
+        y += vy
+        if y < pong.BALL_RADIUS:
+            y = pong.BALL_RADIUS
+            vy = abs(vy)
+        elif y > pong.TABLE_H - pong.BALL_RADIUS:
+            y = pong.TABLE_H - pong.BALL_RADIUS
+            vy = -abs(vy)
+        if x < pong.YOUR_FACE:
+            return y
+
+
+class Anticipator:
+    """A player who reads the ball. When it turns towards them they wait `react` ticks, work out
+    where it will arrive (bounces included) and move there, at most `speed` a tick. Their aim is off
+    by a random amount up to +/- base x ball speed / 6, drawn once each time. While the ball is
+    going away they drift back to the middle."""
+
+    MIDDLE = pong.START_YOU                     # paddle top when centred: (240 - 64) / 2
+
+    def __init__(self, random, react=15, base=18, speed=12):
+        self.random, self.react, self.base, self.speed = random, react, base, speed
+        self.direction = 0
+        self.wait = 0
+        self.target = None
+
+    def _towards(self, g, target):
+        return g.you + max(-self.speed, min(self.speed, target - g.you))
+
+    def __call__(self, g, seen):
+        d = (g.vx > 0) - (g.vx < 0)
+        if d != self.direction:
+            self.direction = d
+            self.wait, self.target = (self.react, None) if d < 0 else (0, None)
+        if d > 0:                                   # going away: back to the middle
+            return self._towards(g, self.MIDDLE)
+        if self.wait > 0:                           # still reacting: hold
+            self.wait -= 1
+            return g.you
+        if self.target is None:
+            y = arrival(g.x, g.y, g.vx, g.vy)
+            spread = self.base * np.hypot(g.vx, g.vy) / 6
+            self.target = y - pong.PADDLE_H / 2 + (self.random() * 2 - 1) * spread
+        return self._towards(g, self.target)
+
+
 # ---------------------------------------------------------------- the agent's view and its network
 X_SCALE, Y_SCALE, VX_SCALE = pong.TABLE_W, pong.TABLE_H, pong.TOP_SPEED
 # The fastest the ball can move up or down: hit at the very end of a paddle, (32 + 10) / 5.
@@ -132,9 +193,11 @@ class CopyLeft:
 MAX_TICKS = 200_000
 
 
-def play_game(player, right=None, rally_limit=pong.RALLY_LIMIT, start=pong.START_YOU, trace=None, max_ticks=MAX_TICKS):
+def play_game(player, right=None, rally_limit=pong.RALLY_LIMIT, start=pong.START_YOU, trace=None, max_ticks=MAX_TICKS,
+              stats=None):
     """Plays one game, like playGame in lib/pong.test.ts. `right` is None for the stand-in, or a
-    function from the game to a move (-6, 0 or 6) for the agent. Returns the finished game."""
+    function from the game to a move (-6, 0 or 6) for the agent. Returns the finished game.
+    If `stats` is a dict, adds the paddle hits and points played to stats["hits"] and stats["points"]."""
     g = pong.new_game(start)
     seen = []
     for _ in range(max_ticks):
@@ -145,7 +208,10 @@ def play_game(player, right=None, rally_limit=pong.RALLY_LIMIT, start=pong.START
             seen.pop(0)
         your_top = player(g, seen)
         their_move = None if right is None else right(g)
-        pong.step(g, your_top, their_move, rally_limit if right is None else None)
+        hit, point = pong.step(g, your_top, their_move, rally_limit if right is None else None)
+        if stats is not None:
+            stats["hits"] += hit is not None
+            stats["points"] += point is not None
         if trace is not None:
             trace.append(g.state())
     return g
@@ -162,13 +228,28 @@ EVAL_SEED = 20261217
 EVAL_MAX_TICKS = 20_000
 
 
-def match(right, level, games=300, seed=EVAL_SEED):
-    """`right` (a move function, see agent_right) against a simulated player from LEVELS.
+def make_player(level, random):
+    """A simulated player by name: beginner, average or good (chase the ball late), or casual,
+    steady or sharp (anticipate)."""
+    if level in TOUGH:
+        return Anticipator(random, **TOUGH[level])
+    return SimPlayer(random, **LEVELS[level])
+
+
+def match_stats(right, level, games=300, seed=EVAL_SEED):
+    """`right` (a move function, see agent_right) against a simulated player.
     Game i uses random numbers seeded with seed + i, so every agent meets the same opponents.
-    Returns (games the right paddle won, games still unfinished after EVAL_MAX_TICKS)."""
-    won = unfinished = 0
+    Returns games the right paddle won, games still unfinished after EVAL_MAX_TICKS, and the
+    paddle hits and points played across all games."""
+    out = {"won": 0, "unfinished": 0, "hits": 0, "points": 0}
     for i in range(games):
-        g = play_game(SimPlayer(seeded(seed + i), **LEVELS[level]), right=right, max_ticks=EVAL_MAX_TICKS)
-        won += pong.winner(g) == "them"
-        unfinished += not g.over
-    return won, unfinished
+        g = play_game(make_player(level, seeded(seed + i)), right=right, max_ticks=EVAL_MAX_TICKS, stats=out)
+        out["won"] += pong.winner(g) == "them"
+        out["unfinished"] += not g.over
+    return out
+
+
+def match(right, level, games=300, seed=EVAL_SEED):
+    """As match_stats, returning just (games won, games unfinished)."""
+    m = match_stats(right, level, games, seed)
+    return m["won"], m["unfinished"]

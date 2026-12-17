@@ -5,15 +5,25 @@ import { NextProjectBand } from "@/components/project-page/NextProjectBand";
 import { ProjectSection } from "@/components/project-page/ProjectSection";
 import { ProjectTop } from "@/components/project-page/ProjectTop";
 import { ModGrid } from "@/components/projects/ModGrid";
+import { PongPlay } from "@/components/projects/PongPlay";
+import type { PongWords } from "@/components/projects/usePong";
 import { QuorumSteps } from "@/components/projects/QuorumSteps";
 import { RobotClips } from "@/components/projects/RobotClips";
 import { WorldModelFrames } from "@/components/projects/WorldModelFrames";
 import type { Project } from "@/content/projects";
 import { demoWord, demoWords, projectsWithPages } from "@/lib/content";
-import { modGridReady, nextProject, quorumStepsReady, robotClipsReady, worldModelFramesReady } from "@/lib/project-page";
+import {
+  PONG_WORDS,
+  modGridReady,
+  nextProject,
+  pongReady,
+  quorumStepsReady,
+  robotClipsReady,
+  worldModelFramesReady,
+} from "@/lib/project-page";
 
-/** Projects whose sections are written up on their page. Phase 10 adds the rest. */
-const fullPages = new Set(["quorum", "world-model", "two-robots", "grokking"]);
+/** Projects whose sections are written up on their page. */
+const fullPages = new Set(["quorum", "world-model", "two-robots", "ping-pong", "grokking"]);
 
 /** Projects whose piece sits closer to the sections below, as in their design. */
 const filmPieces = new Set(["world-model"]);
@@ -72,6 +82,14 @@ const pieces: Record<string, (p: Project) => ReactNode> = {
         caption={demoWord(p, "caption")}
         play={demoWord(p, "play")}
         pause={demoWord(p, "pause")}
+      />
+    ) : null,
+  "ping-pong": (p) =>
+    pongReady(p) ? (
+      <PongPlay
+        label={demoWord(p, "label")}
+        words={Object.fromEntries(PONG_WORDS.map((k) => [k, demoWord(p, k)])) as PongWords}
+        hint={demoWord(p, "hint")}
       />
     ) : null,
   grokking: (p) =>

@@ -383,7 +383,9 @@ export const projects: readonly Project[] = [
     summary: "An agent that learned ping pong by playing. You can take the other paddle.",
     tools: ["Reinforcement learning", "PPO"],
     colour: "blue",
+    date: "December 2026",
     facts: [
+      { label: "Built", value: "December 2026" },
       { label: "Method", value: "Reinforcement learning" },
       { label: "Algorithm", value: "PPO" },
     ],
@@ -391,6 +393,26 @@ export const projects: readonly Project[] = [
       {
         heading: "The idea",
         blocks: [text("I never told the agent where to stand or how to hit the ball. It got points for good outcomes and worked out the rest. That’s reinforcement learning: try something, see what happens, do more of what worked.")],
+      },
+      {
+        heading: "How it learned",
+        blocks: [
+          { kind: "steps", steps: [
+            { title: "Watch", text: "It sees six numbers: where the ball is, how fast it’s moving, and where both paddles are." },
+            { title: "Act", text: "Sixty times a second, it moves its paddle up, down or not at all." },
+            { title: "Score", text: "It gets a point for winning a rally, loses one for losing it, and a little for each return." },
+            { title: "Adjust", text: "PPO nudges the network towards what worked, in small safe steps." },
+          ] },
+        ],
+        sideNote: "It trained for 10 million steps, about 46 hours of play at game speed. That took 11 minutes on an Apple M1.",
+      },
+      {
+        heading: "What surprised me",
+        blocks: [text("I trained my first version in January on a different table, with different rules. When I moved it to this one without any retraining, it still won 297 of 300 games against a simulated average player.")],
+      },
+      {
+        heading: "What I took from it",
+        blocks: [text("Most versions beat my simulated players easily, so the numbers couldn’t tell me which one was fun. I ended up playing them myself to choose. Next time I’d build tougher test players first.")],
       },
     ],
     results: [],
@@ -401,7 +423,7 @@ export const projects: readonly Project[] = [
     demo: {
       label: "Play ping pong",
       tableAlt: "Ping pong table. Move up and down, or use the arrow keys, to steer the left paddle.",
-      hint: "Move up and down over the table to steer the left paddle.",
+      hint: "Move up and down over the table, or use the ↑ and ↓ keys, to steer the left paddle.",
       play: "Play to three",
       stop: "Stop",
       again: "Play again",
@@ -410,6 +432,9 @@ export const projects: readonly Project[] = [
       won: "You won",
       lost: "It won",
       to: "to",
+      loading: "Loading the agent…",
+      failed: "The agent didn’t load.",
+      retry: "Try again",
     },
   },
   {
@@ -482,12 +507,3 @@ export const projects: readonly Project[] = [
     results: [],
   },
 ];
-
-/**
- * The ping pong opponent is a stand-in until my trained agent is ready.
- * Set `show` to false once the real agent plays.
- */
-export const pongPractice = {
-  show: true as boolean,
-  note: "Practice opponent for now. My trained agent is coming soon.",
-};

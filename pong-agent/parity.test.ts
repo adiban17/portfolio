@@ -10,7 +10,7 @@ import { PADDLE, newGame, step, winner, type Game } from "@/lib/pong";
 
 type SimSpec = { kind: "sim"; seed: number; game: number; delay: number; error: number; speed: number };
 type PerfectSpec = { kind: "perfect"; offset: number };
-type ParityGame = { name: string; player: SimSpec | PerfectSpec; ticks: number[][] };
+type ParityGame = { name: string; player: SimSpec | PerfectSpec; ticks: number[][]; moves?: number[] };
 type Level = { delay: number; error: number; speed: number };
 
 const read = <T,>(name: string): T => JSON.parse(readFileSync(new URL(name, import.meta.url), "utf8")) as T;
@@ -51,26 +51,27 @@ const state = (g: Game) => [
   g.score.you, g.score.them, g.rallyHits, g.serves, g.over ? 1 : 0,
 ];
 
-/** Plays a whole game, like playGame in lib/pong.test.ts, keeping every tick. */
-function play(player: Player) {
+/** Plays a whole game, like playGame in lib/pong.test.ts, keeping every tick. With `moves`, an agent's
+ * recorded choices move the right paddle in place of the stand-in. */
+function play(player: Player, moves?: number[]) {
   let g = newGame();
   const seen: number[] = [];
   const ticks: number[][] = [];
   for (let t = 0; t < 200_000 && !g.over; t++) {
     seen.push(g.ball.y);
     if (seen.length > 60) seen.shift();
-    g = step(g, player(g, seen));
+    g = moves ? step(g, player(g, seen), moves[t]) : step(g, player(g, seen));
     ticks.push(state(g));
   }
   return { game: g, ticks };
 }
 
 /** The same game again in TypeScript. Simulated players replay any earlier games from their seed first. */
-function replay(spec: SimSpec | PerfectSpec) {
+function replay(spec: SimSpec | PerfectSpec, moves?: number[]) {
   if (spec.kind === "perfect") return play((g) => g.ball.y - PADDLE.height / 2 + spec.offset).ticks;
   const random = seeded(spec.seed);
   let ticks: number[][] = [];
-  for (let k = 0; k <= spec.game; k++) ticks = play(simPlayer(random, spec)).ticks;
+  for (let k = 0; k <= spec.game; k++) ticks = play(simPlayer(random, spec), k === spec.game ? moves : undefined).ticks;
   return ticks;
 }
 
@@ -79,12 +80,16 @@ describe("the Python copy of the rules", () => {
     expect(parity.state).toEqual(["x", "y", "vx", "vy", "you", "them", "scoreYou", "scoreThem", "rallyHits", "serves", "over"]);
   });
 
+  it("includes games with an agent on the right paddle", () => {
+    expect(parity.games.filter((g) => g.moves).length).toBeGreaterThanOrEqual(2);
+  });
+
   it("uses the average player from lib/pong.test.ts", () => {
     expect(levels.average).toEqual({ delay: 15, error: 16, speed: 9 });
   });
 
   it.each(parity.games.map((g) => [g.name, g] as const))("plays the same game, tick for tick: %s", (_, game) => {
-    const ts = replay(game.player);
+    const ts = replay(game.player, game.moves);
     expect(ts.length).toBe(game.ticks.length);
     let first: string | null = null;
     for (let t = 0; t < ts.length && first === null; t++) {
