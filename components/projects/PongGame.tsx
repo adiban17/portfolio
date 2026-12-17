@@ -4,7 +4,7 @@
 // only draws the table, runs the clock and reads the pointer and arrow keys.
 // It renders two cells of the card: the top one (title, button, score) and the table.
 
-import { useCallback, useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { MosaicCell, textCell } from "@/components/home/MosaicCell";
 import {
   BALL_RADIUS,
@@ -67,6 +67,10 @@ export function PongGame({ title, icon, words, note, areas }: Props) {
   const tableRef = useRef<HTMLDivElement>(null);
 
   const running = phase === "playing" && visible;
+
+  // Leaving the page stops a game, as Stop does. Next keeps the page and re-runs the
+  // clock's effect when someone comes back, which would otherwise carry on mid-rally.
+  useLayoutEffect(() => () => setPhase((p) => (p === "playing" ? "ready" : p)), []);
 
   // Pause when the table scrolls out of view.
   useEffect(() => {

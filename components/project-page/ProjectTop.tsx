@@ -33,7 +33,10 @@ export function ProjectTop({ project, piece }: Props) {
           </svg>
           {projectLabels.back}
         </TextLink>
-        <h1 className="m-0 max-w-project-title text-project-title">{project.title}</h1>
+        {/* Focus moves here when the page is opened from a card (components/card-open). */}
+        <h1 data-page-title="" tabIndex={-1} className="m-0 max-w-project-title text-project-title focus:outline-none">
+          {project.title}
+        </h1>
         {lead || facts.length > 0 ? (
           <div className="mt-facts-top flex flex-wrap items-end gap-x-lead-gap gap-y-8">
             {lead ? (

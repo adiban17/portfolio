@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CardOpener } from "@/components/card-open/CardOpener";
 import { Footer } from "@/components/Footer";
 import { SiteHeader } from "@/components/header/SiteHeader";
 import { SkipLink } from "@/components/SkipLink";
@@ -16,12 +17,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${hanken.variable} ${newsreader.variable}`}>
       <body>
-        <SkipLink />
-        <SiteHeader />
-        <main id="content" tabIndex={-1} className="focus:outline-none">
-          {children}
-        </main>
-        <Footer />
+        <CardOpener>
+          <SkipLink />
+          <SiteHeader />
+          <main id="content" tabIndex={-1} className="focus:outline-none">
+            {children}
+          </main>
+          <Footer />
+        </CardOpener>
       </body>
     </html>
   );

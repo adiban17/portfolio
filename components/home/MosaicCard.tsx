@@ -1,5 +1,5 @@
-import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
+import { OpenLink } from "@/components/card-open/OpenLink";
 import { projectHref } from "@/lib/content";
 import { mosaicCard, type MosaicCardId } from "@/lib/mosaic";
 import type { Tone } from "@/lib/theme";
@@ -21,7 +21,8 @@ type Props = {
 /**
  * One T-shaped card. In the wide layout it is placed and cut out by lib/mosaic.ts;
  * under 900px it is a plain two-column rectangle. The title link (CardTitle) is
- * stretched over the whole card, so the card is one big link.
+ * stretched over the whole card, so the card is one big link, and it opens by
+ * growing from the card's own shape (data-opens, data-end: components/card-open).
  */
 export function MosaicCard({ id, tone, children }: Props) {
   const card = mosaicCard(id);
@@ -37,6 +38,8 @@ export function MosaicCard({ id, tone, children }: Props) {
   return (
     <article
       data-card={id}
+      data-opens=""
+      data-end={card.end}
       className={`group relative grid grid-cols-2 overflow-hidden wide:absolute wide:top-[var(--top)] wide:left-[var(--left)] wide:h-[var(--height)] wide:w-[var(--width)] wide:[clip-path:var(--clip)] wide:[grid-template-columns:var(--cols)] wide:[grid-template-rows:var(--rows)] ${tones[tone]}`}
       style={vars}
     >
@@ -52,16 +55,19 @@ type TitleProps = {
   children: ReactNode;
 };
 
-/** The card's title. Its link covers the whole card, under anything marked to sit above it. */
+/**
+ * The card's title. Its link covers the whole card, under anything marked to sit above it,
+ * and opens the project page from the nearest `data-opens` card.
+ */
 export function CardTitle({ slug, size, children }: TitleProps) {
   return (
     <h3 className={`m-0 ${size}`}>
-      <Link
+      <OpenLink
         href={projectHref(slug)}
         className="text-current no-underline after:absolute after:inset-0 after:z-1 after:content-[''] hover:text-current hover:underline hover:decoration-2"
       >
         {children}
-      </Link>
+      </OpenLink>
     </h3>
   );
 }

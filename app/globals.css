@@ -183,6 +183,15 @@
   --container-story: 34em;
   --container-results: 760px;
 
+  /* Opening a card: the layer grows on this curve; the new page's title fades in. */
+  --ease-open: cubic-bezier(0.7, 0, 0.2, 1);
+  --animate-title-in: title-in 0.45s ease-out;
+  @keyframes title-in {
+    from {
+      opacity: 0;
+    }
+  }
+
   /* The world model films: eleven frames, stepping once every 0.5s. */
   --animate-film: film 5.5s steps(11) infinite;
   @keyframes film {

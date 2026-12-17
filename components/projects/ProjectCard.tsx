@@ -51,7 +51,10 @@ export function ProjectCard({ project }: { project: Project }) {
   const showMeta = Boolean(project.event && meta);
   const basis = fullWidth.has(project.slug) ? "basis-full" : "flex-[1_1_420px]";
   return (
-    <article className={`group relative flex min-w-0 flex-col ${basis} ${tone.card}`}>
+    <article
+      data-opens={hasPage ? "" : undefined}
+      className={`group relative flex min-w-0 flex-col ${basis} ${tone.card}`}
+    >
       <CardPicture project={project} />
       <div className="flex flex-1 flex-col gap-3 p-project-card">
         <Title project={project} />

@@ -4,7 +4,7 @@
 // message strip. Every answer comes from readDrawing() in lib/letter-net.ts.
 // The headline and links arrive as server-rendered children and never re-render.
 
-import { Fragment, memo, useCallback, useEffect, useId, useMemo, useRef, useState, type PointerEvent, type ReactNode } from "react";
+import { Fragment, memo, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import fixtures from "@/letter-net/fixtures.json";
 import { home } from "@/content/home";
 import {
@@ -43,6 +43,13 @@ const SAME_LETTER_MS = 2600; // a new stroke this soon after the last one adds t
 const MIN_STEP = 1.5; // pen moves shorter than this (pad units) are ignored
 const SETTLE_MS = 800; // a drawing counts as finished this long after the last stroke, for screen readers
 
+/**
+ * Whether the name has been read by itself yet. Next keeps the home page when someone
+ * leaves it and re-runs its effects when they come back, so this lives outside the
+ * component: the name is read once per visit, not every time home is shown.
+ */
+let readOnLoad = false;
+
 /** The pad's grid never changes, so each layout's is drawn once. */
 const GRID: Record<Geometry["name"], string> = { wide: gridPath(WIDE), narrow: gridPath(NARROW) };
 
@@ -66,6 +73,8 @@ export function HeroNetwork({ children }: Props) {
   const readTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const readFrame = useRef(0);
   const statusTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  /** True from the start of a read until "That's me" has gone. */
+  const readingName = useRef(false);
 
   const reading = useMemo(() => readDrawing(strokes), [strokes]);
   const cells = useMemo(() => cellsUnder(strokes), [strokes]);
@@ -97,12 +106,14 @@ export function HeroNetwork({ children }: Props) {
     (byPerson: boolean) => {
       stopRead();
       clearTimeout(statusTimer.current); // a drawing's pending result no longer applies
+      readingName.current = true;
       const still = stillMotion();
       const run = (n: number) => {
         if (n >= NAME_STROKES.length) {
           setReadOut({ seq: 6, lit: 6 });
           if (byPerson) announce(() => home.hero.messages.finished);
           readTimer.current = setTimeout(() => {
+            readingName.current = false;
             setReadOut(IDLE);
             setUser(false);
           }, HOLD_MS);
@@ -129,13 +140,31 @@ export function HeroNetwork({ children }: Props) {
 
   // Read the name once by itself after loading, unless motion is reduced.
   useEffect(() => {
-    if (!stillMotion()) readTimer.current = setTimeout(() => readName(false), START_DELAY);
+    if (!readOnLoad && !stillMotion()) {
+      readTimer.current = setTimeout(() => {
+        readOnLoad = true;
+        readName(false);
+      }, START_DELAY);
+    }
     return () => {
       stopRead();
       cancelAnimationFrame(flushFrame.current);
       clearTimeout(statusTimer.current);
     };
   }, [readName, stopRead]);
+
+  // Leaving home in the middle of a read stops it (above). Settle into the state a
+  // read ends in, so coming back doesn't show half a letter frozen on the pad.
+  useLayoutEffect(() => {
+    const read = readingName;
+    return () => {
+      if (!read.current) return;
+      read.current = false;
+      showStrokes(NAME_STROKES[NAME_STROKES.length - 1]);
+      setReadOut(IDLE);
+      setUser(false);
+    };
+  }, [showStrokes]);
 
   const flush = () => {
     if (flushFrame.current) return;
@@ -154,6 +183,7 @@ export function HeroNetwork({ children }: Props) {
     if (e.pointerType === "mouse" && e.button !== 0) return;
     if (activePointer.current !== null && activePointer.current !== e.pointerId) return;
     stopRead();
+    readingName.current = false;
     clearTimeout(statusTimer.current); // the drawing isn't finished yet
     try {
       e.currentTarget.setPointerCapture(e.pointerId);
@@ -202,6 +232,7 @@ export function HeroNetwork({ children }: Props) {
 
   const clear = () => {
     stopRead();
+    readingName.current = false;
     showStrokes([]);
     setReadOut(IDLE);
     setUser(true);
