@@ -14,6 +14,9 @@ const pages = {
   "/projects": () => import("./projects/page"),
   "/resume": () => import("./resume/page"),
   "/style": () => import("./style/page"),
+  "/projects/quorum": async () => ({
+    metadata: await (await import("./projects/[slug]/page")).generateMetadata({ params: Promise.resolve({ slug: "quorum" }) } as never),
+  }),
 };
 
 /** What a page ends up with: its own `robots` if it sets one, else the root layout's. */
@@ -48,5 +51,19 @@ describe("when siteLive is true", () => {
 
   it("/style stays noindex, nofollow", async () => {
     expect(await robotsFor("/style", true)).toEqual(hidden);
+  });
+});
+
+describe("the X-Robots-Tag header", () => {
+  it("asks search engines to skip every file before launch", async () => {
+    const { robotsHeaders } = await import("../next.config");
+    expect(robotsHeaders(false)).toEqual([
+      { source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+    ]);
+  });
+
+  it("goes away once the site is live", async () => {
+    const { robotsHeaders } = await import("../next.config");
+    expect(robotsHeaders(true)).toEqual([]);
   });
 });

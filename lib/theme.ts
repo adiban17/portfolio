@@ -28,6 +28,29 @@ export const colours: ThemeColour[] = [
   { name: "now-slate", value: "#BFCCD8", use: "Light slate card on the Now page" },
 ];
 
+/** A colour from the theme by name, e.g. "ink" → "#15243B". For places that can't use the CSS theme. */
+export function themeColour(name: string): string {
+  const found = colours.find((c) => c.name === name);
+  if (!found) throw new Error(`No theme colour called "${name}"`);
+  return found.value;
+}
+
 /** The colour behind each kind of surface, with the text colour that goes on it. */
 export type Tone = "ground" | "paper" | "green" | "ink" | "blue";
 export const darkTones: ReadonlySet<Tone> = new Set(["ink", "blue"]);
+
+/** The footer's colour. Every page ends on it (components/Footer.tsx, a test checks). */
+export const FOOTER_TONE: Tone = "ink";
+
+/** WCAG contrast ratio between two "#RRGGBB" colours, from 1 to 21. */
+export function contrastRatio(a: string, b: string): number {
+  const lum = (hex: string) => {
+    const [r, g, bl] = [1, 3, 5].map((i) => {
+      const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+      return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * bl;
+  };
+  const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}

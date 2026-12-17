@@ -14,15 +14,7 @@ export type Category = {
   description: string;
 };
 
-export const filterAll = {
-  label: "Everything",
-  groupLabel: "Filter projects",
-  /** Read out to screen readers when the filter changes. {count} and {category} are filled in. */
-  showing: "Showing {count} projects",
-  showingOne: "Showing 1 project",
-  showingIn: "Showing {count} projects in {category}",
-  showingInOne: "Showing 1 project in {category}",
-};
+export { filterAll } from "./filter";
 
 export const categories: readonly Category[] = [
   { id: "machine-learning", name: "Machine learning", description: "Models I trained from scratch, with the results I expected and the ones I didn’t." },

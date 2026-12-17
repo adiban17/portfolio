@@ -12,6 +12,11 @@ export const profile = {
     years: "2023 to 2027",
     story: "The summer after first year I took a Python course out of curiosity. I have been building models ever since, and I’m now writing a research paper as my final‑year project.",
   },
+  /**
+   * The site's address, with no slash at the end. The one place it lives:
+   * preferred addresses, the site map, link previews and structured data read it.
+   */
+  siteUrl: "https://aditya-banerjee.vercel.app",
   /** False until the site is ready for the public. */
   siteLive: false as boolean,
   location: "Based in Mumbai, India. Email is the fastest way to reach me.",

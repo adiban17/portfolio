@@ -4,14 +4,11 @@ import type { ReactNode } from "react";
 import { NextProjectBand } from "@/components/project-page/NextProjectBand";
 import { ProjectSection } from "@/components/project-page/ProjectSection";
 import { ProjectTop } from "@/components/project-page/ProjectTop";
-import { ModGrid } from "@/components/projects/ModGrid";
-import { PongPlay } from "@/components/projects/PongPlay";
+import { ModGrid, PongPlay, QuorumSteps, RobotClips, WorldModelFrames } from "@/components/projects/ProjectPieces";
 import type { PongWords } from "@/components/projects/usePong";
-import { QuorumSteps } from "@/components/projects/QuorumSteps";
-import { RobotClips } from "@/components/projects/RobotClips";
-import { WorldModelFrames } from "@/components/projects/WorldModelFrames";
+import { notFoundPage } from "@/content/pages";
 import type { Project } from "@/content/projects";
-import { demoWord, demoWords, projectsWithPages } from "@/lib/content";
+import { demoWord, demoWords, projectHref, projectsWithPages } from "@/lib/content";
 import {
   PONG_WORDS,
   modGridReady,
@@ -21,6 +18,7 @@ import {
   robotClipsReady,
   worldModelFramesReady,
 } from "@/lib/project-page";
+import { pageMetadata } from "@/lib/seo";
 
 /** Projects whose sections are written up on their page. */
 const fullPages = new Set(["quorum", "world-model", "two-robots", "ping-pong", "grokking"]);
@@ -112,7 +110,9 @@ const find = (slug: string) => projectsWithPages().find((p) => p.slug === slug);
 
 export async function generateMetadata({ params }: PageProps<"/projects/[slug]">): Promise<Metadata> {
   const project = find((await params).slug);
-  return project ? { title: project.title, description: project.summary } : {};
+  return project
+    ? pageMetadata({ path: projectHref(project.slug), title: project.title, description: project.summary, ownPreview: true })
+    : { title: notFoundPage.title, description: notFoundPage.text };
 }
 
 export default async function Page({ params }: PageProps<"/projects/[slug]">) {

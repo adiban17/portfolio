@@ -4,7 +4,7 @@
 // message strip. Every answer comes from readDrawing() in lib/letter-net.ts.
 // The headline and links arrive as server-rendered children and never re-render.
 
-import { Fragment, memo, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type PointerEvent, type ReactNode } from "react";
+import { memo, useCallback, useSyncExternalStore, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import fixtures from "@/letter-net/fixtures.json";
 import { home } from "@/content/home";
 import {
@@ -12,23 +12,15 @@ import {
   NAME,
   NARROW,
   WIDE,
-  cellPaths,
+  WIDE_MIN_WIDTH,
   cellsUnder,
   drawnPart,
-  edgePaths,
-  fillOffset,
-  gridPath,
-  guessText,
   heroMessage,
-  inkPath,
-  letterFills,
-  nodeLevels,
-  nodeX,
   type Geometry,
   type ReadOut,
 } from "@/lib/hero-drawing";
 import { readDrawing, type Point, type Stroke, type Reading } from "@/lib/letter-net";
-import { LETTER_FILL_RULE } from "@/lib/block-letters";
+import { HiddenNodes, NameLetters, NetworkLines, PadDrawing } from "./HeroDrawing";
 
 /** The letters of my name, as the test drawings the network was checked against. */
 const NAME_STROKES: Stroke[][] = [...NAME].map((ch) =>
@@ -50,13 +42,21 @@ const SETTLE_MS = 800; // a drawing counts as finished this long after the last 
  */
 let readOnLoad = false;
 
-/** The pad's grid never changes, so each layout's is drawn once. */
-const GRID: Record<Geometry["name"], string> = { wide: gridPath(WIDE), narrow: gridPath(NARROW) };
-
 const stillMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const clamp = (v: number) => Math.max(0, Math.min(100, v));
 
 type Props = { children: ReactNode };
+
+const wideQuery = `(min-width: ${WIDE_MIN_WIDTH}px)`;
+const onWideChange = (cb: () => void) => {
+  const m = window.matchMedia(wideQuery);
+  m.addEventListener("change", cb);
+  return () => m.removeEventListener("change", cb);
+};
+
+/** Whether the wide layout is the one on screen. Null on the server, where both are drawn. */
+const useWideLayout = () =>
+  useSyncExternalStore(onWideChange, () => window.matchMedia(wideQuery).matches, () => null);
 
 export function HeroNetwork({ children }: Props) {
   const [strokes, setStrokes] = useState<Stroke[]>(NAME_STROKES[0]);
@@ -239,6 +239,7 @@ export function HeroNetwork({ children }: Props) {
     announce(() => home.hero.messages.idle);
   };
 
+  const wide = useWideLayout();
   const message = heroMessage(reading, readOut, user);
   const id = useId().replace(/[^\w-]/g, "");
   const pad = { onPointerDown: onDown, onPointerMove: onMove, onPointerUp: onUp, onPointerCancel: onUp, onLostPointerCapture: onUp };
@@ -247,8 +248,8 @@ export function HeroNetwork({ children }: Props) {
     <>
       {/* 600 to 899px: the stacked drawing on the right and the words (children) on the left. */}
       <div className="relative btn:max-wide:flex btn:max-wide:flex-row-reverse btn:max-wide:items-center">
-        <Layout g={NARROW} id={`${id}n`} className="wide:hidden btn:max-wide:w-hero-drawing-mid btn:max-wide:shrink-0" strokes={strokes} cells={cells} reading={reading} readOut={readOut} pad={pad} />
-        <Layout g={WIDE} id={`${id}w`} className="hidden wide:block" strokes={strokes} cells={cells} reading={reading} readOut={readOut} pad={pad} />
+        <Layout g={NARROW} id={`${id}n`} className="wide:hidden btn:max-wide:w-hero-drawing-mid btn:max-wide:shrink-0" strokes={strokes} cells={cells} reading={reading} readOut={readOut} pad={pad} hidden={wide === true} />
+        <Layout g={WIDE} id={`${id}w`} className="hidden wide:block" strokes={strokes} cells={cells} reading={reading} readOut={readOut} pad={pad} hidden={wide === false} />
         {children}
       </div>
       <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-1.5 bg-strip px-page pt-3.5 pb-4">
@@ -291,20 +292,17 @@ type LayoutProps = {
   reading: Reading | null;
   readOut: ReadOut;
   pad: PadHandlers;
+  /** True once we know this layout isn't the one on screen. */
+  hidden: boolean;
 };
 
 /** One of the two layouts. Both are in the page; CSS shows the one that fits. */
-function Layout({ g, id, className, strokes, cells, reading, readOut, pad }: LayoutProps) {
+function Layout({ g, id, className, strokes, cells, reading, readOut, pad, hidden }: LayoutProps) {
   const [px, py, ps] = g.pad;
   const pct = (v: number, of: number) => `${(v / of) * 100}%`;
   return (
     <div className={`relative ${className}`}>
-      <svg viewBox={`0 0 ${g.width} ${g.height}`} className="block h-auto w-full select-none">
-        <Network g={g} reading={reading} readOut={readOut} />
-        <Letters g={g} id={id} reading={reading} readOut={readOut} />
-        <Nodes g={g} reading={reading} />
-        <Pad g={g} strokes={strokes} cells={cells} reading={reading} />
-      </svg>
+      <Drawing g={g} id={id} strokes={strokes} cells={cells} reading={reading} readOut={readOut} hidden={hidden} />
       <div
         {...pad}
         role="img"
@@ -316,83 +314,30 @@ function Layout({ g, id, className, strokes, cells, reading, readOut, pad }: Lay
   );
 }
 
-const Network = memo(function Network({ g, reading, readOut }: { g: Geometry; reading: Reading | null; readOut: ReadOut }) {
-  const e = edgePaths(g, reading, readOut);
-  return (
-    <g fill="none" aria-hidden="true">
-      <path d={e.all} className="stroke-slate" strokeWidth={0.6} opacity={0.3} />
-      <path d={e.mid} className="stroke-slate" strokeWidth={1} opacity={0.75} />
-      <path d={e.input} className="stroke-blue" strokeWidth={1.5} opacity={0.8} />
-      <path d={e.hot} className="stroke-ink" strokeWidth={1.5} opacity={0.75} />
-      <path d={e.out} className="stroke-line-green" strokeWidth={2.4} />
-    </g>
-  );
-});
+type DrawingProps = Omit<LayoutProps, "className" | "pad">;
 
-const Letters = memo(function Letters({ g, id, reading, readOut }: { g: Geometry; id: string; reading: Reading | null; readOut: ReadOut }) {
-  const fills = letterFills(reading, readOut);
-  return (
-    <g role="img" aria-label={home.hero.lettersAlt}>
-      {g.letters.map((L, i) => (
-        <Fragment key={i}>
-          <clipPath id={`${id}-m${i}`}>
-            <rect
-              x={L.x - 1}
-              y={L.y - 1}
-              width={L.width + 2}
-              height={122}
-              className="transition-transform duration-400 ease-[cubic-bezier(.3,.8,.3,1)]"
-              style={{ transform: `translateY(${fillOffset(fills[i]).toFixed(1)}px)` }}
-            />
-          </clipPath>
-          <path transform={`translate(${L.x} ${L.y})`} d={L.path} className="fill-ink" fillRule={LETTER_FILL_RULE} />
-          <g clipPath={`url(#${id}-m${i})`}>
-            <path transform={`translate(${L.x} ${L.y})`} d={L.path} className="fill-green stroke-green" strokeWidth={1} fillRule={LETTER_FILL_RULE} />
-          </g>
-        </Fragment>
-      ))}
-    </g>
-  );
-});
+/**
+ * One layout's picture. Only one of the two layouts is on screen at a time, so the
+ * other stops redrawing while hidden and catches up the moment it's shown again.
+ * That halves the work of every frame while someone draws.
+ */
+const Drawing = memo(
+  function Drawing({ g, id, strokes, cells, reading, readOut }: DrawingProps) {
+    return (
+      <svg viewBox={`0 0 ${g.width} ${g.height}`} className="block h-auto w-full select-none">
+        <Network g={g} reading={reading} readOut={readOut} />
+        <Letters g={g} id={id} reading={reading} readOut={readOut} />
+        <Nodes g={g} reading={reading} />
+        <Pad g={g} strokes={strokes} cells={cells} reading={reading} />
+      </svg>
+    );
+  },
+  (before, after) =>
+    (before.hidden && after.hidden) ||
+    (Object.keys(after) as (keyof DrawingProps)[]).every((k) => Object.is(before[k], after[k])),
+);
 
-const Nodes = memo(function Nodes({ g, reading }: { g: Geometry; reading: Reading | null }) {
-  const [a, b] = nodeLevels(reading);
-  const row = (levels: number[], layer: [number, number, number], fill: string) =>
-    levels.map((v, i) => {
-      const cx = nodeX(g, i, levels.length, layer);
-      return (
-        <Fragment key={i}>
-          <circle cx={cx} cy={layer[0]} r={layer[2]} className="fill-ground stroke-slate" strokeWidth={1.2} />
-          <circle cx={cx} cy={layer[0]} r={layer[2]} className={`${fill} transition-opacity duration-250`} opacity={v.toFixed(2)} />
-        </Fragment>
-      );
-    });
-  return (
-    <g aria-hidden="true">
-      {row(b, g.l2, "fill-ink")}
-      {row(a, g.l1, "fill-blue")}
-    </g>
-  );
-});
-
-function Pad({ g, strokes, cells, reading }: { g: Geometry; strokes: Stroke[]; cells: number[] | null; reading: Reading | null }) {
-  const [px, py, ps] = g.pad;
-  const lit = cellPaths(g, cells);
-  const { guess, sure } = guessText(reading);
-  return (
-    <g aria-hidden="true">
-      <rect x={px} y={py} width={ps} height={ps} className="fill-paper" />
-      <path d={lit[0]} className="fill-blue" opacity={0.16} />
-      <path d={lit[1]} className="fill-blue" opacity={0.38} />
-      <path d={lit[2]} className="fill-blue" opacity={0.62} />
-      <path d={GRID[g.name]} className="stroke-ground" strokeWidth={0.7} />
-      <path d={inkPath(g, strokes)} fill="none" className="stroke-blue" strokeWidth={g.inkWidth} strokeLinecap="round" strokeLinejoin="round" />
-      <text x={g.guess.x} y={g.guess.y} fontSize={g.guess.size} className="fill-ink font-serif">
-        {guess}
-      </text>
-      <text x={g.sure.x} y={g.sure.y} fontSize={g.sure.size} className="fill-muted font-sans">
-        {sure}
-      </text>
-    </g>
-  );
-}
+const Network = memo(NetworkLines);
+const Letters = memo(NameLetters);
+const Nodes = memo(HiddenNodes);
+const Pad = memo(PadDrawing);

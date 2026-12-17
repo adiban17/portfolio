@@ -17,7 +17,7 @@ type Props = {
 
 /**
  * The coloured top of a project page: back link, title, lead, facts, then the piece.
- * The site header above it takes the same colour (content/navigation.ts headerTones),
+ * The site header above it takes the same colour (content/header-tones.ts),
  * so the two read as one block.
  */
 export function ProjectTop({ project, piece, pieceBottom = "default", titleWidth = "default" }: Props) {

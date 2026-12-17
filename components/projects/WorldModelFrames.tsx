@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useId, useRef, useState } from "react";
 import { buttonClasses } from "@/components/Button";
-import { stepLabel, WORLD_MODEL_STEPS, type StepWords } from "@/lib/project-page";
+import { stepLabel, WORLD_MODEL_STEPS, type StepWords } from "@/lib/piece-values";
 
 // The world model's piece, as in design/source/project-world-model.html: what really
 // happened and what the model imagined, side by side, moved together by one slider.

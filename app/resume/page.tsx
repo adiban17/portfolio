@@ -2,11 +2,17 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Button } from "@/components/Button";
 import { ResumeText } from "@/components/resume/ResumeText";
+import { descriptions } from "@/content/page-descriptions";
 import { pages } from "@/content/pages";
+import { pageMetadata } from "@/lib/seo";
 import { mailto } from "@/content/profile";
 import { resume } from "@/content/resume";
 
-export const metadata: Metadata = { title: pages.resume.name };
+export const metadata: Metadata = pageMetadata({
+  path: pages.resume.href,
+  title: pages.resume.name,
+  description: descriptions.resume,
+});
 
 export default function Page() {
   const { pdf } = resume;

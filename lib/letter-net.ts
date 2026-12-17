@@ -72,26 +72,38 @@ export function padCells(strokes: Stroke[]): number[] {
   return rasterise(strokes.map((s) => s.map(([x, y]): Point => [x * k, y * k])));
 }
 
-/** Each cell = clip(REACH − distance from its centre to the nearest stroke, 0, 1). Strokes are in cell units. */
-function rasterise(strokes: Stroke[]): number[] {
-  const f = strokes.filter((s) => s.length > 0);
-  const out = new Array<number>(SIZE * SIZE).fill(0);
-  for (let r = 0; r < SIZE; r++) {
-    for (let c = 0; c < SIZE; c++) {
-      const X = c + 0.5, Y = r + 0.5;
-      let d = 9;
-      for (const s of f) {
-        for (let i = 0; i < Math.max(1, s.length - 1); i++) {
-          const a = s[i], b = s[i + 1] ?? a;
-          const vx = b[0] - a[0], vy = b[1] - a[1], q = vx * vx + vy * vy;
+/**
+ * Each cell = clip(REACH − distance from its centre to the nearest stroke, 0, 1). Strokes are in cell units.
+ * A segment can only light cells within REACH of it, so each one visits just the cells
+ * around it instead of all 196. Same numbers as checking every cell against every
+ * segment (a test checks this), several times faster while drawing.
+ */
+export function rasterise(strokes: Stroke[]): number[] {
+  // Squared distance to the nearest segment, for cells that are within reach of one.
+  const near = new Array<number>(SIZE * SIZE).fill(Infinity);
+  const reach2 = REACH * REACH;
+  for (const s of strokes) {
+    if (s.length === 0) continue;
+    for (let i = 0; i < Math.max(1, s.length - 1); i++) {
+      const a = s[i], b = s[i + 1] ?? a;
+      const vx = b[0] - a[0], vy = b[1] - a[1], q = vx * vx + vy * vy;
+      const c0 = Math.max(0, Math.ceil(Math.min(a[0], b[0]) - REACH - 0.5));
+      const c1 = Math.min(SIZE - 1, Math.floor(Math.max(a[0], b[0]) + REACH - 0.5));
+      const r0 = Math.max(0, Math.ceil(Math.min(a[1], b[1]) - REACH - 0.5));
+      const r1 = Math.min(SIZE - 1, Math.floor(Math.max(a[1], b[1]) + REACH - 0.5));
+      for (let r = r0; r <= r1; r++) {
+        const Y = r + 0.5;
+        for (let c = c0; c <= c1; c++) {
+          const X = c + 0.5;
           const t = q ? Math.max(0, Math.min(1, ((X - a[0]) * vx + (Y - a[1]) * vy) / q)) : 0;
-          d = Math.min(d, Math.hypot(a[0] + t * vx - X, a[1] + t * vy - Y));
+          const dx = a[0] + t * vx - X, dy = a[1] + t * vy - Y;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < reach2 && d2 < near[r * SIZE + c]) near[r * SIZE + c] = d2;
         }
       }
-      out[r * SIZE + c] = Math.max(0, Math.min(1, REACH - d));
     }
   }
-  return out;
+  return near.map((d2) => (d2 === Infinity ? 0 : Math.max(0, Math.min(1, REACH - Math.sqrt(d2)))));
 }
 
 export type Reading = {

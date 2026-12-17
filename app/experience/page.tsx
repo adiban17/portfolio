@@ -4,10 +4,16 @@ import { WhatChanged } from "@/components/experience/WhatChanged";
 import { StepBlocks } from "@/components/project-page/StepBlocks";
 import { TextLink } from "@/components/TextLink";
 import { experience } from "@/content/experience";
+import { descriptions } from "@/content/page-descriptions";
 import { pages } from "@/content/pages";
+import { pageMetadata } from "@/lib/seo";
 import { shownOtherRole } from "@/lib/content";
 
-export const metadata: Metadata = { title: pages.experience.name };
+export const metadata: Metadata = pageMetadata({
+  path: pages.experience.href,
+  title: pages.experience.name,
+  description: descriptions.experience,
+});
 
 export default function Page() {
   const { months, role, education } = experience;

@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react";
 import { gridPaths, SHADE_BANDS, shadeColour } from "@/lib/grid";
-import { MOD_GRID } from "@/lib/project-page";
+import { MOD_GRID } from "@/lib/piece-values";
 
 // Grokking's piece, as in design/source/project-grokking.html: the addition table
 // shaded by (row + column) mod n, and a slider that changes n. The native range

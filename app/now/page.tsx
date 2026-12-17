@@ -2,9 +2,15 @@ import type { Metadata } from "next";
 import { LandedList } from "@/components/now/LandedList";
 import { NowCards } from "@/components/now/NowCards";
 import { now } from "@/content/now";
+import { descriptions } from "@/content/page-descriptions";
 import { pages } from "@/content/pages";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: pages.now.name };
+export const metadata: Metadata = pageMetadata({
+  path: pages.now.href,
+  title: pages.now.name,
+  description: descriptions.now,
+});
 
 export default function Page() {
   return (

@@ -7,8 +7,9 @@
 
 import { useSearchParams } from "next/navigation";
 import { useState, type MouseEvent, type ReactNode } from "react";
-import { filterAll, type CategoryId } from "@/content/projects";
-import { filterHref, type Filter } from "@/lib/content";
+import { filterAll } from "@/content/filter";
+import type { CategoryId } from "@/content/projects";
+import { filterHref, type Filter } from "@/lib/filter";
 import { BlockShape } from "./BlockShape";
 
 export type FilterSection = {

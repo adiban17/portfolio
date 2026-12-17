@@ -11,6 +11,9 @@ import { GIVE_UP_MS, IDLE, OPEN_MS, openShapes, openStep, type OpenEvent, type O
 
 type Layer = { left: string; top: string; width: string; height: string; colour: string; clip: string };
 
+/** The colour a layer grows into: the card's `data-end-colour` when it has one, else its own. */
+const endColour = (card: HTMLElement, start: string) => card.dataset.endColour || start;
+
 type Opener = {
   /** Start loading a project page before it's opened. */
   prefetch: (href: string) => void;
@@ -130,7 +133,9 @@ export function CardOpener({ children }: { children: ReactNode }) {
       // when the grow has really finished (the layer's transitionend), with a timer in
       // case that event never comes.
       afterPaint(() => {
-        setLayer((l) => l && { ...l, left: "0px", top: "0px", width: "100%", height: "100lvh", clip: to });
+        // A card that isn't in its page's colour (a slate "Next project" band) turns into
+        // it while growing, so the page underneath arrives in the same colour.
+        setLayer((l) => l && { ...l, left: "0px", top: "0px", width: "100%", height: "100lvh", clip: to, colour: endColour(card, l.colour) });
         later(() => dispatch({ type: "grown" }), OPEN_MS + GROWN_SLACK_MS);
       });
     };
@@ -200,13 +205,13 @@ export function CardOpener({ children }: { children: ReactNode }) {
           onTransitionEnd={(e) => {
             if (e.target === e.currentTarget) opener.dispatch({ type: "grown" });
           }}
-          className="fixed z-50 transition-[left,top,width,height,clip-path] ease-open motion-reduce:transition-none"
+          className="fixed z-50 transition-[left,top,width,height,clip-path,background-color] ease-open motion-reduce:transition-none"
           style={{
             left: layer.left,
             top: layer.top,
             width: layer.width,
             height: layer.height,
-            background: layer.colour,
+            backgroundColor: layer.colour,
             clipPath: layer.clip,
             transitionDuration: `${OPEN_MS}ms`,
           }}

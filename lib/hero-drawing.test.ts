@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import fixtures from "@/letter-net/fixtures.json";
 import { home } from "@/content/home";
@@ -15,6 +17,7 @@ import {
   inkPath,
   letterFills,
   nodeLevels,
+  WIDE_MIN_WIDTH,
 } from "./hero-drawing";
 import { padCells, parameterCount, readDrawing, type Stroke } from "./letter-net";
 
@@ -127,5 +130,12 @@ describe("hero words", () => {
   it("give the network's real size", () => {
     expect(parameterCount).toBe(3434);
     expect(home.hero.messages.finished).toContain(parameterCount.toLocaleString("en-US"));
+  });
+});
+
+describe("WIDE_MIN_WIDTH", () => {
+  it("matches the wide breakpoint in the theme", () => {
+    const css = readFileSync(join(process.cwd(), "app/globals.css"), "utf8");
+    expect(css).toContain(`--breakpoint-wide: ${WIDE_MIN_WIDTH}px;`);
   });
 });

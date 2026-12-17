@@ -358,6 +358,11 @@
     --focus-ring: var(--color-paper);
   }
 
+  /* Slate surfaces (a "Next project" band for an ink project): blue is too faint there too. */
+  .on-slate {
+    --focus-ring: var(--color-ink);
+  }
+
   /* Nothing moves with reduced motion, except what the visitor has pressed Play on (data-play). */
   @media (prefers-reduced-motion: reduce) {
     *:not([data-play]),

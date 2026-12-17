@@ -43,6 +43,9 @@ function row(word: string, gap: number, x: number, y: number): PlacedGlyph[] {
   }));
 }
 
+/** The screen width where the wide layout takes over. Same as --breakpoint-wide in app/globals.css (a test checks). */
+export const WIDE_MIN_WIDTH = 900;
+
 /** 1440 wide and down to 900: viewBox 880 × 452, ADITYA on one line. */
 export const WIDE: Geometry = {
   name: "wide",

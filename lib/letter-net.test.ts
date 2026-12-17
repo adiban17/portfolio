@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import fixtures from "@/letter-net/fixtures.json";
-import { CLASSES, parameterCount, picture, readDrawing, shownPercent, type Stroke } from "./letter-net";
+import { CLASSES, parameterCount, picture, rasterise, readDrawing, shownPercent, type Point, type Stroke } from "./letter-net";
 
 const cases = fixtures.cases.map((c) => ({
   ...c,
@@ -52,5 +52,44 @@ describe("letter network", () => {
   it("never shows more than 99%", () => {
     expect(shownPercent(0.999)).toBe(99);
     expect(shownPercent(0.424)).toBe(42);
+  });
+});
+
+// What rasterise used to do. The faster version must give the same numbers.
+const N = 14;
+/** The straightforward version: every cell against every segment. */
+function rasteriseEverywhere(strokes: Stroke[]): number[] {
+  const f = strokes.filter((s) => s.length > 0);
+  const out = new Array<number>(N * N).fill(0);
+  for (let r = 0; r < N; r++) {
+    for (let c = 0; c < N; c++) {
+      const X = c + 0.5, Y = r + 0.5;
+      let d = 9;
+      for (const s of f) {
+        for (let i = 0; i < Math.max(1, s.length - 1); i++) {
+          const a = s[i], b = s[i + 1] ?? a;
+          const vx = b[0] - a[0], vy = b[1] - a[1], q = vx * vx + vy * vy;
+          const t = q ? Math.max(0, Math.min(1, ((X - a[0]) * vx + (Y - a[1]) * vy) / q)) : 0;
+          d = Math.min(d, Math.hypot(a[0] + t * vx - X, a[1] + t * vy - Y));
+        }
+      }
+      out[r * N + c] = Math.max(0, Math.min(1, 1.35 - d));
+    }
+  }
+  return out;
+}
+
+
+describe("rasterise", () => {
+  it("matches checking every cell against every segment", () => {
+    let seed = 7;
+    const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    for (let k = 0; k < 300; k++) {
+      const strokes: Stroke[] = Array.from({ length: 1 + Math.floor(rand() * 3) }, () =>
+        Array.from({ length: 1 + Math.floor(rand() * 40) }, (): Point => [rand() * 16 - 1, rand() * 16 - 1]),
+      );
+      const fast = rasterise(strokes), slow = rasteriseEverywhere(strokes);
+      for (let i = 0; i < fast.length; i++) expect(fast[i]).toBeCloseTo(slow[i], 12);
+    }
   });
 });

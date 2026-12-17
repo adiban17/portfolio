@@ -6,6 +6,7 @@ import { home } from "./home";
 import * as navigation from "./navigation";
 import { experience, marshHomeSentence, marshNumbers, marshResumeText } from "./experience";
 import { now } from "./now";
+import { descriptions } from "./page-descriptions";
 import { pages } from "./pages";
 import * as profile from "./profile";
 import { filterAll, projectLabels, projects } from "./projects";
@@ -18,6 +19,7 @@ const content = {
   experience,
   now,
   pages,
+  descriptions,
   profile: { ...profile },
   projects: published,
   categories: visibleCategories(),

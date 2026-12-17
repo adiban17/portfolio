@@ -1,6 +1,9 @@
 import { projects, type Fact, type Project, type Result } from "@/content/projects";
 import { demoWord, demoWords, projectsWithPages } from "./content";
 import { PACKET, QUORUM_STEPS } from "./quorum-packet";
+import { MOD_GRID, stepLabel, WORLD_MODEL_STEPS, type StepWords } from "./piece-values";
+
+export { MOD_GRID, stepLabel, WORLD_MODEL_STEPS, type StepWords };
 
 /**
  * Step blocks run light to dark (design/SPEC.md): 3 steps step-1, slate, ink;
@@ -75,9 +78,6 @@ export function barWidth(value: string): number | undefined {
   return m ? Math.min(100, Number(m[1])) : undefined;
 }
 
-/** The world model's piece moves through frames 0 to this many steps ahead. */
-export const WORLD_MODEL_STEPS = 10;
-
 /** The demo words the world model's piece reads. */
 const WORLD_MODEL_WORDS = [
   "label",
@@ -98,14 +98,6 @@ const WORLD_MODEL_WORDS = [
 /** The words the world model's piece needs. It's hidden unless every one is there. */
 export function worldModelFramesReady(p: Project): boolean {
   return WORLD_MODEL_WORDS.every((k) => demoWord(p, k).trim() !== "");
-}
-
-export type StepWords = { startingFrame: string; stepAhead: string; stepsAhead: string };
-
-/** The slider's label: "Starting frame", "1 step ahead", "6 steps ahead". */
-export function stepLabel(k: number, words: StepWords): string {
-  if (k <= 0) return words.startingFrame;
-  return `${k} ${k === 1 ? words.stepAhead : words.stepsAhead}`;
 }
 
 /** The angle in a value such as "36.2°". Nothing when it isn't one. */
@@ -144,9 +136,6 @@ export function robotClipsReady(p: Project): boolean {
 export function stepBasis(n: number): "pair" | "row" {
   return n === 4 ? "pair" : "row";
 }
-
-/** Grokking's addition table (design/SPEC.md): 48 × 16, wrapping at 5 to 31, opening at 13. */
-export const MOD_GRID = { columns: 48, rows: 16, min: 5, max: 31, start: 13 } as const;
 
 /** The words the ping pong game needs, on the home card and its page. */
 export const PONG_WORDS = ["play", "stop", "again", "you", "agent", "won", "lost", "to", "tableAlt", "loading", "failed", "retry"] as const;
