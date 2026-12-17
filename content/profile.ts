@@ -16,7 +16,7 @@ export const profile = {
    * The site's address, with no slash at the end. The one place it lives:
    * preferred addresses, the site map, link previews and structured data read it.
    */
-  siteUrl: "https://aditya-banerjee.vercel.app",
+  siteUrl: "https://adityabanerjee.tech",
   /** False until the site is ready for the public. */
   siteLive: true as boolean,
   location: "Based in Mumbai, India. Email is the fastest way to reach me.",

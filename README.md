@@ -2,7 +2,7 @@
 
 My portfolio: what I've built in machine learning and AI engineering, where I've worked, and what I'm doing now.
 
-**Live:** https://aditya-banerjee.vercel.app
+**Live:** https://adityabanerjee.tech
 
 ## What's interesting in it
 
