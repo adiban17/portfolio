@@ -1,0 +1,365 @@
+{
+ "games": 300,
+ "seed": 20261217,
+ "max_ticks": 20000,
+ "levels": {
+  "beginner": {
+   "delay": 19,
+   "error": 20,
+   "speed": 7
+  },
+  "average": {
+   "delay": 15,
+   "error": 16,
+   "speed": 9
+  },
+  "good": {
+   "delay": 12,
+   "error": 12,
+   "speed": 12
+  }
+ },
+ "old_agent": {
+  "weights_sha256": "68c6990e2b37dc811fb23275ec9524ff1f82bdcbe72409c4aa9292317fe2b974",
+  "games": 300,
+  "seed": 20261217,
+  "max_ticks": 20000,
+  "wins": {
+   "beginner": 293,
+   "average": 297,
+   "good": 294
+  },
+  "unfinished": {
+   "beginner": 0,
+   "average": 0,
+   "good": 0
+  }
+ },
+ "copies": [
+  {
+   "steps": 50000,
+   "wins": {
+    "beginner": 31,
+    "average": 7,
+    "good": 4
+   },
+   "unfinished": {
+    "beginner": 0,
+    "average": 0,
+    "good": 0
+   }
+  },
+  {
+   "steps": 100000,
+   "wins": {
+    "beginner": 50,
+    "average": 17,
+    "good": 13
+   },
+   "unfinished": {
+    "beginner": 0,
+    "average": 0,
+    "good": 0
+   }
+  },
+  {
+   "steps": 200000,
+   "wins": {
+    "beginner": 31,
+    "average": 7,
+    "good": 4
+   },
+   "unfinished": {
+    "beginner": 0,
+    "average": 0,
+    "good": 0
+   }
+  },
+  {
+   "steps": 300000,
+   "wins": {
+    "beginner": 52,
+    "average": 32,
+    "good": 16
+   },
+   "unfinished": {
+    "beginner": 0,
+    "average": 0,
+    "good": 0
+   }
+  },
+  {
+   "steps": 400000,
+   "wins": {
+    "beginner": 289,
+    "average": 289,
+    "good": 286
+   },
+   "unfinished": {
+    "beginner": 0,
+    "average": 0,
+    "good": 0
+   }
+  },
+  {
+   "steps": 500000,
+   "wins": {
+    "beginner": 259,
+    "average": 263,
+    "good": 257
+   },
+   "unfinished": {
+    "beginner": 0,
+    "average": 0,
+    "good": 0
+   }
+  },
+  {
+   "steps": 1000000,
+   "wins": {
+    "beginner": 300,
+    "average": 299,
+    "good": 293
+   },
+   "unfinished": {
+    "beginner": 0,
+    "average": 0,
+    "good": 0
+   }
+  },
+  {
+   "steps": 1500000,
+   "wins": {
+    "beginner": 300,
+    "average": 299,
+    "good": 299
+   },
+   "unfinished": {
+    "beginner": 0,
+    "average": 0,
+    "good": 0
+   }
+  },
+  {
+   "steps": 2000000,
+   "wins": {
+    "beginner": 298,
+    "average": 297,
+    "good": 289
+   },
+   "unfinished": {
+    "beginner": 0,
+    "average": 0,
+    "good": 0
+   }
+  },
+  {
+   "steps": 2500000,
+   "wins": {
+    "beginner": 300,
+    "average": 300,
+    "good": 300
+   },
+   "unfinished": {
+    "beginner": 0,
+    "average": 0,
+    "good": 0
+   }
+  },
+  {
+   "steps": 3000000,
+   "wins": {
+    "beginner": 300,
+    "average": 300,
+    "good": 300
+   },
+   "unfinished": {
+    "beginner": 0,
+    "average": 0,
+    "good": 0
+   }
+  },
+  {
+   "steps": 3500000,
+   "wins": {
+    "beginner": 300,
+    "average": 299,
+    "good": 295
+   },
+   "unfinished": {
+    "beginner": 0,
+    "average": 0,
+    "good": 0
+   }
+  },
+  {
+   "steps": 4000000,
+   "wins": {
+    "beginner": 226,
+    "average": 200,
+    "good": 169
+   },
+   "unfinished": {
+    "beginner": 0,
+    "average": 0,
+    "good": 0
+   }
+  },
+  {
+   "steps": 4500000,
+   "wins": {
+    "beginner": 286,
+    "average": 274,
+    "good": 256
+   },
+   "unfinished": {
+    "beginner": 0,
+    "average": 0,
+    "good": 0
+   }
+  },
+  {
+   "steps": 5000000,
+   "wins": {
+    "beginner": 264,
+    "average": 239,
+    "good": 214
+   },
+   "unfinished": {
+    "beginner": 0,
+    "average": 0,
+    "good": 0
+   }
+  },
+  {
+   "steps": 5500000,
+   "wins": {
+    "beginner": 131,
+    "average": 80,
+    "good": 59
+   },
+   "unfinished": {
+    "beginner": 0,
+    "average": 0,
+    "good": 0
+   }
+  },
+  {
+   "steps": 6000000,
+   "wins": {
+    "beginner": 300,
+    "average": 299,
+    "good": 295
+   },
+   "unfinished": {
+    "beginner": 0,
+    "average": 0,
+    "good": 0
+   }
+  },
+  {
+   "steps": 6500000,
+   "wins": {
+    "beginner": 300,
+    "average": 300,
+    "good": 299
+   },
+   "unfinished": {
+    "beginner": 0,
+    "average": 0,
+    "good": 0
+   }
+  },
+  {
+   "steps": 7000000,
+   "wins": {
+    "beginner": 300,
+    "average": 300,
+    "good": 300
+   },
+   "unfinished": {
+    "beginner": 0,
+    "average": 0,
+    "good": 0
+   }
+  },
+  {
+   "steps": 7500000,
+   "wins": {
+    "beginner": 293,
+    "average": 290,
+    "good": 284
+   },
+   "unfinished": {
+    "beginner": 0,
+    "average": 0,
+    "good": 0
+   }
+  },
+  {
+   "steps": 8000000,
+   "wins": {
+    "beginner": 203,
+    "average": 202,
+    "good": 131
+   },
+   "unfinished": {
+    "beginner": 0,
+    "average": 0,
+    "good": 0
+   }
+  },
+  {
+   "steps": 8500000,
+   "wins": {
+    "beginner": 297,
+    "average": 299,
+    "good": 289
+   },
+   "unfinished": {
+    "beginner": 0,
+    "average": 0,
+    "good": 0
+   }
+  },
+  {
+   "steps": 9000000,
+   "wins": {
+    "beginner": 300,
+    "average": 300,
+    "good": 300
+   },
+   "unfinished": {
+    "beginner": 0,
+    "average": 0,
+    "good": 0
+   }
+  },
+  {
+   "steps": 9500000,
+   "wins": {
+    "beginner": 300,
+    "average": 300,
+    "good": 300
+   },
+   "unfinished": {
+    "beginner": 0,
+    "average": 0,
+    "good": 0
+   }
+  },
+  {
+   "steps": 10000000,
+   "wins": {
+    "beginner": 300,
+    "average": 299,
+    "good": 300
+   },
+   "unfinished": {
+    "beginner": 0,
+    "average": 0,
+    "good": 0
+   }
+  }
+ ]
+}

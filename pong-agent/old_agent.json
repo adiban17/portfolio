@@ -1,0 +1,16 @@
+{
+ "weights_sha256": "68c6990e2b37dc811fb23275ec9524ff1f82bdcbe72409c4aa9292317fe2b974",
+ "games": 300,
+ "seed": 20261217,
+ "max_ticks": 20000,
+ "wins": {
+  "beginner": 293,
+  "average": 297,
+  "good": 294
+ },
+ "unfinished": {
+  "beginner": 0,
+  "average": 0,
+  "good": 0
+ }
+}

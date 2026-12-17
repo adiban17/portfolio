@@ -1,0 +1,17 @@
+{
+ "beginner": {
+  "delay": 19,
+  "error": 20,
+  "speed": 7
+ },
+ "average": {
+  "delay": 15,
+  "error": 16,
+  "speed": 9
+ },
+ "good": {
+  "delay": 12,
+  "error": 12,
+  "speed": 12
+ }
+}
