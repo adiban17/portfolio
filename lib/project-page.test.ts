@@ -5,7 +5,9 @@ import {
   barWidth,
   nextProject,
   quorumStepsReady,
+  robotClipsReady,
   resultsFor,
+  stepBasis,
   stepColours,
   tallyLayout,
   stepLabel,
@@ -212,5 +214,36 @@ describe("angleOf", () => {
   it("reads every angle on the world model page", () => {
     const figures = worldModel.sections.flatMap((s) => s.blocks).flatMap((b) => (b.kind === "figures" ? b.items : []));
     expect(figures.map((f) => angleOf(f.value))).toEqual([7, 36.2, 60.2]);
+  });
+});
+
+const twoRobots = projects.find((p) => p.slug === "two-robots")!;
+
+describe("robotClipsReady", () => {
+  it("is true for the two robots as written", () => {
+    expect(robotClipsReady(twoRobots)).toBe(true);
+  });
+
+  it("is false when any of its words is missing", () => {
+    const without = (key: string) => robotClipsReady({ ...twoRobots, demo: { ...twoRobots.demo, [key]: "" } });
+    expect(without("armClip")).toBe(false);
+    expect(without("pusherStill")).toBe(false);
+    expect(without("caption")).toBe(false);
+    expect(without("play")).toBe(false);
+  });
+});
+
+describe("stepBasis", () => {
+  it("pairs four steps and keeps others in a row", () => {
+    expect(stepBasis(4)).toBe("pair");
+    expect(stepBasis(3)).toBe("row");
+    expect(stepBasis(5)).toBe("row");
+  });
+});
+
+describe("two robots results", () => {
+  it("come after the words, with the best of each group in ink", () => {
+    expect(twoRobots.results.map((r) => r.place)).toEqual(["after", "after"]);
+    expect(twoRobots.results.map((r) => r.items.find((i) => i.highlight)?.value)).toEqual(["68.0%", "22.7%"]);
   });
 });

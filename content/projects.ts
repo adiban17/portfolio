@@ -49,6 +49,8 @@ export type Result = {
   section: string;
   /** `highlight` marks the bar drawn in ink rather than slate, as in the design. */
   items: readonly { label: string; value: string; highlight?: true }[];
+  /** Whether the bars come before the section's words (the default) or after them. */
+  place?: "before" | "after";
 };
 
 export type Project = {
@@ -316,7 +318,7 @@ export const projects: readonly Project[] = [
       },
       {
         heading: "What really mattered",
-        blocks: [text("On the harder flat task, all three stayed around 7% or below. The fix was letting the pretrained eyes keep learning.")],
+        blocks: [text("On the harder flat task, all three stayed below 8%. The fix was letting the pretrained eyes keep learning.")],
         sideNote: "Success on the flat pushing task. Same training budget for all three. LoRA used 23% less GPU memory than full training.",
       },
       {
@@ -327,6 +329,7 @@ export const projects: readonly Project[] = [
     results: [
       {
         section: "What I expected to matter",
+        place: "after",
         items: [
           { label: "Separate outputs per robot", value: "68.0%", highlight: true },
           { label: "A learned tag", value: "64.7%" },
@@ -337,6 +340,7 @@ export const projects: readonly Project[] = [
       },
       {
         section: "What really mattered",
+        place: "after",
         items: [
           { label: "Vision fully trained", value: "22.7%", highlight: true },
           { label: "Vision lightly tuned with LoRA", value: "9.3%" },
@@ -354,7 +358,7 @@ export const projects: readonly Project[] = [
       armNote: "Seven joints. Each action is four numbers.",
       pusher: "The flat pusher",
       pusherNote: "A disc on a table. Each action is two numbers.",
-      caption: "Two successes from the best training run, picked by hand. The averages below are lower.",
+      caption: "Two successes, chosen from the best training run. The averages below are lower.",
       armAlt: "Robot arm pushing a cube onto a red target",
       pusherAlt: "Round pusher sliding a T-shaped block onto its target",
       homeArmAlt: "Simulated robot arm pushing a cube to a red target",
@@ -365,6 +369,8 @@ export const projects: readonly Project[] = [
       armStill: "/media/arm-still.png",
       pusherClip: "/media/pusher-success.gif",
       pusherStill: "/media/pusher-still.png",
+      play: "Play",
+      pause: "Pause",
     },
     home: { summary: "It sees a camera image, reads an instruction and moves the right robot." },
   },

@@ -5,13 +5,14 @@ import { NextProjectBand } from "@/components/project-page/NextProjectBand";
 import { ProjectSection } from "@/components/project-page/ProjectSection";
 import { ProjectTop } from "@/components/project-page/ProjectTop";
 import { QuorumSteps } from "@/components/projects/QuorumSteps";
+import { RobotClips } from "@/components/projects/RobotClips";
 import { WorldModelFrames } from "@/components/projects/WorldModelFrames";
 import type { Project } from "@/content/projects";
 import { demoWord, demoWords, projectsWithPages } from "@/lib/content";
-import { nextProject, quorumStepsReady, worldModelFramesReady } from "@/lib/project-page";
+import { nextProject, quorumStepsReady, robotClipsReady, worldModelFramesReady } from "@/lib/project-page";
 
 /** Projects whose sections are written up on their page. Phase 10 adds the rest. */
-const fullPages = new Set(["quorum", "world-model"]);
+const fullPages = new Set(["quorum", "world-model", "two-robots"]);
 
 /** Projects whose piece sits closer to the sections below, as in their design. */
 const filmPieces = new Set(["world-model"]);
@@ -45,6 +46,31 @@ const pieces: Record<string, (p: Project) => ReactNode> = {
         startingFrame={demoWord(p, "startingFrame")}
         stepAhead={demoWord(p, "stepAhead")}
         stepsAhead={demoWord(p, "stepsAhead")}
+      />
+    ) : null,
+  "two-robots": (p) =>
+    robotClipsReady(p) ? (
+      <RobotClips
+        label={demoWord(p, "label")}
+        clips={[
+          {
+            name: demoWord(p, "arm"),
+            note: demoWord(p, "armNote"),
+            clip: demoWord(p, "armClip"),
+            still: demoWord(p, "armStill"),
+            alt: demoWord(p, "armAlt"),
+          },
+          {
+            name: demoWord(p, "pusher"),
+            note: demoWord(p, "pusherNote"),
+            clip: demoWord(p, "pusherClip"),
+            still: demoWord(p, "pusherStill"),
+            alt: demoWord(p, "pusherAlt"),
+          },
+        ]}
+        caption={demoWord(p, "caption")}
+        play={demoWord(p, "play")}
+        pause={demoWord(p, "pause")}
       />
     ) : null,
 };

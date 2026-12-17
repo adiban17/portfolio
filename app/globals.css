@@ -116,6 +116,9 @@
   --text-figure--line-height: 1.1;
   --text-figure-caption: 17px;
   --text-figure-caption--line-height: 1.35;
+  /* The two robots' clip names. */
+  --text-clip-title: 28px;
+  --text-clip-title--line-height: 1.15;
 
   --breakpoint-*: initial;
   --breakpoint-btn: 600px;
@@ -193,6 +196,9 @@
   --spacing-film-gap: clamp(20px, 3vw, 48px);
   --spacing-piece-bottom-films: clamp(28px, 3.4vw, 52px);
   --aspect-film: 1.28;
+  /* The two robots' clips, and the line under them. */
+  --aspect-clip: 1.2;
+  --container-clip-note: 46em;
 
   /* Opening a card: the layer grows on this curve; the new page's title fades in. */
   --ease-open: cubic-bezier(0.7, 0, 0.2, 1);

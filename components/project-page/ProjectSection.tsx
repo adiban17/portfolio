@@ -28,12 +28,19 @@ export function ProjectSection({ project, section }: Props) {
     <section className="flex flex-wrap gap-x-section-gap gap-y-5 px-page pt-section-top">
       <h2 className="m-0 min-w-0 flex-[1_1_240px] text-project-section">{section.heading}</h2>
       <div className="flex min-w-0 flex-[3_1_min(100%,560px)] flex-col gap-6.5 font-serif text-story">
-        {results.map((r, i) => (
-          <ResultBars key={i} result={r} />
-        ))}
+        {results
+          .filter((r) => r.place !== "after")
+          .map((r, i) => (
+            <ResultBars key={i} result={r} />
+          ))}
         {section.blocks.map((b, i) => (
           <StoryBlock key={i} block={b} />
         ))}
+        {results
+          .filter((r) => r.place === "after")
+          .map((r, i) => (
+            <ResultBars key={i} result={r} />
+          ))}
       </div>
       {/* Without a note the column stays, empty, so the story lines up with the sections above. */}
       {note ? (

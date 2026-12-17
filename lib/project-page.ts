@@ -112,3 +112,34 @@ export function angleOf(value: string): number | undefined {
   const m = /^(-?\d+(?:\.\d+)?)\s*°$/.exec(value.trim());
   return m ? Number(m[1]) : undefined;
 }
+
+/** The demo words the two robots' piece reads. */
+const ROBOT_CLIP_WORDS = [
+  "label",
+  "arm",
+  "armNote",
+  "pusher",
+  "pusherNote",
+  "caption",
+  "armAlt",
+  "pusherAlt",
+  "armClip",
+  "armStill",
+  "pusherClip",
+  "pusherStill",
+  "play",
+  "pause",
+] as const;
+
+/** The words the two robots' piece needs. It's hidden unless every one is there. */
+export function robotClipsReady(p: Project): boolean {
+  return ROBOT_CLIP_WORDS.every((k) => demoWord(p, k).trim() !== "");
+}
+
+/**
+ * How wide a step block starts before it grows. Four steps sit two by two, as in
+ * the two robots and ping pong designs; three and five sit in one row where they fit.
+ */
+export function stepBasis(n: number): "pair" | "row" {
+  return n === 4 ? "pair" : "row";
+}

@@ -1,4 +1,7 @@
-import { stepColours } from "@/lib/project-page";
+import { stepBasis, stepColours } from "@/lib/project-page";
+
+/** Full class names, so Tailwind finds both. */
+const basis = { pair: "flex-[1_1_max(180px,40%)]", row: "flex-[1_1_190px]" };
 
 type Props = { steps: readonly { title: string; text: string }[] };
 
@@ -12,7 +15,7 @@ export function StepBlocks({ steps }: Props) {
       {shown.map((s, i) => (
         <li
           key={s.title}
-          className={`min-w-0 flex-[1_1_190px] p-5.5 pb-6.5 ${colours[i].background} ${colours[i].text} ${colours[i].dark ? "on-dark" : ""}`}
+          className={`min-w-0 ${basis[stepBasis(shown.length)]} p-5.5 pb-6.5 ${colours[i].background} ${colours[i].text} ${colours[i].dark ? "on-dark" : ""}`}
         >
           <h3 className="m-0 mb-2 text-step-title font-medium">{s.title}</h3>
           <p className="m-0 font-sans text-step">{s.text}</p>
