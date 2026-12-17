@@ -5,12 +5,19 @@ import { NextProjectBand } from "@/components/project-page/NextProjectBand";
 import { ProjectSection } from "@/components/project-page/ProjectSection";
 import { ProjectTop } from "@/components/project-page/ProjectTop";
 import { QuorumSteps } from "@/components/projects/QuorumSteps";
+import { WorldModelFrames } from "@/components/projects/WorldModelFrames";
 import type { Project } from "@/content/projects";
 import { demoWord, demoWords, projectsWithPages } from "@/lib/content";
-import { nextProject, quorumStepsReady } from "@/lib/project-page";
+import { nextProject, quorumStepsReady, worldModelFramesReady } from "@/lib/project-page";
 
-/** Projects whose sections are written up on their page. Phase 10 adds the other four. */
-const fullPages = new Set(["quorum"]);
+/** Projects whose sections are written up on their page. Phase 10 adds the rest. */
+const fullPages = new Set(["quorum", "world-model"]);
+
+/** Projects whose piece sits closer to the sections below, as in their design. */
+const filmPieces = new Set(["world-model"]);
+
+/** Projects whose title wraps narrower than the rest, as in their design. */
+const narrowTitles = new Set(["quorum"]);
 
 /** Each project's interactive piece, shown at the bottom of its coloured top when its words are all there. */
 const pieces: Record<string, (p: Project) => ReactNode> = {
@@ -23,6 +30,21 @@ const pieces: Record<string, (p: Project) => ReactNode> = {
         documents={demoWords(p, "documents")}
         figures={demoWords(p, "figures")}
         packetAlt={demoWord(p, "packetAlt")}
+      />
+    ) : null,
+  "world-model": (p) =>
+    worldModelFramesReady(p) ? (
+      <WorldModelFrames
+        label={demoWord(p, "label")}
+        films={[
+          { src: demoWord(p, "realStrip"), alt: demoWord(p, "realAlt"), caption: demoWord(p, "real") },
+          { src: demoWord(p, "imaginedStrip"), alt: demoWord(p, "imaginedAlt"), caption: demoWord(p, "imagined") },
+        ]}
+        play={demoWord(p, "play")}
+        pause={demoWord(p, "pause")}
+        startingFrame={demoWord(p, "startingFrame")}
+        stepAhead={demoWord(p, "stepAhead")}
+        stepsAhead={demoWord(p, "stepsAhead")}
       />
     ) : null,
 };
@@ -45,7 +67,12 @@ export default async function Page({ params }: PageProps<"/projects/[slug]">) {
   const next = nextProject(project);
   return (
     <>
-      <ProjectTop project={project} piece={pieces[project.slug]?.(project)} />
+      <ProjectTop
+        project={project}
+        piece={pieces[project.slug]?.(project)}
+        pieceBottom={filmPieces.has(project.slug) ? "films" : "default"}
+        titleWidth={narrowTitles.has(project.slug) ? "narrow" : "default"}
+      />
       {fullPages.has(project.slug)
         ? project.sections.map((s) => <ProjectSection key={s.heading} project={project} section={s} />)
         : null}

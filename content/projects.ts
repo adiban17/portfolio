@@ -196,7 +196,7 @@ export const projects: readonly Project[] = [
     facts: [
       { label: "Finished", value: "November 2026" },
       { label: "Model size", value: "4.2M parameters" },
-      { label: "Trained on", value: "20,000 recorded moves" },
+      { label: "Trained on", value: "19,000 recorded moves" },
       code(worldModelRepo),
     ],
     sections: [

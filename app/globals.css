@@ -111,6 +111,11 @@
   --text-next-title: clamp(36px, 5vw, 76px);
   --text-next-title--line-height: 1.04;
   --text-next-title--letter-spacing: -0.025em;
+  /* The world model's turned-block figures: the angle, then what it means. */
+  --text-figure: 34px;
+  --text-figure--line-height: 1.1;
+  --text-figure-caption: 17px;
+  --text-figure-caption--line-height: 1.35;
 
   --breakpoint-*: initial;
   --breakpoint-btn: 600px;
@@ -178,10 +183,16 @@
   --spacing-section-gap: clamp(28px, 4vw, 64px);
   --spacing-band-top: clamp(72px, 8vw, 128px);
   --spacing-band: clamp(40px, 5vw, 80px);
-  --container-project-title: 11em;
+  --container-project-title: 12em;
+  /* Quorum's title wraps narrower, as in its design. */
+  --container-project-title-narrow: 11em;
   --container-project-lead: 30em;
   --container-story: 34em;
   --container-results: 760px;
+  /* The world model's piece: real and imagined frames side by side, then the controls. */
+  --spacing-film-gap: clamp(20px, 3vw, 48px);
+  --spacing-piece-bottom-films: clamp(28px, 3.4vw, 52px);
+  --aspect-film: 1.28;
 
   /* Opening a card: the layer grows on this curve; the new page's title fades in. */
   --ease-open: cubic-bezier(0.7, 0, 0.2, 1);

@@ -1,5 +1,6 @@
 import type { Block, Project, Section } from "@/content/projects";
 import { resultsFor } from "@/lib/project-page";
+import { AngleFigures } from "./AngleFigures";
 import { ResultBars } from "./ResultBars";
 import { StepBlocks } from "./StepBlocks";
 import { Tally } from "./Tally";
@@ -12,9 +13,8 @@ function StoryBlock({ block }: { block: Block }) {
       return <StepBlocks steps={block.steps} />;
     case "tally":
       return <Tally right={block.right} blank={block.blank} alt={block.alt} />;
-    default:
-      // The angle figures arrive with the world model page in Phase 10.
-      return null;
+    case "figures":
+      return <AngleFigures items={block.items} />;
   }
 }
 
@@ -35,7 +35,12 @@ export function ProjectSection({ project, section }: Props) {
           <StoryBlock key={i} block={b} />
         ))}
       </div>
-      {note ? <aside className="min-w-0 flex-[1_1_200px] pt-2 text-small text-muted">{note}</aside> : null}
+      {/* Without a note the column stays, empty, so the story lines up with the sections above. */}
+      {note ? (
+        <aside className="min-w-0 flex-[1_1_200px] pt-2 text-small text-muted">{note}</aside>
+      ) : (
+        <div aria-hidden="true" className="min-w-0 flex-[1_1_200px]" />
+      )}
     </section>
   );
 }

@@ -74,3 +74,41 @@ export function barWidth(value: string): number | undefined {
   const m = /^(\d+(?:\.\d+)?)\s*%$/.exec(value.trim());
   return m ? Math.min(100, Number(m[1])) : undefined;
 }
+
+/** The world model's piece moves through frames 0 to this many steps ahead. */
+export const WORLD_MODEL_STEPS = 10;
+
+/** The demo words the world model's piece reads. */
+const WORLD_MODEL_WORDS = [
+  "label",
+  "real",
+  "imagined",
+  "realAlt",
+  "imaginedAlt",
+  "play",
+  "pause",
+  "startingFrame",
+  "stepAhead",
+  "stepsAhead",
+  "realStrip",
+  "imaginedStrip",
+] as const;
+
+/** The words the world model's piece needs. It's hidden unless every one is there. */
+export function worldModelFramesReady(p: Project): boolean {
+  return WORLD_MODEL_WORDS.every((k) => demoWord(p, k).trim() !== "");
+}
+
+export type StepWords = { startingFrame: string; stepAhead: string; stepsAhead: string };
+
+/** The slider's label: "Starting frame", "1 step ahead", "6 steps ahead". */
+export function stepLabel(k: number, words: StepWords): string {
+  if (k <= 0) return words.startingFrame;
+  return `${k} ${k === 1 ? words.stepAhead : words.stepsAhead}`;
+}
+
+/** The angle in a value such as "36.2°". Nothing when it isn't one. */
+export function angleOf(value: string): number | undefined {
+  const m = /^(-?\d+(?:\.\d+)?)\s*°$/.exec(value.trim());
+  return m ? Number(m[1]) : undefined;
+}

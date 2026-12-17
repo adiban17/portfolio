@@ -9,6 +9,10 @@ type Props = {
   project: Project;
   /** The project's interactive piece, when it has one. */
   piece?: ReactNode;
+  /** Space under the piece: the world model's films sit closer to the sections below. */
+  pieceBottom?: "default" | "films";
+  /** How wide the title may run before it wraps. */
+  titleWidth?: "default" | "narrow";
 };
 
 /**
@@ -16,7 +20,7 @@ type Props = {
  * The site header above it takes the same colour (content/navigation.ts headerTones),
  * so the two read as one block.
  */
-export function ProjectTop({ project, piece }: Props) {
+export function ProjectTop({ project, piece, pieceBottom = "default", titleWidth = "default" }: Props) {
   const tone = projectTones[project.colour ?? "paper"];
   const facts = visibleFacts(project);
   const lead = project.page?.lead.trim();
@@ -34,7 +38,7 @@ export function ProjectTop({ project, piece }: Props) {
           {projectLabels.back}
         </TextLink>
         {/* Focus moves here when the page is opened from a card (components/card-open). */}
-        <h1 data-page-title="" tabIndex={-1} className="m-0 max-w-project-title text-project-title focus:outline-none">
+        <h1 data-page-title="" tabIndex={-1} className={`m-0 ${titleWidth === "narrow" ? "max-w-project-title-narrow" : "max-w-project-title"} text-project-title focus:outline-none`}>
           {project.title}
         </h1>
         {lead || facts.length > 0 ? (
@@ -63,7 +67,7 @@ export function ProjectTop({ project, piece }: Props) {
           </div>
         ) : null}
       </section>
-      {piece ? <div className="px-page pb-piece-bottom">{piece}</div> : null}
+      {piece ? <div className={`px-page ${pieceBottom === "films" ? "pb-piece-bottom-films" : "pb-piece-bottom"}`}>{piece}</div> : null}
     </div>
   );
 }

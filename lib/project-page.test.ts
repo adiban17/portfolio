@@ -1,13 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { projects, type Project } from "@/content/projects";
 import {
+  angleOf,
   barWidth,
   nextProject,
   quorumStepsReady,
   resultsFor,
   stepColours,
   tallyLayout,
+  stepLabel,
   visibleFacts,
+  worldModelFramesReady,
 } from "./project-page";
 import { packetLayout, packetOffsets, showsLabels, showsTicks } from "./quorum-packet";
 
@@ -165,5 +168,49 @@ describe("barWidth", () => {
   it("is nothing for anything else", () => {
     expect(barWidth("0.92 F1")).toBeUndefined();
     expect(barWidth("")).toBeUndefined();
+  });
+});
+
+const worldModel = projects.find((p) => p.slug === "world-model")!;
+
+describe("worldModelFramesReady", () => {
+  it("is true for the world model as written", () => {
+    expect(worldModelFramesReady(worldModel)).toBe(true);
+  });
+
+  it("is false when any of its words is missing", () => {
+    const without = (key: string) => worldModelFramesReady({ ...worldModel, demo: { ...worldModel.demo, [key]: " " } });
+    expect(without("realStrip")).toBe(false);
+    expect(without("stepsAhead")).toBe(false);
+    expect(without("imaginedAlt")).toBe(false);
+    expect(worldModelFramesReady({ ...worldModel, demo: undefined })).toBe(false);
+  });
+});
+
+describe("stepLabel", () => {
+  const words = { startingFrame: "Starting frame", stepAhead: "step ahead", stepsAhead: "steps ahead" };
+  it("names the starting frame, one step, and many steps", () => {
+    expect(stepLabel(0, words)).toBe("Starting frame");
+    expect(stepLabel(1, words)).toBe("1 step ahead");
+    expect(stepLabel(6, words)).toBe("6 steps ahead");
+    expect(stepLabel(10, words)).toBe("10 steps ahead");
+  });
+});
+
+describe("angleOf", () => {
+  it("reads an angle in degrees", () => {
+    expect(angleOf("7.0°")).toBe(7);
+    expect(angleOf(" 36.2 ° ")).toBe(36.2);
+    expect(angleOf("60.2°")).toBe(60.2);
+  });
+
+  it("is nothing for anything else", () => {
+    expect(angleOf("60.2")).toBeUndefined();
+    expect(angleOf("")).toBeUndefined();
+  });
+
+  it("reads every angle on the world model page", () => {
+    const figures = worldModel.sections.flatMap((s) => s.blocks).flatMap((b) => (b.kind === "figures" ? b.items : []));
+    expect(figures.map((f) => angleOf(f.value))).toEqual([7, 36.2, 60.2]);
   });
 });
