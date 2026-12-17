@@ -90,3 +90,14 @@ export const demoWords = (p: Project, key: string): readonly string[] => {
   const v = p.demo?.[key];
   return Array.isArray(v) ? v : [];
 };
+
+type Role = { title?: string; text?: string };
+
+/** True when a piece of text is ready to show: not blank, no TODO, nothing in square brackets. */
+export const isFilledIn = (s: string | undefined) => !!s && s.trim() !== "" && !/\bTODO\b/i.test(s) && !/[[\]]/.test(s);
+
+/** The extra role on /experience, or nothing when it hasn't been given. */
+export function shownOtherRole(e: { otherRole?: Role }): { title: string; text: string } | undefined {
+  const r = e.otherRole;
+  return r && isFilledIn(r.title) && isFilledIn(r.text) ? { title: r.title!, text: r.text! } : undefined;
+}

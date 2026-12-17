@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { projects, type Project } from "@/content/projects";
-import { cardLink, filterHref, missingCardParts, parseFilter, projectsIn, publishedProjects, visibleCategories } from "./content";
+import { cardLink, filterHref, missingCardParts, parseFilter, projectsIn, publishedProjects, shownOtherRole, visibleCategories } from "./content";
 
 const project = (over: Partial<Project>): Project => ({
   slug: "a",
@@ -94,5 +94,17 @@ describe("cardLink", () => {
   it("goes nowhere with neither", () => {
     expect(cardLink(project({ link: " " }))).toEqual({ kind: "none" });
     expect(cardLink(projects.find((p) => p.slug === "kaze")!)).toEqual({ kind: "none" });
+  });
+});
+
+describe("shownOtherRole", () => {
+  it("shows a role that has been filled in", () => {
+    expect(shownOtherRole({ otherRole: { title: "Tutor", text: "Taught maths." } })).toEqual({ title: "Tutor", text: "Taught maths." });
+  });
+  it("hides a missing, blank, TODO or bracketed role", () => {
+    expect(shownOtherRole({})).toBeUndefined();
+    expect(shownOtherRole({ otherRole: { title: " ", text: "x" } })).toBeUndefined();
+    expect(shownOtherRole({ otherRole: { title: "Club", text: "TODO" } })).toBeUndefined();
+    expect(shownOtherRole({ otherRole: { title: "[Another role]", text: "x" } })).toBeUndefined();
   });
 });

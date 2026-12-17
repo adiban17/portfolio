@@ -25,6 +25,7 @@ export const colours: ThemeColour[] = [
   { name: "step-4-2", value: "#A9B8C7", use: "Second of 4 step blocks" },
   { name: "step-5-2", value: "#B2C0CE", use: "Second of 5 step blocks" },
   { name: "step-5-3", value: "#9CADBE", use: "Third of 5 step blocks" },
+  { name: "now-slate", value: "#BFCCD8", use: "Light slate card on the Now page" },
 ];
 
 /** The colour behind each kind of surface, with the text colour that goes on it. */

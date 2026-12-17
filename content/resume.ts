@@ -1,21 +1,24 @@
+import { marshResumeText } from "./experience";
 import { emailButtonLabel } from "./navigation";
 import { mailto, profile } from "./profile";
+import { resumePdf, type ResumePdf } from "./resume-pdf";
 
-type ResumeEntry = { title: string; date: string; text: string };
+/** One paragraph, or several. */
+type ResumeEntry = { title: string; date: string; text: string | readonly string[] };
 
-/** The readable text version of the résumé. The PDF is added here once the file exists. */
+/** The readable text version of the résumé, and the PDF when `npm run resume` has found one. */
 export const resume: {
   intro: string;
   emailLabel: string;
   contact: readonly { label: string; href?: string }[];
   sections: readonly { heading: string; entries: readonly ResumeEntry[] }[];
   skills: { heading: string; items: readonly string[] };
-  pdf?: { href: string; downloadLabel: string; openLabel: string };
+  pdf?: ResumePdf & { downloadLabel: string; openLabel: string };
 } = {
   intro: "Read it here, or take the PDF with you.",
   emailLabel: emailButtonLabel,
   contact: [
-    { label: "Thane, India" },
+    { label: "Mumbai, India" },
     { label: profile.email, href: mailto },
     { label: "github.com/adiban17", href: profile.github },
     { label: "LinkedIn", href: profile.linkedin },
@@ -24,9 +27,9 @@ export const resume: {
     {
       heading: "Experience",
       entries: [{
-        title: "Data Scientist Intern, Marsh",
+        title: "Data Science Intern, Marsh",
         date: "June to December 2026",
-        text: "Built an automation that reads invoices arriving by email, splits and extracts them, checks the values against records and assigns each one to an owner.",
+        text: marshResumeText,
       }],
     },
     {
@@ -62,4 +65,7 @@ export const resume: {
     heading: "Skills",
     items: ["Python", "PyTorch", "Transformers", "scikit‑learn", "pandas", "SQL", "Streamlit", "Weights and Biases"],
   },
+  pdf: resumePdf && resumePdf.pages.length > 0
+    ? { ...resumePdf, downloadLabel: "Download PDF", openLabel: "Open full screen" }
+    : undefined,
 };

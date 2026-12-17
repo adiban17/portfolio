@@ -4,7 +4,7 @@ import { missingCardParts, projectsWithPages, publishedProjects, visibleCategori
 import { mosaicCards } from "@/lib/mosaic";
 import { home } from "./home";
 import * as navigation from "./navigation";
-import { experience } from "./experience";
+import { experience, marshHomeSentence, marshNumbers, marshResumeText } from "./experience";
 import { now } from "./now";
 import { pages } from "./pages";
 import * as profile from "./profile";
@@ -101,5 +101,36 @@ describe("home page cards", () => {
     const media = all.filter((f) => f.value.startsWith("/media/")).map((f) => f.value);
     expect(media.length).toBeGreaterThan(0);
     expect(media.filter((m) => !existsSync(new URL(`../public${m}`, import.meta.url)))).toEqual([]);
+  });
+});
+
+describe("résumé PDF", () => {
+  it("only offers a PDF and page pictures that exist", () => {
+    const pdf = resume.pdf;
+    if (!pdf) return;
+    const files = [pdf.file, ...pdf.pages.map((p) => p.src)];
+    expect(files.filter((f) => !existsSync(new URL(`../public${f}`, import.meta.url)))).toEqual([]);
+    expect(pdf.pages.every((p) => p.width > 0 && p.height > 0)).toBe(true);
+  });
+});
+
+describe("Marsh numbers", () => {
+  it("are the résumé PDF's two bullets, word for word", () => {
+    expect(marshResumeText).toEqual([
+      "Architected an insurer-agnostic document ETL pipeline in Python integrating automated mail services and internal APIs to ingest, split, and parse 12,000+ multi-format invoice PDFs annually, achieving 97.5% database reconciliation accuracy and saving $28,000+ per year (1 FTE + benefits).",
+      "Engineered deterministic state-machine routing with a Human-in-the-Loop (HITL) fallback queue to dispatch validated invoices to 40+ Client Executives (CEs) across IMEA, cutting manual processing turnaround time by 78% and standardizing ingestion across 25+ heterogeneous insurer formats.",
+    ]);
+  });
+
+  it("all appear in What changed, and the home page uses the 78%", () => {
+    const shown = JSON.stringify(experience.role.results);
+    for (const v of Object.values(marshNumbers)) expect(shown).toContain(v);
+    expect(marshHomeSentence).toContain(marshNumbers.faster);
+  });
+
+  it("say the yearly figures are estimates", () => {
+    const saving = experience.role.results.items.find((r) => r.value === marshNumbers.saving);
+    expect(saving && "lead" in saving ? saving.lead : "").toMatch(/estimated/i);
+    expect(experience.role.results.more).toContain(`an estimated ${marshNumbers.invoices}`);
   });
 });

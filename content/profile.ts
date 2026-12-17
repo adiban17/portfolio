@@ -14,7 +14,7 @@ export const profile = {
   },
   /** False until the site is ready for the public. */
   siteLive: false as boolean,
-  location: "Based in Thane, India. Email is the fastest way to reach me.",
+  location: "Based in Mumbai, India. Email is the fastest way to reach me.",
   footer: {
     heading: "Hiring, or stuck on something interesting? Write to me.",
   },

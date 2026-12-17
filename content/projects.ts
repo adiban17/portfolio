@@ -65,7 +65,7 @@ export type Project = {
   /** Left out for a project that is only a card. */
   colour?: Tone;
   date?: string;
-  /** Where it was built, for a hackathon project, e.g. "Hackmatrix 4.0". */
+  /** Where it was built, for a hackathon project, e.g. "Hackmatrix 5.0". */
   event?: string;
   /** How it placed, for a hackathon project. */
   placing?: string;
@@ -499,7 +499,7 @@ export const projects: readonly Project[] = [
     category: "hackathons",
     summary: "An emergency resource allocation system.",
     tools: [],
-    event: "Hackmatrix 4.0",
+    event: "Hackmatrix 5.0",
     date: "2026",
     placing: "Finished runners up.",
     facts: [],

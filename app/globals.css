@@ -123,6 +123,8 @@
   --breakpoint-*: initial;
   --breakpoint-btn: 600px;
   --breakpoint-wide: 900px;
+  /* /now: from here two tilted cards fit side by side (520px + 420px + the gap). */
+  --breakpoint-now-pair: 1080px;
 
   --spacing-page: clamp(20px, 4.55vw, 73px);
   --spacing-header-gap: clamp(18px, 2.4vw, 36px);
@@ -203,6 +205,78 @@
   /* Grokking's training curve, the shape of the slot in its design. */
   --aspect-curve: 1.9;
   --container-clip-note: 46em;
+
+  /* /experience, from design/source/experience.html. */
+  --text-role-title: clamp(38px, 4.4vw, 66px);
+  --text-role-title--line-height: 1.08;
+  --text-role-title--letter-spacing: -0.02em;
+  --text-role: clamp(20px, 1.6vw, 24px);
+  --text-role--line-height: 1.5;
+  --text-degree: clamp(30px, 2.9vw, 44px);
+  --text-degree--line-height: 1.08;
+  --text-degree--letter-spacing: -0.02em;
+  --text-other-role: clamp(26px, 2.4vw, 36px);
+  --text-other-role--line-height: 1.08;
+  --text-other-role--letter-spacing: -0.02em;
+  --text-month: 17px;
+  --text-month--line-height: 1.35;
+  --spacing-month-block: clamp(64px, 11vw, 168px);
+  --spacing-month-gap: clamp(4px, 0.7vw, 10px);
+  --spacing-title-top: clamp(40px, 5vw, 80px);
+  --spacing-title-bottom: clamp(40px, 5vw, 76px);
+  --spacing-role-top: clamp(56px, 6vw, 96px);
+  --spacing-role-gap: clamp(32px, 6vw, 96px);
+  --spacing-steps-top: clamp(36px, 4vw, 60px);
+  --spacing-degree-top: clamp(72px, 8vw, 128px);
+  --spacing-page-bottom: clamp(80px, 9vw, 144px);
+  --spacing-degree: clamp(26px, 3vw, 48px);
+  --spacing-other-role: clamp(22px, 2.2vw, 34px);
+  --container-experience-title: 11em;
+  --container-privacy: 44em;
+  --container-degree-text: 38em;
+
+  /* /now, from design/source/now.html. */
+  --color-now-slate: #bfccd8;
+  --text-now-title: clamp(64px, 11.4vw, 176px);
+  --text-now-title--line-height: 1.02;
+  --text-now-title--letter-spacing: -0.025em;
+  --text-now-card: clamp(32px, 3.4vw, 52px);
+  --text-now-card--line-height: 1.08;
+  --text-now-card--letter-spacing: -0.02em;
+  --text-now-card-text: 19px;
+  --text-now-card-text--line-height: 1.45;
+  --text-landed: 20px;
+  --text-landed--line-height: 1.3;
+  --text-away: clamp(26px, 2.8vw, 42px);
+  --text-away--line-height: 1.25;
+  --text-away--letter-spacing: -0.015em;
+  --spacing-now-title-bottom: clamp(44px, 5vw, 76px);
+  --spacing-now-gap: clamp(30px, 3.2vw, 50px);
+  --spacing-now-card: clamp(24px, 2.4vw, 38px);
+  --spacing-landed-top: clamp(80px, 8vw, 128px);
+  --spacing-away-top: clamp(64px, 7vw, 108px);
+  --container-now-card-text: 26em;
+  --container-away: 24em;
+  --ease-straighten: cubic-bezier(0.2, 0.9, 0.3, 1.2);
+
+  /* /resume, from design/source/resume.html. */
+  --text-resume-title: clamp(46px, 5.6vw, 84px);
+  --text-resume-title--line-height: 1.02;
+  --text-resume-title--letter-spacing: -0.025em;
+  --text-resume-name: clamp(38px, 4vw, 58px);
+  --text-resume-name--line-height: 1.02;
+  --text-resume-name--letter-spacing: -0.025em;
+  --text-resume-heading: 24px;
+  --text-resume-heading--line-height: 1.2;
+  --text-resume-entry: 19px;
+  --text-resume-entry--line-height: 1.35;
+  --text-resume: 17px;
+  --text-resume--line-height: 1.5;
+  --spacing-resume-gap: clamp(32px, 5vw, 80px);
+  --spacing-resume-bar: clamp(18px, 2vw, 28px);
+  --spacing-resume-paper: clamp(26px, 5vw, 84px);
+  --container-resume: 940px;
+  --container-resume-intro: 22em;
 
   /* Opening a card: the layer grows on this curve; the new page's title fades in. */
   --ease-open: cubic-bezier(0.7, 0, 0.2, 1);

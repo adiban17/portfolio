@@ -29,12 +29,14 @@ type Props = {
   variant?: Variant;
   size?: Size;
   className?: string;
+  /** Ask the browser to save the file instead of opening it. */
+  download?: boolean;
 };
 
 /** A pill link. Internal paths use next/link; mailto and external use <a>. */
-export function Button({ href, children, variant = "main", size = "default", className = "" }: Props) {
+export function Button({ href, children, variant = "main", size = "default", className = "", download = false }: Props) {
   const classes = `${buttonClasses(variant, size)} ${className}`.trim();
-  if (href.startsWith("/")) {
+  if (href.startsWith("/") && !download) {
     return (
       <Link href={href} className={classes}>
         {children}
@@ -42,7 +44,7 @@ export function Button({ href, children, variant = "main", size = "default", cla
     );
   }
   return (
-    <a href={href} className={classes}>
+    <a href={href} className={classes} download={download || undefined}>
       {children}
     </a>
   );

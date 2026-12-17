@@ -23,7 +23,8 @@ export function RestOfHome() {
             </div>
           ))}
         </div>
-        <p className="m-0 mb-5.5 max-w-home-text text-muted">{home.experience.text}</p>
+        <p className="m-0 max-w-home-text text-muted">{home.experience.text}</p>
+        <p className="m-0 mt-3 mb-5.5 max-w-home-text">{home.experience.result}</p>
         <Button href={home.experience.link.href} variant="outline">
           {home.experience.link.label}
         </Button>

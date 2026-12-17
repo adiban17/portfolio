@@ -1,3 +1,4 @@
+import { marshHomeSentence } from "./experience";
 import { pages } from "./pages";
 
 /** Words that only the home page uses. Project cards read theirs from projects.ts. */
@@ -33,6 +34,7 @@ export const home = {
     firstMonth: "June",
     lastMonth: "Dec",
     text: "One block for each month of the internship, spent automating work that arrived by email.",
+    result: marshHomeSentence,
     link: { label: "See my experience", href: pages.experience.href },
   },
   now: {
