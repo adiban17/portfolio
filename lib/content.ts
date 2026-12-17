@@ -78,3 +78,15 @@ export function missingCardParts(all: readonly Project[] = projects): string[] {
   if (quorum && !quorum.home?.score) missing.push("quorum.home.score");
   return missing;
 }
+
+/** One of a project's demo words, or "" when it isn't there. */
+export const demoWord = (p: Project, key: string) => {
+  const v = p.demo?.[key];
+  return typeof v === "string" ? v : "";
+};
+
+/** One of a project's demo lists, or [] when it isn't there. */
+export const demoWords = (p: Project, key: string): readonly string[] => {
+  const v = p.demo?.[key];
+  return Array.isArray(v) ? v : [];
+};

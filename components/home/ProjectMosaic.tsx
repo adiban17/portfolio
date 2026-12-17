@@ -6,6 +6,7 @@ import { RobotClip } from "@/components/projects/RobotClip";
 import { WorldModelFilms } from "@/components/projects/WorldModelFilms";
 import { home } from "@/content/home";
 import { pongPractice, projects, type Project } from "@/content/projects";
+import { demoWord, demoWords } from "@/lib/content";
 import { MOSAIC_ASPECT, MOSAIC_MIN_HEIGHT } from "@/lib/mosaic";
 import { CardTitle, MosaicCard } from "./MosaicCard";
 import { MosaicCell, textCell } from "./MosaicCell";
@@ -14,8 +15,6 @@ import { QuorumDocuments, QuorumScore } from "./QuorumDrawing";
 // Every field read here is listed in homeCardFields (lib/content.ts), and a test
 // fails if any is missing, so these lookups can't come back empty on the site.
 const project = (slug: string): Project => projects.find((p) => p.slug === slug)!;
-const word = (p: Project, key: string) => String(p.demo?.[key] ?? "");
-const words = (p: Project, key: string) => (p.demo?.[key] ?? []) as readonly string[];
 
 /** The expand icon, in the bottom-right corner of the cell it sits in. */
 const corner = "absolute right-card-icon bottom-card-icon";
@@ -32,11 +31,11 @@ function QuorumCard() {
         <p className="m-0 max-w-card-text">{p.home?.summary}</p>
       </MosaicCell>
       <MosaicCell area="1 / 3 / 2 / 4" shape="full" className={`${textCell} justify-center`}>
-        <QuorumDocuments labels={words(p, "homeDocuments")} alt={word(p, "homePacketAlt")} />
+        <QuorumDocuments labels={demoWords(p, "homeDocuments")} alt={demoWord(p, "homePacketAlt")} />
       </MosaicCell>
       <MosaicCell area="2 / 2 / 3 / 3" shape="full" className={`${textCell} relative justify-center gap-3.5`}>
-        <QuorumScore right={score.right} blank={score.blank} alt={word(p, "scoreAlt")} />
-        <p className="m-0 pr-15 text-card-note">{word(p, "homeScore")}</p>
+        <QuorumScore right={score.right} blank={score.blank} alt={demoWord(p, "scoreAlt")} />
+        <p className="m-0 pr-15 text-card-note">{demoWord(p, "homeScore")}</p>
         <ExpandIcon className={corner} />
       </MosaicCell>
     </MosaicCard>
@@ -54,8 +53,8 @@ function WorldModelCard() {
       </MosaicCell>
       <WorldModelFilms
         films={[
-          { src: word(p, "realStrip"), alt: word(p, "homeRealAlt"), caption: word(p, "real"), area: "2 / 1 / 3 / 2" },
-          { src: word(p, "imaginedStrip"), alt: word(p, "homeImaginedAlt"), caption: word(p, "homeImagined"), area: "2 / 2 / 3 / 3" },
+          { src: demoWord(p, "realStrip"), alt: demoWord(p, "homeRealAlt"), caption: demoWord(p, "real"), area: "2 / 1 / 3 / 2" },
+          { src: demoWord(p, "imaginedStrip"), alt: demoWord(p, "homeImaginedAlt"), caption: demoWord(p, "homeImagined"), area: "2 / 2 / 3 / 3" },
         ]}
       />
       <MosaicCell area="3 / 1 / 4 / 2" shape="full" className={`${textCell} relative justify-end`}>
@@ -76,10 +75,10 @@ function TwoRobotsCard() {
         </CardTitle>
       </MosaicCell>
       <MosaicCell area="2 / 2 / 3 / 3" shape="square" className="overflow-hidden bg-paper">
-        <RobotClip clip={word(p, "pusherClip")} still={word(p, "pusherStill")} alt={word(p, "homePusherAlt")} />
+        <RobotClip clip={demoWord(p, "pusherClip")} still={demoWord(p, "pusherStill")} alt={demoWord(p, "homePusherAlt")} />
       </MosaicCell>
       <MosaicCell area="2 / 1 / 3 / 2" shape="square" className="overflow-hidden">
-        <RobotClip clip={word(p, "armClip")} still={word(p, "armStill")} alt={word(p, "homeArmAlt")} />
+        <RobotClip clip={demoWord(p, "armClip")} still={demoWord(p, "armStill")} alt={demoWord(p, "homeArmAlt")} />
       </MosaicCell>
       <MosaicCell area="3 / 2 / 4 / 3" shape="full" className={`${textCell} relative justify-end`}>
         <p className="m-0 pr-icon-room text-on-ink">{p.home?.summary}</p>
@@ -92,15 +91,15 @@ function TwoRobotsCard() {
 function PingPongCard() {
   const p = project("ping-pong");
   const pongWords: PongWords = {
-    play: word(p, "play"),
-    stop: word(p, "stop"),
-    again: word(p, "again"),
-    you: word(p, "you"),
-    agent: word(p, "agent"),
-    won: word(p, "won"),
-    lost: word(p, "lost"),
-    to: word(p, "to"),
-    tableAlt: word(p, "tableAlt"),
+    play: demoWord(p, "play"),
+    stop: demoWord(p, "stop"),
+    again: demoWord(p, "again"),
+    you: demoWord(p, "you"),
+    agent: demoWord(p, "agent"),
+    won: demoWord(p, "won"),
+    lost: demoWord(p, "lost"),
+    to: demoWord(p, "to"),
+    tableAlt: demoWord(p, "tableAlt"),
   };
   return (
     <MosaicCard id="ping-pong" tone="blue">

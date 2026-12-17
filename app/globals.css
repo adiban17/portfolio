@@ -95,6 +95,23 @@
   --text-category--line-height: 1.08;
   --text-category--letter-spacing: -0.02em;
 
+  /* Project pages, from design/source/project-quorum.html. */
+  --text-project-lead: clamp(22px, 1.9vw, 28px);
+  --text-project-lead--line-height: 1.4;
+  --text-step-caption: clamp(22px, 1.9vw, 28px);
+  --text-step-caption--line-height: 1.35;
+  --text-fact: 19px;
+  --text-fact--line-height: 1.5;
+  --text-step-title: 26px;
+  --text-step-title--line-height: 1.1;
+  --text-step: 17px;
+  --text-step--line-height: 1.45;
+  --text-result: 18px;
+  --text-result--line-height: 1.4;
+  --text-next-title: clamp(36px, 5vw, 76px);
+  --text-next-title--line-height: 1.04;
+  --text-next-title--letter-spacing: -0.025em;
+
   --breakpoint-*: initial;
   --breakpoint-btn: 600px;
   --breakpoint-wide: 900px;
@@ -150,6 +167,21 @@
   --spacing-kaze-drawing: 152px;
   --container-project-text: 36em;
   --container-category-text: 24em;
+
+  /* Project pages. */
+  --spacing-top-y: clamp(14px, 1.6vw, 26px);
+  --spacing-top-bottom: clamp(40px, 4.4vw, 68px);
+  --spacing-lead-gap: clamp(40px, 7vw, 112px);
+  --spacing-facts-top: clamp(28px, 3vw, 44px);
+  --spacing-piece-bottom: clamp(44px, 4.6vw, 72px);
+  --spacing-section-top: clamp(44px, 5vw, 76px);
+  --spacing-section-gap: clamp(28px, 4vw, 64px);
+  --spacing-band-top: clamp(72px, 8vw, 128px);
+  --spacing-band: clamp(40px, 5vw, 80px);
+  --container-project-title: 11em;
+  --container-project-lead: 30em;
+  --container-story: 34em;
+  --container-results: 760px;
 
   /* The world model films: eleven frames, stepping once every 0.5s. */
   --animate-film: film 5.5s steps(11) infinite;

@@ -5,11 +5,10 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import { QuorumDocuments } from "@/components/home/QuorumDrawing";
 import type { Project } from "@/content/projects";
+import { demoWord, demoWords } from "@/lib/content";
 import { gridShade, shadeColour } from "@/lib/grid";
 import { RobotClip } from "./RobotClip";
 
-const word = (p: Project, key: string) => String(p.demo?.[key] ?? "");
-const words = (p: Project, key: string) => (p.demo?.[key] ?? []) as readonly string[];
 
 const FRAMES = 11;
 const FRAME_SIZE = 120;
@@ -17,8 +16,8 @@ const FRAME_SIZE = 120;
 /** Both world model films as full 11-frame strips: what happened, and what it imagined. */
 function FilmStrips({ p }: { p: Project }) {
   const films = [
-    { src: word(p, "realStrip"), alt: word(p, "cardRealAlt"), caption: word(p, "real") },
-    { src: word(p, "imaginedStrip"), alt: word(p, "cardImaginedAlt"), caption: word(p, "imagined") },
+    { src: demoWord(p, "realStrip"), alt: demoWord(p, "cardRealAlt"), caption: demoWord(p, "real") },
+    { src: demoWord(p, "imaginedStrip"), alt: demoWord(p, "cardImaginedAlt"), caption: demoWord(p, "imagined") },
   ];
   return (
     <div className="flex flex-col gap-1.5 px-project-card pt-project-card">
@@ -44,10 +43,10 @@ function RobotPair({ p }: { p: Project }) {
   return (
     <div className="flex">
       <div className="aspect-[1.15] w-1/2 overflow-hidden">
-        <RobotClip clip={word(p, "armClip")} still={word(p, "armStill")} alt={word(p, "cardArmAlt")} />
+        <RobotClip clip={demoWord(p, "armClip")} still={demoWord(p, "armStill")} alt={demoWord(p, "cardArmAlt")} />
       </div>
       <div className="aspect-[1.15] w-1/2 overflow-hidden bg-paper">
-        <RobotClip clip={word(p, "pusherClip")} still={word(p, "pusherStill")} alt={word(p, "cardPusherAlt")} />
+        <RobotClip clip={demoWord(p, "pusherClip")} still={demoWord(p, "pusherStill")} alt={demoWord(p, "cardPusherAlt")} />
       </div>
     </div>
   );
@@ -97,7 +96,7 @@ function ModGrid({ p }: { p: Project }) {
         shapeRendering="crispEdges"
         className="block size-full"
         role="img"
-        aria-label={word(p, "cardGridAlt")}
+        aria-label={demoWord(p, "cardGridAlt")}
       >
         {paths.map((d, value) => (
           <path key={value} d={d} style={{ fill: shadeColour(gridShade(value, 0, GRID.n)) }} />
@@ -111,7 +110,7 @@ function ModGrid({ p }: { p: Project }) {
 function FilingSplit({ p }: { p: Project }) {
   return (
     <div className="px-project-card pt-quorum-top pb-1.5">
-      <QuorumDocuments labels={words(p, "documents")} alt={word(p, "packetAlt")} pages={[4, 1, 1, 2, 3]} />
+      <QuorumDocuments labels={demoWords(p, "documents")} alt={demoWord(p, "packetAlt")} pages={[4, 1, 1, 2, 3]} />
     </div>
   );
 }

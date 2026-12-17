@@ -1,0 +1,41 @@
+import type { Block, Project, Section } from "@/content/projects";
+import { resultsFor } from "@/lib/project-page";
+import { ResultBars } from "./ResultBars";
+import { StepBlocks } from "./StepBlocks";
+import { Tally } from "./Tally";
+
+function StoryBlock({ block }: { block: Block }) {
+  switch (block.kind) {
+    case "text":
+      return block.text.trim() ? <p className="m-0 max-w-story">{block.text}</p> : null;
+    case "steps":
+      return <StepBlocks steps={block.steps} />;
+    case "tally":
+      return <Tally right={block.right} blank={block.blank} alt={block.alt} />;
+    default:
+      // The angle figures arrive with the world model page in Phase 10.
+      return null;
+  }
+}
+
+type Props = { project: Project; section: Section };
+
+/** One plain section: heading on the left, the story in the middle, the side note on the right. */
+export function ProjectSection({ project, section }: Props) {
+  const results = resultsFor(project, section.heading);
+  const note = section.sideNote?.trim();
+  return (
+    <section className="flex flex-wrap gap-x-section-gap gap-y-5 px-page pt-section-top">
+      <h2 className="m-0 min-w-0 flex-[1_1_240px] text-project-section">{section.heading}</h2>
+      <div className="flex min-w-0 flex-[3_1_min(100%,560px)] flex-col gap-6.5 font-serif text-story">
+        {results.map((r, i) => (
+          <ResultBars key={i} result={r} />
+        ))}
+        {section.blocks.map((b, i) => (
+          <StoryBlock key={i} block={b} />
+        ))}
+      </div>
+      {note ? <aside className="min-w-0 flex-[1_1_200px] pt-2 text-small text-muted">{note}</aside> : null}
+    </section>
+  );
+}

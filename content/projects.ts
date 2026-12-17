@@ -34,7 +34,9 @@ export type Fact = { label: string; value: string; href?: string };
 export type Block =
   | { kind: "text"; text: string }
   | { kind: "steps"; steps: readonly { title: string; text: string }[] }
-  | { kind: "figures"; items: readonly { value: string; label: string; description: string }[] };
+  | { kind: "figures"; items: readonly { value: string; label: string; description: string }[] }
+  /** One square per figure: filled when right, outlined when left blank. `alt` gives the numbers as words. */
+  | { kind: "tally"; right: number; blank: number; alt: string };
 
 export type Section = {
   heading: string;
@@ -45,7 +47,8 @@ export type Section = {
 export type Result = {
   /** The heading of the section this result belongs in. */
   section: string;
-  items: readonly { label: string; value: string }[];
+  /** `highlight` marks the bar drawn in ink rather than slate, as in the design. */
+  items: readonly { label: string; value: string; highlight?: true }[];
 };
 
 export type Project = {
@@ -94,6 +97,10 @@ export const projectLabels = {
 const code = (href: string): Fact => ({ label: projectLabels.code, value: projectLabels.onGitHub, href });
 const text = (t: string): Block => ({ kind: "text", text: t });
 
+/** Quorum's score on unseen companies, shown on the home card and its own page. */
+const quorumScore = { right: 94, blank: 24 };
+const quorumScoreAlt = "118 figures: 94 read correctly, 24 left blank, none wrong";
+
 const quorumRepo = "https://github.com/adiban17/Quorum";
 const worldModelRepo = "https://github.com/adiban17/pusht-latent-world-model";
 const twoRobotsRepo = "https://github.com/adiban17/vla-multiembodiment";
@@ -135,6 +142,7 @@ export const projects: readonly Project[] = [
       {
         heading: "Can you trust it?",
         blocks: [
+          { kind: "tally", ...quorumScore, alt: quorumScoreAlt },
           text("Six headline figures from each of 20 annual reports, all from companies it had never seen. It read 94 correctly and left 24 blank. It never reported a wrong one."),
           text("For this kind of work a blank is fine. A confident wrong number isn’t."),
         ],
@@ -168,12 +176,12 @@ export const projects: readonly Project[] = [
       figures: ["Revenue", "Net income", "Earnings per share", "Total assets", "Cash", "Operating cash flow"],
       packetAlt: "An eleven page packet being cut into five documents",
       homePacketAlt: "A filing packet cut into labelled documents",
-      scoreAlt: "118 figures: 94 read correctly, 24 left blank, none wrong",
+      scoreAlt: quorumScoreAlt,
       homeScore: "118 figures from unseen companies. 94 right, 24 left blank, none wrong.",
     },
     home: {
       summary: "Email in, filings split and sorted, every figure checked against the SEC’s own data.",
-      score: { right: 94, blank: 24 },
+      score: quorumScore,
     },
   },
   {
@@ -237,7 +245,7 @@ export const projects: readonly Project[] = [
       items: [
         { label: "Copying an expert", value: "67.5%" },
         { label: "Planning in full images", value: "49.5%" },
-        { label: "My world model", value: "34.7%" },
+        { label: "My world model", value: "34.7%", highlight: true },
         { label: "Same model, trained one step at a time", value: "25.2%" },
         { label: "Random moves", value: "10.5%" },
       ],
@@ -320,7 +328,7 @@ export const projects: readonly Project[] = [
       {
         section: "What I expected to matter",
         items: [
-          { label: "Separate outputs per robot", value: "68.0%" },
+          { label: "Separate outputs per robot", value: "68.0%", highlight: true },
           { label: "A learned tag", value: "64.7%" },
           { label: "Adjusting every layer", value: "59.3%" },
           { label: "ResNet‑18 trained for the arm alone", value: "51.3%" },
@@ -330,7 +338,7 @@ export const projects: readonly Project[] = [
       {
         section: "What really mattered",
         items: [
-          { label: "Vision fully trained", value: "22.7%" },
+          { label: "Vision fully trained", value: "22.7%", highlight: true },
           { label: "Vision lightly tuned with LoRA", value: "9.3%" },
           { label: "Vision frozen", value: "1.3%" },
         ],

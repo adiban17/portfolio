@@ -1,3 +1,5 @@
+import { TallySquares, tallySvgProps } from "@/components/project-page/Tally";
+
 // The two drawings on the Quorum card, as in design/source/home.html:
 // a filing packet cut into labelled documents, and one square per figure checked.
 
@@ -67,31 +69,11 @@ const PER_ROW = 20;
 
 type ScoreProps = { right: number; blank: number; alt: string };
 
-/** One square per figure: filled when read right, outlined when left blank. */
+/** One square per figure, on the home card's smaller grid. */
 export function QuorumScore({ right, blank, alt }: ScoreProps) {
-  const total = right + blank;
-  const rows = Math.ceil(total / PER_ROW);
-  const width = (Math.min(total, PER_ROW) - 1) * SQUARE_STEP + SQUARE;
-  const height = (rows - 1) * SQUARE_STEP + SQUARE;
   return (
-    <svg viewBox={`0 0 ${width} ${height}`} className="block h-auto w-full" role="img" aria-label={alt}>
-      {Array.from({ length: total }, (_, i) => {
-        const x = (i % PER_ROW) * SQUARE_STEP;
-        const y = Math.floor(i / PER_ROW) * SQUARE_STEP;
-        return i < right ? (
-          <rect key={i} x={x} y={y} width={SQUARE} height={SQUARE} className="fill-ink" />
-        ) : (
-          <rect
-            key={i}
-            x={x + 0.75}
-            y={y + 0.75}
-            width={SQUARE - 1.5}
-            height={SQUARE - 1.5}
-            className="fill-none stroke-ink"
-            strokeWidth={1.5}
-          />
-        );
-      })}
+    <svg {...tallySvgProps(right + blank, PER_ROW, SQUARE, SQUARE_STEP)} role="img" aria-label={alt}>
+      <TallySquares right={right} blank={blank} perRow={PER_ROW} size={SQUARE} step={SQUARE_STEP} />
     </svg>
   );
 }

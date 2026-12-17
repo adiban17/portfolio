@@ -1,4 +1,5 @@
 import type { Tone } from "@/lib/theme";
+import { projectHref, projectsWithPages } from "@/lib/content";
 import { pages } from "./pages";
 
 export const mainNav = [pages.projects, pages.experience, pages.resume, pages.now].map(
@@ -11,8 +12,9 @@ export const githubLabel = "GitHub";
 export const linkedinLabel = "LinkedIn";
 
 /**
- * Pages whose header sits on a colour other than ground. Project pages are
- * added here as they're built (quorum green, two-robots ink, ping-pong blue,
- * world-model and grokking paper).
+ * Pages whose header sits on a colour other than ground: every project page,
+ * on its project's colour.
  */
-export const headerTones: Record<string, Tone> = {};
+export const headerTones: Record<string, Tone> = Object.fromEntries(
+  projectsWithPages().flatMap((p) => (p.colour ? [[projectHref(p.slug), p.colour]] : [])),
+);
