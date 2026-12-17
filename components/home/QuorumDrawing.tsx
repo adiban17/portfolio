@@ -3,33 +3,38 @@
 
 const PAGE = { width: 46, height: 66, step: 49 };
 const DOCUMENT_GAP = 20;
-/** How many pages each document on the card has, in order. */
-const PAGES = [3, 1, 2];
+/** How many pages each document on the home card has, in order. */
+const HOME_PAGES = [3, 1, 2];
 /** Text lines on a page: lengths repeat in this order, each page starting one further along. */
 const LINE_LENGTHS = [30, 32, 24, 31, 18, 27];
 const LINES = 5;
 const LABEL_Y = 86;
 
-type DocumentsProps = { labels: readonly string[]; alt: string };
+type DocumentsProps = {
+  labels: readonly string[];
+  alt: string;
+  /** How many pages each document has, in order. Defaults to the home card's. */
+  pages?: readonly number[];
+};
 
 /** Where each document starts, and how wide the whole drawing is. */
-function documentLayout(count: number) {
+function documentLayout(count: number, pages: readonly number[]) {
   const starts: number[] = [];
   let x = 0;
   for (let d = 0; d < count; d++) {
     starts.push(x);
-    x += ((PAGES[d] ?? 1) - 1) * PAGE.step + PAGE.width + DOCUMENT_GAP;
+    x += ((pages[d] ?? 1) - 1) * PAGE.step + PAGE.width + DOCUMENT_GAP;
   }
   return { starts, width: x - DOCUMENT_GAP };
 }
 
-export function QuorumDocuments({ labels, alt }: DocumentsProps) {
-  const { starts, width } = documentLayout(labels.length);
+export function QuorumDocuments({ labels, alt, pages = HOME_PAGES }: DocumentsProps) {
+  const { starts, width } = documentLayout(labels.length, pages);
   return (
     <svg viewBox={`0 0 ${width} 92`} className="block h-auto w-full" role="img" aria-label={alt}>
       {labels.map((label, d) => (
         <g key={label}>
-          {Array.from({ length: PAGES[d] ?? 1 }, (_, p) => {
+          {Array.from({ length: pages[d] ?? 1 }, (_, p) => {
             const px = starts[d] + p * PAGE.step;
             return (
               <g key={p}>

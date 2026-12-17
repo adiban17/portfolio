@@ -1,4 +1,4 @@
-import { categories, projects, type Category, type Project } from "@/content/projects";
+import { categories, projects, type Category, type CategoryId, type Project } from "@/content/projects";
 
 /** A project is published once it has a name and a description. Any other missing part is just hidden. */
 export function publishedProjects(all: readonly Project[] = projects): Project[] {
@@ -16,6 +16,31 @@ export function visibleCategories(
 
 /** The address of a project's own page. */
 export const projectHref = (slug: string) => `/projects/${slug}`;
+
+export type Filter = CategoryId | "all";
+
+/** The filter on /projects, from ?type=. Anything unknown, or a hidden category, shows everything. */
+export function parseFilter(type: string | null | undefined, all: readonly Project[] = projects): Filter {
+  const found = visibleCategories(all).find((c) => c.id === type);
+  return found ? found.id : "all";
+}
+
+/** The address of /projects with a filter chosen. */
+export const filterHref = (filter: Filter) => (filter === "all" ? "/projects" : `/projects?type=${filter}`);
+
+/** Published projects in one category, in content order. */
+export function projectsIn(category: CategoryId, all: readonly Project[] = projects): Project[] {
+  return publishedProjects(all).filter((p) => p.category === category);
+}
+
+export type CardLink = { kind: "page"; href: string } | { kind: "external"; href: string } | { kind: "none" };
+
+/** Where a project card goes: its own page, an outside link, or nowhere. */
+export function cardLink(p: Project): CardLink {
+  if (p.page) return { kind: "page", href: projectHref(p.slug) };
+  if (p.link?.trim()) return { kind: "external", href: p.link.trim() };
+  return { kind: "none" };
+}
 
 /** Published projects that have their own page. */
 export function projectsWithPages(all: readonly Project[] = projects): Project[] {

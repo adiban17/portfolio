@@ -14,7 +14,13 @@ export type Category = {
   description: string;
 };
 
-export const filterAll = { label: "Everything", groupLabel: "Filter projects" };
+export const filterAll = {
+  label: "Everything",
+  groupLabel: "Filter projects",
+  /** Read out to screen readers when the filter changes. {count} is filled in. */
+  showing: "Showing {count} projects",
+  showingOne: "Showing 1 project",
+};
 
 export const categories: readonly Category[] = [
   { id: "machine-learning", name: "Machine learning", description: "Models I trained from scratch, with the results I expected and the ones I didn’t." },
@@ -52,6 +58,12 @@ export type Project = {
   /** Left out for a project that is only a card. */
   colour?: Tone;
   date?: string;
+  /** Where it was built, for a hackathon project, e.g. "Hackmatrix 4.0". */
+  event?: string;
+  /** How it placed, for a hackathon project. */
+  placing?: string;
+  /** An outside link for a project without its own page. The card links there when set. */
+  link?: string;
   repo?: string;
   facts: readonly Fact[];
   sections: readonly Section[];
@@ -423,15 +435,18 @@ export const projects: readonly Project[] = [
       label: "Addition that wraps around",
       gridAlt: "Addition table shaded by the answer. The stripes repeat each time the numbers wrap around.",
       slider: "Wraps around at",
+      cardGridAlt: "Addition table modulo 17, shaded by the answer",
     },
   },
   {
     slug: "kaze",
     title: "Kaze",
     category: "hackathons",
-    summary: "Hackmatrix 4.0, 2026. An emergency resource allocation system. Finished runners up.",
+    summary: "An emergency resource allocation system.",
     tools: [],
+    event: "Hackmatrix 4.0",
     date: "2026",
+    placing: "Finished runners up.",
     facts: [],
     sections: [],
     results: [],

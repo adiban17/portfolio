@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { projects, type Project } from "@/content/projects";
-import { missingCardParts, publishedProjects, visibleCategories } from "./content";
+import { cardLink, filterHref, missingCardParts, parseFilter, projectsIn, publishedProjects, visibleCategories } from "./content";
 
 const project = (over: Partial<Project>): Project => ({
   slug: "a",
@@ -50,5 +50,49 @@ describe("missingCardParts", () => {
   it("names a card whose project is unpublished", () => {
     const hidden = projects.map((p) => (p.slug === "ping-pong" ? { ...p, title: "" } : p));
     expect(missingCardParts(hidden)).toEqual(["ping-pong"]);
+  });
+});
+
+describe("parseFilter", () => {
+  it("picks a category that has projects", () => {
+    expect(parseFilter("learning")).toBe("learning");
+    expect(parseFilter("machine-learning")).toBe("machine-learning");
+  });
+
+  it("shows everything for no type, an unknown one or a near miss", () => {
+    for (const t of [undefined, null, "", "nonsense", "Learning", "all"]) expect(parseFilter(t)).toBe("all");
+  });
+
+  it("shows everything for a category that is hidden because it is empty", () => {
+    expect(parseFilter("hackathons", [project({ category: "learning" })])).toBe("all");
+  });
+});
+
+describe("filterHref", () => {
+  it("keeps the filter in the address", () => {
+    expect(filterHref("all")).toBe("/projects");
+    expect(filterHref("learning")).toBe("/projects?type=learning");
+  });
+});
+
+describe("projectsIn", () => {
+  it("keeps content order and leaves out unpublished projects", () => {
+    const list = [project({ slug: "x" }), project({ slug: "y", title: "" }), project({ slug: "z" }), project({ slug: "w", category: "hackathons" })];
+    expect(projectsIn("learning", list).map((p) => p.slug)).toEqual(["x", "z"]);
+  });
+});
+
+describe("cardLink", () => {
+  it("opens the project's own page when it has one", () => {
+    expect(cardLink(project({ slug: "grokking", page: { lead: "l", next: "quorum" }, link: "https://x.test" }))).toEqual({ kind: "page", href: "/projects/grokking" });
+  });
+
+  it("goes to the outside link when there is no page", () => {
+    expect(cardLink(project({ link: "https://example.com" }))).toEqual({ kind: "external", href: "https://example.com" });
+  });
+
+  it("goes nowhere with neither", () => {
+    expect(cardLink(project({ link: " " }))).toEqual({ kind: "none" });
+    expect(cardLink(projects.find((p) => p.slug === "kaze")!)).toEqual({ kind: "none" });
   });
 });

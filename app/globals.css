@@ -87,6 +87,14 @@
   --text-home-sub--line-height: 1.08;
   --text-home-sub--letter-spacing: -0.02em;
 
+  /* /projects, from design/source/projects.html. */
+  --text-projects-card: clamp(28px, 2.6vw, 40px);
+  --text-projects-card--line-height: 1.08;
+  --text-projects-card--letter-spacing: -0.02em;
+  --text-category: clamp(32px, 3vw, 46px);
+  --text-category--line-height: 1.08;
+  --text-category--letter-spacing: -0.02em;
+
   --breakpoint-*: initial;
   --breakpoint-btn: 600px;
   --breakpoint-wide: 900px;
@@ -126,6 +134,22 @@
   --container-home-text: 34em;
   /* Below this width the ping pong card's button moves above the expand icon instead of beside it. */
   --container-pong-controls: 11.5rem;
+
+  /* /projects. */
+  --spacing-projects-top: clamp(40px, 5vw, 80px);
+  --spacing-projects-title-bottom: clamp(12px, 2vw, 28px);
+  --spacing-filters-top: clamp(28px, 3vw, 48px);
+  --spacing-category-top: clamp(44px, 4.6vw, 72px);
+  --spacing-category-gap: clamp(32px, 4.4vw, 72px);
+  --spacing-project-card: clamp(22px, 2.2vw, 34px);
+  --spacing-quorum-top: clamp(28px, 3.4vw, 52px);
+  --spacing-pill-x: 22px;
+  /* The grokking grid on its card: never taller than this, it crops instead. */
+  --spacing-grid-card: 240px;
+  /* Kaze's drawing keeps this height at every width. */
+  --spacing-kaze-drawing: 152px;
+  --container-project-text: 36em;
+  --container-category-text: 24em;
 
   /* The world model films: eleven frames, stepping once every 0.5s. */
   --animate-film: film 5.5s steps(11) infinite;

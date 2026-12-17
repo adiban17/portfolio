@@ -36,7 +36,7 @@ function strings(value: unknown, path: string, key = ""): Found[] {
 }
 
 const all = strings(content, "content");
-const linkKeys = new Set(["href", "repo", "github", "linkedin", "email", "mailto"]);
+const linkKeys = new Set(["href", "repo", "link", "github", "linkedin", "email", "mailto"]);
 const failing = (bad: (f: Found) => boolean) => all.filter(bad).map((f) => `${f.path}: ${f.value}`);
 
 describe("published content", () => {

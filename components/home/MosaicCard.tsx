@@ -47,8 +47,8 @@ export function MosaicCard({ id, tone, children }: Props) {
 
 type TitleProps = {
   slug: string;
-  /** Which of the three card title sizes. */
-  size: "text-card" | "text-card-md" | "text-card-lg";
+  /** Which card title size: the three on the home page, or the one on /projects. */
+  size: "text-card" | "text-card-md" | "text-card-lg" | "text-projects-card";
   children: ReactNode;
 };
 
