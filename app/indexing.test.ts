@@ -13,7 +13,6 @@ const pages = {
   "/now": () => import("./now/page"),
   "/projects": () => import("./projects/page"),
   "/resume": () => import("./resume/page"),
-  "/style": () => import("./style/page"),
   "/projects/quorum": async () => ({
     metadata: await (await import("./projects/[slug]/page")).generateMetadata({ params: Promise.resolve({ slug: "quorum" }) } as never),
   }),
@@ -45,12 +44,8 @@ describe("while siteLive is false", () => {
 });
 
 describe("when siteLive is true", () => {
-  it.each(paths.filter((p) => p !== "/style"))("%s is indexed normally", async (path) => {
+  it.each(paths)("%s is indexed normally", async (path) => {
     expect(await robotsFor(path, true)).toBeUndefined();
-  });
-
-  it("/style stays noindex, nofollow", async () => {
-    expect(await robotsFor("/style", true)).toEqual(hidden);
   });
 });
 

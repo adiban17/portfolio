@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { projects, type Project } from "@/content/projects";
-import { cardLink, filterHref, missingCardParts, parseFilter, projectsIn, publishedProjects, shownOtherRole, visibleCategories } from "./content";
+import { cardLink, chosenFilter, filterHref, missingCardParts, projectsIn, publishedProjects, shownOtherRole, visibleCategories } from "./content";
 
 const project = (over: Partial<Project>): Project => ({
   slug: "a",
@@ -53,18 +53,21 @@ describe("missingCardParts", () => {
   });
 });
 
-describe("parseFilter", () => {
+describe("chosenFilter, as /projects uses it", () => {
+  /** The categories /projects shows: the visible ones. */
+  const shown = (all: readonly Project[] = projects) => visibleCategories(all).map((c) => c.id);
+
   it("picks a category that has projects", () => {
-    expect(parseFilter("learning")).toBe("learning");
-    expect(parseFilter("machine-learning")).toBe("machine-learning");
+    expect(chosenFilter("learning", shown())).toBe("learning");
+    expect(chosenFilter("machine-learning", shown())).toBe("machine-learning");
   });
 
   it("shows everything for no type, an unknown one or a near miss", () => {
-    for (const t of [undefined, null, "", "nonsense", "Learning", "all"]) expect(parseFilter(t)).toBe("all");
+    for (const t of [undefined, null, "", "nonsense", "Learning", "all"]) expect(chosenFilter(t, shown())).toBe("all");
   });
 
   it("shows everything for a category that is hidden because it is empty", () => {
-    expect(parseFilter("hackathons", [project({ category: "learning" })])).toBe("all");
+    expect(chosenFilter("hackathons", shown([project({ category: "learning" })]))).toBe("all");
   });
 });
 

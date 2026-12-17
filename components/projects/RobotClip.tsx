@@ -3,6 +3,7 @@
 import { getImageProps } from "next/image";
 import { useMotion } from "@/components/motion/Motion";
 import { NearView } from "@/components/NearView";
+import { REDUCED_MOTION } from "@/lib/reduced-motion";
 
 const SIZE = 256;
 
@@ -26,7 +27,7 @@ export function RobotClip({ clip, still, alt, className = "" }: Props) {
   return (
     <NearView className="size-full">
       <picture className="block size-full">
-        {chosen ? null : <source media="(prefers-reduced-motion: reduce)" srcSet={stillProps.src} />}
+        {chosen ? null : <source media={REDUCED_MOTION} srcSet={stillProps.src} />}
         {/* Once chosen, a still or a clip: swapping the picture is the only way to stop a GIF. */}
         <img {...(chosen && paused ? stillProps : props)} alt={alt} className={img} />
       </picture>

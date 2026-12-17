@@ -4,8 +4,8 @@
  * The theme. Every value here comes from design/SPEC.md (or, where the spec
  * points there, design/source/*.html). The default Tailwind palette, font
  * stacks, type scale and breakpoints are switched off so only ours exist.
- * lib/theme.ts lists the same colours for the /style page; a test keeps
- * the two in step.
+ * lib/theme.ts lists the same colours for code that can't read CSS (link
+ * previews, the "Next project" band); a test keeps the two in step.
  */
 @theme {
   --color-*: initial;

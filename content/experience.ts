@@ -65,6 +65,6 @@ export const experience = {
   education: profile.education,
   otherRole: {
     title: "Outlier AI",
-    text: "Worked on building RLHF Datasets, Testing out frontier LLMs for Outlier AI",
+    text: "I helped build human-feedback (RLHF) datasets and tested frontier language models.",
   },
 } as const;

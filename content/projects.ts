@@ -103,6 +103,7 @@ const quorumRepo = "https://github.com/adiban17/Quorum";
 const worldModelRepo = "https://github.com/adiban17/pusht-latent-world-model";
 const twoRobotsRepo = "https://github.com/adiban17/vla-multiembodiment";
 const grokkingRepo = "https://github.com/adiban17/grokking-mod97";
+const pingPongRepo = "https://github.com/adiban17/portfolio/tree/main/pong-agent";
 
 export const projects: readonly Project[] = [
   {
@@ -390,6 +391,7 @@ export const projects: readonly Project[] = [
       { label: "Built", value: "December 2026" },
       { label: "Method", value: "Reinforcement learning" },
       { label: "Algorithm", value: "PPO" },
+      code(pingPongRepo),
     ],
     sections: [
       {

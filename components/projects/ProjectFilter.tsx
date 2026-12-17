@@ -9,7 +9,7 @@ import { useSearchParams } from "next/navigation";
 import { useState, type MouseEvent, type ReactNode } from "react";
 import { filterAll } from "@/content/filter";
 import type { CategoryId } from "@/content/projects";
-import { filterHref, type Filter } from "@/lib/filter";
+import { chosenFilter, filterHref, type Filter } from "@/lib/filter";
 import { BlockShape } from "./BlockShape";
 
 export type FilterSection = {
@@ -83,8 +83,8 @@ const showing = (count: number, category?: string) => {
 /** The filter, following ?type= in the address, and telling screen readers what changed. */
 export function LiveFilter({ sections }: { sections: readonly FilterSection[] }) {
   const type = useSearchParams().get("type");
-  const known = sections.find((s) => s.id === type);
-  const active: Filter = known ? known.id : "all";
+  const active = chosenFilter(type, sections.map((s) => s.id));
+  const known = sections.find((s) => s.id === active);
 
   // Announce only after the filter changes, not when the page first loads.
   const [shown, setShown] = useState(active);

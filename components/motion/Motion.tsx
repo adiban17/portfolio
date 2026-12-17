@@ -6,11 +6,10 @@
 // reduced-motion handling (CSS and <picture> sources) decides, so it works before JavaScript too.
 
 import { createContext, useContext, useState, useSyncExternalStore, type ReactNode } from "react";
-
-const REDUCED = "(prefers-reduced-motion: reduce)";
+import { REDUCED_MOTION, prefersReducedMotion } from "@/lib/reduced-motion";
 
 function subscribe(onChange: () => void) {
-  const query = window.matchMedia(REDUCED);
+  const query = window.matchMedia(REDUCED_MOTION);
   query.addEventListener("change", onChange);
   return () => query.removeEventListener("change", onChange);
 }
@@ -19,7 +18,7 @@ function subscribe(onChange: () => void) {
 export function useReducedMotion(): boolean {
   return useSyncExternalStore(
     subscribe,
-    () => window.matchMedia(REDUCED).matches,
+    prefersReducedMotion,
     () => false,
   );
 }

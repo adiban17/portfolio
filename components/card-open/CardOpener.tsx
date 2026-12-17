@@ -8,6 +8,7 @@
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { GIVE_UP_MS, IDLE, OPEN_MS, openShapes, openStep, type OpenEvent, type OpenState } from "@/lib/card-open";
+import { prefersReducedMotion } from "@/lib/reduced-motion";
 
 type Layer = { left: string; top: string; width: string; height: string; colour: string; clip: string };
 
@@ -29,8 +30,6 @@ export const useCardOpener = () => useContext(OpenerContext);
 /** The fallback timer gives the grow this much longer than OPEN_MS to report that it has finished. */
 const GROWN_SLACK_MS = 150;
 
-const stillMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
 /** Added to the new page's title for one fade-in (--animate-title-in in globals.css). */
 const TITLE_FADE = "animate-title-in";
 
@@ -47,7 +46,7 @@ function showTitle(fade: boolean) {
   const title = visibleTitle();
   if (!title) return;
   title.focus({ preventScroll: true });
-  if (!fade || stillMotion()) return;
+  if (!fade || prefersReducedMotion()) return;
   title.classList.add(TITLE_FADE);
   // Leaving the page mid-fade cancels the animation instead of ending it; drop the class
   // either way, or the title would fade in again the next time the page is shown.
@@ -151,7 +150,7 @@ export function CardOpener({ children }: { children: ReactNode }) {
         // Already opening one: swallow the click rather than navigate twice.
         if (state.current.phase !== "idle") return true;
         focusOn.current = null;
-        if (stillMotion()) {
+        if (prefersReducedMotion()) {
           focusOn.current = href;
           return false;
         }

@@ -20,9 +20,9 @@ describe("the site map", () => {
     ]);
   });
 
-  it("has no filters, working pages or invented dates", () => {
+  it("has no filters, unpublished projects or invented dates", () => {
     for (const e of sitemap()) {
-      expect(e.url).not.toMatch(/[?#]|\/style|kaze/);
+      expect(e.url).not.toMatch(/[?#]|kaze/);
       expect(e.lastModified).toBeUndefined();
     }
   });

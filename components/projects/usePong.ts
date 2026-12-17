@@ -7,6 +7,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type PointerEvent, type RefObject } from "react";
 import { KEY_STEP, PADDLE, START, TABLE, TICKS_PER_SECOND, clampPaddle, newGame, step, winner, type Game } from "@/lib/pong";
 import { agentMove, type Agent } from "@/lib/pong-agent";
+import { prefersReducedMotion } from "@/lib/reduced-motion";
 import type { AgentStatus } from "./usePongAgent";
 
 const TICK_MS = 1000 / TICKS_PER_SECOND;
@@ -184,8 +185,7 @@ export function usePong({ tableRef, agent, status, retry, words }: Options) {
     buttonRef.current?.focus({ preventScroll: true });
     // The game waits while the table is off screen, so bring it into view rather than seem stuck.
     if (!visible) {
-      const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      tableRef.current?.scrollIntoView({ block: "nearest", behavior: smooth ? "smooth" : "auto" });
+      tableRef.current?.scrollIntoView({ block: "nearest", behavior: prefersReducedMotion() ? "auto" : "smooth" });
     }
   };
 

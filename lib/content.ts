@@ -1,4 +1,3 @@
-import type { Filter } from "./filter";
 import { categories, projects, type Category, type CategoryId, type Project } from "@/content/projects";
 
 /** A project is published once it has a name and a description. Any other missing part is just hidden. */
@@ -20,13 +19,7 @@ export const projectHref = (slug: string) => `/projects/${slug}`;
 
 export type { Filter } from "./filter";
 
-/** The filter on /projects, from ?type=. Anything unknown, or a hidden category, shows everything. */
-export function parseFilter(type: string | null | undefined, all: readonly Project[] = projects): Filter {
-  const found = visibleCategories(all).find((c) => c.id === type);
-  return found ? found.id : "all";
-}
-
-export { filterHref } from "./filter";
+export { chosenFilter, filterHref } from "./filter";
 
 /** Published projects in one category, in content order. */
 export function projectsIn(category: CategoryId, all: readonly Project[] = projects): Project[] {

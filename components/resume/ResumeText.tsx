@@ -1,7 +1,33 @@
-import { resume } from "@/content/resume";
+import { resume, type ResumeEntry } from "@/content/resume";
 import { profile } from "@/content/profile";
 
 type Props = { className?: string };
+
+/** One school, job, project or certificate, laid out like the PDF. */
+function Entry({ title, tools, date, detail, place, points }: ResumeEntry) {
+  return (
+    <div>
+      <div className="flex flex-wrap justify-between gap-x-5 gap-y-0.5">
+        <h4 className="m-0 font-sans text-resume-entry font-semibold">{title}</h4>
+        {date ? <span className="text-muted">{date}</span> : null}
+      </div>
+      {tools ? <p className="m-0 mt-0.5 text-muted">{tools}</p> : null}
+      {detail || place ? (
+        <div className="mt-0.5 flex flex-wrap justify-between gap-x-5 gap-y-0.5 text-muted">
+          {detail ? <span>{detail}</span> : null}
+          {place ? <span>{place}</span> : null}
+        </div>
+      ) : null}
+      {points?.length ? (
+        <ul className="m-0 mt-2 flex list-disc flex-col gap-1.5 pl-5">
+          {points.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
+      ) : null}
+    </div>
+  );
+}
 
 /** The résumé as real text: the whole thing on phones, and for screen readers everywhere. */
 export function ResumeText({ className = "" }: Props) {
@@ -22,27 +48,25 @@ export function ResumeText({ className = "" }: Props) {
       {resume.sections.map((s) => (
         <section key={s.heading} className="mt-10 flex flex-wrap gap-x-8 gap-y-2.5">
           <h3 className="m-0 flex-[1_1_150px] text-resume-heading font-medium">{s.heading}</h3>
-          <div className="flex min-w-0 flex-[4_1_min(100%,460px)] flex-col gap-6">
-            {s.entries.map((e) => (
-              <div key={e.title}>
-                <div className="flex flex-wrap justify-between gap-x-5 gap-y-0.5">
-                  <h4 className="m-0 font-sans text-resume-entry font-semibold">{e.title}</h4>
-                  <span className="text-muted">{e.date}</span>
-                </div>
-                {(typeof e.text === "string" ? [e.text] : e.text).map((t) => (
-                  <p key={t} className="m-0 mt-1.5">
-                    {t}
-                  </p>
-                ))}
-              </div>
-            ))}
-          </div>
+          {"groups" in s ? (
+            <div className="flex min-w-0 flex-[4_1_min(100%,460px)] flex-col gap-1.5">
+              {s.groups.map((g) => (
+                <p key={g.label} className="m-0">
+                  <span className="font-semibold">{g.label}:</span> {g.items}
+                </p>
+              ))}
+            </div>
+          ) : (
+            <div
+              className={`flex min-w-0 flex-[4_1_min(100%,460px)] flex-col ${s.entries.some((e) => e.points?.length) ? "gap-6" : "gap-3"}`}
+            >
+              {s.entries.map((e) => (
+                <Entry key={e.title} {...e} />
+              ))}
+            </div>
+          )}
         </section>
       ))}
-      <section className="mt-10 flex flex-wrap gap-x-8 gap-y-2.5">
-        <h3 className="m-0 flex-[1_1_150px] text-resume-heading font-medium">{resume.skills.heading}</h3>
-        <p className="m-0 min-w-0 flex-[4_1_min(100%,460px)]">{resume.skills.items.join(", ")}</p>
-      </section>
     </article>
   );
 }

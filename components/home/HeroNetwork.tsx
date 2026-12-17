@@ -20,6 +20,8 @@ import {
   type ReadOut,
 } from "@/lib/hero-drawing";
 import { readDrawing, type Point, type Stroke, type Reading } from "@/lib/letter-net";
+import { createNameRead } from "@/lib/name-read";
+import { prefersReducedMotion } from "@/lib/reduced-motion";
 import { HiddenNodes, NameLetters, NetworkLines, PadDrawing } from "./HeroDrawing";
 
 /** The letters of my name, as the test drawings the network was checked against. */
@@ -35,14 +37,9 @@ const SAME_LETTER_MS = 2600; // a new stroke this soon after the last one adds t
 const MIN_STEP = 1.5; // pen moves shorter than this (pad units) are ignored
 const SETTLE_MS = 800; // a drawing counts as finished this long after the last stroke, for screen readers
 
-/**
- * Whether the name has been read by itself yet. Next keeps the home page when someone
- * leaves it and re-runs its effects when they come back, so this lives outside the
- * component: the name is read once per visit, not every time home is shown.
- */
-let readOnLoad = false;
+/** Whether the name is still to be read by itself: once per visit, and not after the visitor got there first. */
+const nameRead = createNameRead();
 
-const stillMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const clamp = (v: number) => Math.max(0, Math.min(100, v));
 
 type Props = { children: ReactNode };
@@ -105,9 +102,10 @@ export function HeroNetwork({ children }: Props) {
   const readName = useCallback(
     (byPerson: boolean) => {
       stopRead();
+      nameRead.settle();
       clearTimeout(statusTimer.current); // a drawing's pending result no longer applies
       readingName.current = true;
-      const still = stillMotion();
+      const still = prefersReducedMotion();
       const run = (n: number) => {
         if (n >= NAME_STROKES.length) {
           setReadOut({ seq: 6, lit: 6 });
@@ -140,11 +138,8 @@ export function HeroNetwork({ children }: Props) {
 
   // Read the name once by itself after loading, unless motion is reduced.
   useEffect(() => {
-    if (!readOnLoad && !stillMotion()) {
-      readTimer.current = setTimeout(() => {
-        readOnLoad = true;
-        readName(false);
-      }, START_DELAY);
+    if (nameRead.shouldStart(prefersReducedMotion())) {
+      readTimer.current = setTimeout(() => readName(false), START_DELAY);
     }
     return () => {
       stopRead();
@@ -183,6 +178,7 @@ export function HeroNetwork({ children }: Props) {
     if (e.pointerType === "mouse" && e.button !== 0) return;
     if (activePointer.current !== null && activePointer.current !== e.pointerId) return;
     stopRead();
+    nameRead.settle(); // the visitor's drawing wins: the name is never read over it by itself
     readingName.current = false;
     clearTimeout(statusTimer.current); // the drawing isn't finished yet
     try {
@@ -232,6 +228,7 @@ export function HeroNetwork({ children }: Props) {
 
   const clear = () => {
     stopRead();
+    nameRead.settle();
     readingName.current = false;
     showStrokes([]);
     setReadOut(IDLE);
