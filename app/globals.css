@@ -198,6 +198,8 @@
   --aspect-film: 1.28;
   /* The two robots' clips, and the line under them. */
   --aspect-clip: 1.2;
+  /* Grokking's training curve, the shape of the slot in its design. */
+  --aspect-curve: 1.9;
   --container-clip-note: 46em;
 
   /* Opening a card: the layer grows on this curve; the new page's title fades in. */

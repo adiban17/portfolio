@@ -1,11 +1,14 @@
 import type { Block, Project, Section } from "@/content/projects";
+import { grokkingCurve } from "@/content/grokking-curve";
+import { demoWord } from "@/lib/content";
 import { resultsFor } from "@/lib/project-page";
 import { AngleFigures } from "./AngleFigures";
 import { ResultBars } from "./ResultBars";
 import { StepBlocks } from "./StepBlocks";
 import { Tally } from "./Tally";
+import { TrainingCurve } from "./TrainingCurve";
 
-function StoryBlock({ block }: { block: Block }) {
+function StoryBlock({ project, block }: { project: Project; block: Block }) {
   switch (block.kind) {
     case "text":
       return block.text.trim() ? <p className="m-0 max-w-story">{block.text}</p> : null;
@@ -15,6 +18,13 @@ function StoryBlock({ block }: { block: Block }) {
       return <Tally right={block.right} blank={block.blank} alt={block.alt} />;
     case "figures":
       return <AngleFigures items={block.items} />;
+    case "curve": {
+      // Grokking's own run is the only curve so far.
+      const words = (["train", "test", "steps", "memorised", "clicked", "step"] as const).map((k) => demoWord(project, k));
+      if (words.some((w) => w.trim() === "")) return null;
+      const [train, test, steps, memorised, clicked, step] = words;
+      return <TrainingCurve points={grokkingCurve} alt={block.alt} words={{ train, test, steps, memorised, clicked, step }} />;
+    }
   }
 }
 
@@ -34,7 +44,7 @@ export function ProjectSection({ project, section }: Props) {
             <ResultBars key={i} result={r} />
           ))}
         {section.blocks.map((b, i) => (
-          <StoryBlock key={i} block={b} />
+          <StoryBlock key={i} project={project} block={b} />
         ))}
         {results
           .filter((r) => r.place === "after")

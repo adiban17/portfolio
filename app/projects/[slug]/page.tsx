@@ -4,15 +4,16 @@ import type { ReactNode } from "react";
 import { NextProjectBand } from "@/components/project-page/NextProjectBand";
 import { ProjectSection } from "@/components/project-page/ProjectSection";
 import { ProjectTop } from "@/components/project-page/ProjectTop";
+import { ModGrid } from "@/components/projects/ModGrid";
 import { QuorumSteps } from "@/components/projects/QuorumSteps";
 import { RobotClips } from "@/components/projects/RobotClips";
 import { WorldModelFrames } from "@/components/projects/WorldModelFrames";
 import type { Project } from "@/content/projects";
 import { demoWord, demoWords, projectsWithPages } from "@/lib/content";
-import { nextProject, quorumStepsReady, robotClipsReady, worldModelFramesReady } from "@/lib/project-page";
+import { modGridReady, nextProject, quorumStepsReady, robotClipsReady, worldModelFramesReady } from "@/lib/project-page";
 
 /** Projects whose sections are written up on their page. Phase 10 adds the rest. */
-const fullPages = new Set(["quorum", "world-model", "two-robots"]);
+const fullPages = new Set(["quorum", "world-model", "two-robots", "grokking"]);
 
 /** Projects whose piece sits closer to the sections below, as in their design. */
 const filmPieces = new Set(["world-model"]);
@@ -72,6 +73,10 @@ const pieces: Record<string, (p: Project) => ReactNode> = {
         play={demoWord(p, "play")}
         pause={demoWord(p, "pause")}
       />
+    ) : null,
+  grokking: (p) =>
+    modGridReady(p) ? (
+      <ModGrid label={demoWord(p, "label")} alt={demoWord(p, "gridAlt")} slider={demoWord(p, "slider")} />
     ) : null,
 };
 

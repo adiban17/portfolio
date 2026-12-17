@@ -3,6 +3,7 @@ import { projects, type Project } from "@/content/projects";
 import {
   angleOf,
   barWidth,
+  modGridReady,
   nextProject,
   quorumStepsReady,
   robotClipsReady,
@@ -245,5 +246,20 @@ describe("two robots results", () => {
   it("come after the words, with the best of each group in ink", () => {
     expect(twoRobots.results.map((r) => r.place)).toEqual(["after", "after"]);
     expect(twoRobots.results.map((r) => r.items.find((i) => i.highlight)?.value)).toEqual(["68.0%", "22.7%"]);
+  });
+});
+
+describe("modGridReady", () => {
+  const grokking = projects.find((p) => p.slug === "grokking")!;
+
+  it("is true for grokking as written", () => {
+    expect(modGridReady(grokking)).toBe(true);
+  });
+
+  it("is false when any of its words is missing", () => {
+    const without = (key: string) => modGridReady({ ...grokking, demo: { ...grokking.demo, [key]: "" } });
+    expect(without("label")).toBe(false);
+    expect(without("gridAlt")).toBe(false);
+    expect(without("slider")).toBe(false);
   });
 });

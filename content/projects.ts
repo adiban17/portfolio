@@ -36,7 +36,9 @@ export type Block =
   | { kind: "steps"; steps: readonly { title: string; text: string }[] }
   | { kind: "figures"; items: readonly { value: string; label: string; description: string }[] }
   /** One square per figure: filled when right, outlined when left blank. `alt` gives the numbers as words. */
-  | { kind: "tally"; right: number; blank: number; alt: string };
+  | { kind: "tally"; right: number; blank: number; alt: string }
+  /** My grokking run's training curve (content/grokking-curve.ts). `alt` gives the result as words. */
+  | { kind: "curve"; alt: string };
 
 export type Section = {
   heading: string;
@@ -436,19 +438,33 @@ export const projects: readonly Project[] = [
         blocks: [text("I rebuilt the experiment at a small scale on a free GPU, to see it happen with my own eyes instead of taking the paper’s word for it.")],
       },
       {
+        heading: "What I saw",
+        blocks: [
+          { kind: "curve", alt: "Training and test accuracy over 20,000 steps. Training accuracy reached 99% by step 400. Test accuracy stayed near 50% until about step 1,700, then rose and reached 99% at step 2,700, and stayed there." },
+          text("It had memorised the training set by step 400, but didn’t get the test set right until step 2,700, nearly seven times as long. Two repeat runs clicked at steps 2,700 and 2,200. With weight decay switched off, it never clicked in 20,000 steps."),
+        ],
+        sideNote: "Before it clicked, it already got about half the test set right. My best guess is that a + b and b + a share an answer, so it had often seen the swapped sum.",
+      },
+      {
         heading: "Why I keep thinking about it",
         blocks: [text("A model can look finished and still not have understood anything. If you only watch the training score, you’d never know.")],
       },
     ],
     results: [],
     page: {
-      lead: "Teach a small network to add numbers on a clock face. It memorises the answers almost at once and fails on anything new. Keep going long after it looks finished, and it suddenly understands.",
+      lead: "Teach a small network to add numbers on a clock face. It memorises the answers almost at once, but still gets about half of the new ones wrong. Keep going long after it looks finished, and it suddenly understands.",
       next: "quorum",
     },
     demo: {
       label: "Addition that wraps around",
       gridAlt: "Addition table shaded by the answer. The stripes repeat each time the numbers wrap around.",
       slider: "Wraps around at",
+      train: "Training accuracy",
+      test: "Test accuracy",
+      steps: "Steps, on a log scale",
+      memorised: "Memorised",
+      clicked: "Clicked",
+      step: "step",
       cardGridAlt: "Addition table modulo 17, shaded by the answer",
     },
   },

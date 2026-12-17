@@ -143,3 +143,11 @@ export function robotClipsReady(p: Project): boolean {
 export function stepBasis(n: number): "pair" | "row" {
   return n === 4 ? "pair" : "row";
 }
+
+/** Grokking's addition table (design/SPEC.md): 48 × 16, wrapping at 5 to 31, opening at 13. */
+export const MOD_GRID = { columns: 48, rows: 16, min: 5, max: 31, start: 13 } as const;
+
+/** The words grokking's piece needs. It's hidden unless every one is there. */
+export function modGridReady(p: Project): boolean {
+  return ["label", "gridAlt", "slider"].every((k) => demoWord(p, k).trim() !== "");
+}
